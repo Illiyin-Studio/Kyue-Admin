@@ -16,6 +16,7 @@ return array(
     'App\\Http\\Controllers\\dashboard\\Analytics' => $baseDir . '/app/Http/Controllers/dashboard/Analytics.php',
     'App\\Http\\Controllers\\dashboard\\Crm' => $baseDir . '/app/Http/Controllers/dashboard/Crm.php',
     'App\\Http\\Controllers\\dashboard\\Ecommerce' => $baseDir . '/app/Http/Controllers/dashboard/Ecommerce.php',
+    'App\\Http\\Controllers\\example\\exampleController' => $baseDir . '/app/Http/Controllers/example/exampleController.php',
     'App\\Http\\Controllers\\extended_ui\\PerfectScrollbar' => $baseDir . '/app/Http/Controllers/extended_ui/PerfectScrollbar.php',
     'App\\Http\\Controllers\\extended_ui\\TextDivider' => $baseDir . '/app/Http/Controllers/extended_ui/TextDivider.php',
     'App\\Http\\Controllers\\form_elements\\BasicInput' => $baseDir . '/app/Http/Controllers/form_elements/BasicInput.php',

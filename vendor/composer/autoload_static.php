@@ -525,6 +525,7 @@ class ComposerStaticInit3ea5f43eac5c576049d1cd54a7a4187f
         'App\\Http\\Controllers\\dashboard\\Analytics' => __DIR__ . '/../..' . '/app/Http/Controllers/dashboard/Analytics.php',
         'App\\Http\\Controllers\\dashboard\\Crm' => __DIR__ . '/../..' . '/app/Http/Controllers/dashboard/Crm.php',
         'App\\Http\\Controllers\\dashboard\\Ecommerce' => __DIR__ . '/../..' . '/app/Http/Controllers/dashboard/Ecommerce.php',
+        'App\\Http\\Controllers\\example\\exampleController' => __DIR__ . '/../..' . '/app/Http/Controllers/example/exampleController.php',
         'App\\Http\\Controllers\\extended_ui\\PerfectScrollbar' => __DIR__ . '/../..' . '/app/Http/Controllers/extended_ui/PerfectScrollbar.php',
         'App\\Http\\Controllers\\extended_ui\\TextDivider' => __DIR__ . '/../..' . '/app/Http/Controllers/extended_ui/TextDivider.php',
         'App\\Http\\Controllers\\form_elements\\BasicInput' => __DIR__ . '/../..' . '/app/Http/Controllers/form_elements/BasicInput.php',
