@@ -38,6 +38,8 @@ Route::get('/pages/misc-under-maintenance', $controller_path . '\pages\MiscUnder
 
 // authentication
 Route::get('/auth/login-basic', $controller_path . '\authentications\LoginBasic@index')->name('auth-login-basic');
+Route::post('/auth/login', $controller_path . '\authentications\LoginBasic@login')->name('auth-login');
+Route::post('/auth/logout', $controller_path . '\authentications\LoginBasic@logout')->name('auth-logout');
 Route::get('/auth/register-basic', $controller_path . '\authentications\RegisterBasic@index')->name('auth-register-basic');
 Route::get('/auth/forgot-password-basic', $controller_path . '\authentications\ForgotPasswordBasic@index')->name('auth-reset-password-basic');
 
