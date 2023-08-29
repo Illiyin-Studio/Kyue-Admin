@@ -25,13 +25,14 @@
           <form id="formAuthentication" class="mb-3" method="POST" action="{{url('/auth/login')}}" >
             @csrf
              @if ($errors->any())
-              <div style="color: red;">
-                  {{ $errors->first() }}
+              <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+                  <span style="color:#701f1f;">{{ $errors->first() }}</span>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
               </div>
             @endif
             <div class="mb-3">
               <label for="email" class="form-label">Email or Username</label>
-              <input type="text" class="form-control" id="email" name="email" placeholder="Enter your email" autofocus>
+              <input type="text" class="form-control" id="email" name="email" value="{{ old('email') }}" placeholder="Enter your email" autofocus>
             </div>
             <div class="mb-3 form-password-toggle">
               <div class="d-flex justify-content-between">

@@ -28,7 +28,7 @@ class LoginBasic extends Controller
         if ($credentials['email'] === $staticUser['email'] && $credentials['password'] === $staticUser['password']) {
             return redirect('/'); 
         } else {
-            return redirect()->back()->withInput()->withErrors(['email' => 'Wrong password or email']);
+            return redirect()->back()->withInput()->withErrors(['email' => 'Wrong password or email!']);
         }
     }
 

@@ -6,7 +6,9 @@
     "dev": "npm run development",
     "development": "mix",
     "watch": "mix watch",
+    "serve": "php artisan serve",
     "watch-poll": "mix watch -- --watch-options-poll=1000",
+    "dev-serve": "npm-run-all --parallel watch serve",
     "hot": "mix watch --hot",
     "prod": "npm run production",
     "production": "mix --production"
@@ -19,7 +21,6 @@
     "highlight.js": "^11.8.0",
     "jquery": "~3.5.1",
     "masonry-layout": "~4.2.1",
-    "npm-run-all": "^4.1.5",
     "perfect-scrollbar": "~1.5.1"
   },
   "devDependencies": {
@@ -30,6 +31,7 @@
     "laravel-mix": "^6.0.6",
     "lodash": "^4.17.19",
     "postcss": "^8.1.14",
+    "npm-run-all": "^4.1.5",
     "resolve-url-loader": "5.0.0",
     "sass": "^1.50.1",
     "sass-loader": "12.1.0"
