@@ -15,8 +15,12 @@ use Illuminate\Support\Facades\Route;
 
 $controller_path = 'App\Http\Controllers';
 
-// Main Page Route
-Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard-analytics');
+// Example Middleware
+Route::middleware('ExampleMiddleware')->group(function () {
+    $controller_path = 'App\Http\Controllers';
+    Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard-analytics');
+});
+
 
 // layout
 Route::get('/layouts/without-menu', $controller_path . '\layouts\WithoutMenu@index')->name('layouts-without-menu');
