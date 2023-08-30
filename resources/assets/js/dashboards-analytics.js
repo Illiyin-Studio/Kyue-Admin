@@ -18,13 +18,9 @@
     totalRevenueChartOptions = {
       series: [
         {
-          name: '2021',
-          data: [18, 7, 15, 29, 18, 12, 9]
+          name: 'Booked',
+          data: [20, 60, 45, 25, 30, 45, 40]
         },
-        {
-          name: '2020',
-          data: [-13, -18, -9, -14, -5, -17, -15]
-        }
       ],
       chart: {
         height: 300,
@@ -38,12 +34,23 @@
           columnWidth: '33%',
           borderRadius: 12,
           startingShape: 'rounded',
-          endingShape: 'rounded'
+          endingShape: 'rounded',
+          colors: {
+          ranges: [{
+          from: 0,
+          to: 10000,
+          color: '#4cc4ff' // Ganti dengan warna yang diinginkan
+          }, {
+          from: 51,
+          to: 10000,
+          color: '#4cc4ff' // Ganti dengan warna yang diinginkan
+            }]
+          }
         }
       },
       colors: [config.colors.primary, config.colors.info],
       dataLabels: {
-        enabled: false
+        enabled: true
       },
       stroke: {
         curve: 'smooth',
@@ -78,10 +85,10 @@
         }
       },
       xaxis: {
-        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         labels: {
           style: {
-            fontSize: '13px',
+            fontSize: '12px',
             colors: axisColor
           }
         },
@@ -92,14 +99,6 @@
           show: false
         }
       },
-      yaxis: {
-        labels: {
-          style: {
-            fontSize: '13px',
-            colors: axisColor
-          }
-        }
-      },
       responsive: [
         {
           breakpoint: 1700,
@@ -107,7 +106,7 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '32%'
+                columnWidth: '40%'
               }
             }
           }
@@ -274,86 +273,92 @@
     totalRevenueChart.render();
   }
 
-  // Growth Chart - Radial Bar Chart
-  // --------------------------------------------------------------------
-  const growthChartEl = document.querySelector('#growthChart'),
-    growthChartOptions = {
-      series: [78],
-      labels: ['Growth'],
-      chart: {
-        height: 240,
-        type: 'radialBar'
-      },
-      plotOptions: {
-        radialBar: {
-          size: 150,
-          offsetY: 10,
-          startAngle: -150,
-          endAngle: 150,
-          hollow: {
-            size: '55%'
-          },
-          track: {
-            background: cardColor,
-            strokeWidth: '100%'
-          },
-          dataLabels: {
-            name: {
-              offsetY: 15,
-              color: headingColor,
-              fontSize: '15px',
-              fontWeight: '600',
-              fontFamily: 'Public Sans'
-            },
-            value: {
-              offsetY: -25,
-              color: headingColor,
-              fontSize: '22px',
-              fontWeight: '500',
-              fontFamily: 'Public Sans'
-            }
-          }
-        }
-      },
-      colors: [config.colors.primary],
-      fill: {
-        type: 'gradient',
-        gradient: {
-          shade: 'dark',
-          shadeIntensity: 0.5,
-          gradientToColors: [config.colors.primary],
-          inverseColors: true,
-          opacityFrom: 1,
-          opacityTo: 0.6,
-          stops: [30, 70, 100]
-        }
-      },
-      stroke: {
-        dashArray: 5
-      },
-      grid: {
-        padding: {
-          top: -35,
-          bottom: -10
-        }
-      },
-      states: {
-        hover: {
-          filter: {
-            type: 'none'
-          }
-        },
-        active: {
-          filter: {
-            type: 'none'
-          }
-        }
-      }
-    };
-  if (typeof growthChartEl !== undefined && growthChartEl !== null) {
-    const growthChart = new ApexCharts(growthChartEl, growthChartOptions);
-    growthChart.render();
-  }
+  // // Growth Chart - Radial Bar Chart
+  // // --------------------------------------------------------------------
+  // const growthChartEl = document.querySelector('#growthChart'),
+  //   growthChartOptions = {
+  //     series: [78],
+  //     labels: ['Growth'],
+  //     chart: {
+  //       height: 240,
+  //       type: 'radialBar'
+  //     },
+  //     plotOptions: {
+  //       radialBar: {
+  //         size: 150,
+  //         offsetY: 10,
+  //         startAngle: -150,
+  //         endAngle: 150,
+  //         hollow: {
+  //           size: '55%'
+  //         },
+  //         track: {
+  //           background: cardColor,
+  //           strokeWidth: '100%'
+  //         },
+  //         dataLabels: {
+  //           name: {
+  //             offsetY: 15,
+  //             color: headingColor,
+  //             fontSize: '15px',
+  //             fontWeight: '600',
+  //             fontFamily: 'Public Sans'
+  //           },
+  //           value: {
+  //             offsetY: -25,
+  //             color: headingColor,
+  //             fontSize: '22px',
+  //             fontWeight: '500',
+  //             fontFamily: 'Public Sans'
+  //           }
+  //         }
+  //       }
+  //     },
+  //     colors: [config.colors.primary],
+  //     fill: {
+  //       type: 'gradient',
+  //       gradient: {
+  //         shade: 'dark',
+  //         shadeIntensity: 0.5,
+  //         gradientToColors: [config.colors.primary],
+  //         inverseColors: true,
+  //         opacityFrom: 1,
+  //         opacityTo: 0.6,
+  //         stops: [30, 70, 100]
+  //       }
+  //     },
+  //     stroke: {
+  //       dashArray: 5
+  //     },
+      
+  //     grid: {
+  //       padding: {
+  //         top: -35,
+  //         bottom: -10
+  //       }
+  //     },
+  //     yaxis: {
+  //   title: {
+  //     text: 'Values' // Label untuk sumbu Y
+  //   }
+  // },
+  //     states: {
+  //       hover: {
+  //         filter: {
+  //           type: 'none'
+  //         }
+  //       },
+  //       active: {
+  //         filter: {
+  //           type: 'none'
+  //         }
+  //       }
+  //     }
+  //   };
+  // if (typeof growthChartEl !== undefined && growthChartEl !== null) {
+  //   const growthChart = new ApexCharts(growthChartEl, growthChartOptions);
+  //   growthChart.render();
+  // }
 
   // Profit Report Line Chart
   // --------------------------------------------------------------------
@@ -494,7 +499,8 @@
     incomeChartConfig = {
       series: [
         {
-          data: [24, 21, 30, 22, 42, 26, 35, 29]
+          name:'Total Revenue',
+          data: [24, 21, 30, 22, 42, 26, 35]
         }
       ],
       chart: {
@@ -511,7 +517,8 @@
       },
       stroke: {
         width: 2,
-        curve: 'smooth'
+        curve: 'smooth',
+        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
       },
       legend: {
         show: false
@@ -545,7 +552,8 @@
           opacityFrom: 0.5,
           opacityTo: 0.25,
           stops: [0, 95, 100]
-        }
+        },
+        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
       },
       grid: {
         borderColor: borderColor,
@@ -558,24 +566,28 @@
         }
       },
       xaxis: {
-        categories: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
         axisBorder: {
-          show: false
+          show: true
         },
         axisTicks: {
-          show: false
+          show: true
         },
         labels: {
           show: true,
           style: {
-            fontSize: '13px',
+            fontSize: '10px',
             colors: axisColor
           }
         }
       },
       yaxis: {
         labels: {
-          show: false
+          style: {
+          colors: '#000000',
+          fontSize: '12px'
+        },
+          show: true
         },
         min: 10,
         max: 50,
@@ -584,6 +596,112 @@
     };
   if (typeof incomeChartEl !== undefined && incomeChartEl !== null) {
     const incomeChart = new ApexCharts(incomeChartEl, incomeChartConfig);
+    incomeChart.render();
+  }
+
+  // Income Chart - Area chart
+  // --------------------------------------------------------------------
+  const userChartEl = document.querySelector('#userChart'),
+    userChartConfig = {
+      series: [
+        {
+          name:'Total Revenue',
+          data: [50, 51, 70, 82, 42, 26, 25]
+        }
+      ],
+      chart: {
+        height: 215,
+        parentHeightOffset: 0,
+        parentWidthOffset: 0,
+        toolbar: {
+          show: false
+        },
+        type: 'area'
+      },
+      dataLabels: {
+        enabled: false
+      },
+      stroke: {
+        width: 2,
+        curve: 'smooth',
+        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+      },
+      legend: {
+        show: false
+      },
+      markers: {
+        size: 6,
+        colors: 'transparent',
+        strokeColors: 'transparent',
+        strokeWidth: 4,
+        discrete: [
+          {
+            fillColor: config.colors.white,
+            seriesIndex: 0,
+            dataPointIndex: 7,
+            strokeColor: config.colors.primary,
+            strokeWidth: 2,
+            size: 6,
+            radius: 8
+          }
+        ],
+        hover: {
+          size: 7
+        }
+      },
+      colors: [config.colors.primary],
+      fill: {
+        type: 'gradient',
+        gradient: {
+          shade: shadeColor,
+          shadeIntensity: 0.6,
+          opacityFrom: 0.5,
+          opacityTo: 0.25,
+          stops: [0, 95, 100]
+        },
+        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+      },
+      grid: {
+        borderColor: borderColor,
+        strokeDashArray: 3,
+        padding: {
+          top: -20,
+          bottom: -8,
+          left: -10,
+          right: 8
+        }
+      },
+      xaxis: {
+        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        axisBorder: {
+          show: true
+        },
+        axisTicks: {
+          show: true
+        },
+        labels: {
+          show: true,
+          style: {
+            fontSize: '10px',
+            colors: axisColor
+          }
+        }
+      },
+      yaxis: {
+        labels: {
+          style: {
+          colors: '#000000',
+          fontSize: '12px'
+        },
+          show: true
+        },
+        min: 10,
+        max: 100,
+        tickAmount: 4
+      }
+    };
+  if (typeof userChartEl !== undefined && userChartEl !== null) {
+    const incomeChart = new ApexCharts(userChartEl, userChartConfig);
     incomeChart.render();
   }
 

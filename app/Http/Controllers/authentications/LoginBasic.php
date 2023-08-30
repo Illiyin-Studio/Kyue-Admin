@@ -34,7 +34,7 @@ class LoginBasic extends Controller
 
     public function logout()
     {
-      Auth::logout();
+    //   Auth::logout();
       return redirect('/auth/login-basic');
     }
 }
