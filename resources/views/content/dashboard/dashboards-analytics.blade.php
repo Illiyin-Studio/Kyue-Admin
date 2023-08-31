@@ -33,7 +33,7 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                  <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                  <a class="dropdown-item" href="/booking">View More</a>
                   <a class="dropdown-item" href="javascript:void(0);">Delete</a>
                 </div>
               </div>
@@ -58,7 +58,7 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                  <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                  <a class="dropdown-item" href="/revenue">View More</a>
                   <a class="dropdown-item" href="javascript:void(0);">Delete</a>
                 </div>
               </div>
@@ -83,7 +83,7 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                  <a class="dropdown-item" href="javascript:void(0);">View More</a>
+                  <a class="dropdown-item" href="/user">View More</a>
                   <a class="dropdown-item" href="javascript:void(0);">Delete</a>
                 </div>
               </div>
@@ -226,7 +226,7 @@
               <div>
                 <small class="text-muted d-block">Total Users</small>
                 <div class="d-flex align-items-center">
-                  <h6 class="mb-0 me-1">$459.10</h6>
+                  <h6 class="mb-0 me-1">456</h6>
                   <small class="text-success fw-semibold">
                     <i class='bx bx-chevron-up'></i>
                     42.9%

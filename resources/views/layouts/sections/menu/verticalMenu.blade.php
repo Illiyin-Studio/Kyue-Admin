@@ -3,10 +3,14 @@
     <!-- ! Hide app brand if navbar-full -->
     <div class="app-brand demo">
         <a href="{{ url('/') }}" class="app-brand-link">
-            <span class="app-brand-logo demo">
-                @include('_partials.macros', ['width' => 25, 'withbg' => '#696cff'])
-            </span>
-            <span class="app-brand-text demo menu-text fw-bold ms-2">{{ config('variables.templateName') }}</span>
+            <!-- Logo -->
+            <div class="d-flex justify-content-start">
+                <a href="{{url('/')}}" class="app-brand-link gap-2">
+                <img src="{{ asset('assets/img/illustrations/kyue-logo.png') }}" alt class="h-auto">
+                </a>
+            </div>
+            <!-- /Logo -->
+            <span class="app-brand-text demo menu-text fw-bold ms-2"></span>
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-autod-block d-xl-none">
@@ -16,7 +20,7 @@
 
     <div class="menu-inner-shadow"></div>
 
-    <ul class="menu-inner py-1">
+    <ul class="menu-inner py-3">
         @foreach ($menuData[0]->menu as $menu)
             {{-- adding active and open class if child is active --}}
 
