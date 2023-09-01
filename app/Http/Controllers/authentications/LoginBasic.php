@@ -2,29 +2,39 @@
 
 namespace App\Http\Controllers\authentications;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class LoginBasic extends Controller
 {
-  public function index(Request $request)
+  public function index()
   {
-    // $credentials = [
-    //         'email' => $request->input('email'),
-    //         'password' => $request->input('password'),
-    // ];
-
-    // $staticUser = [
-    //     'email' => 'solikin@test.co',
-    //     'password' => 'solikin',
-    // ];
-
-    // if ($credentials['email'] === $staticUser['email'] && $credentials['password'] === $staticUser['password']) {
-    //         // Autentikasi berhasil
-    //         return redirect('/'); // Ganti ini dengan halaman setelah login
-    //     } else {
-    //         // Autentikasi gagal
-    //         return redirect()->back()->withInput()->withErrors(['email' => 'Wrong email or password!']);
-    //     }
+    return view('content.authentications.auth-login-basic');
   }
+
+   public function login(Request $request)
+    {
+        $credentials = [
+            'email' => $request->input('email'),
+            'password' => $request->input('password'),
+        ];
+
+        $staticUser = [
+            'email' => 'solikin@test.co',
+            'password' => 'kyuesuperadmin',
+        ];
+
+        if ($credentials['email'] === $staticUser['email'] && $credentials['password'] === $staticUser['password']) {
+            return redirect('/'); 
+        } else {
+            return redirect()->back()->withInput()->withErrors(['email' => 'Wrong password or email!']);
+        }
+    }
+
+    public function logout()
+    {
+    //   Auth::logout();
+      return redirect('/auth/login-basic');
+    }
 }

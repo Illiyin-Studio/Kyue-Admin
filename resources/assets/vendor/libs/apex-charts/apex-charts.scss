@@ -5,6 +5,28 @@
 @import '../../scss/_custom-variables/libs';
 @import '~apexcharts-clevision/dist/apexcharts';
 
+
+.avatar-wrap {
+  background-color: #66c1ee38;
+  border-radius: 12px;
+  .avatar {
+    &.avatar-icon {
+      img {
+        padding: 6px;
+      }
+    }
+  }
+}
+
+.card {
+  &.card-summary {
+    max-height: 185px;
+    height: 100%;
+  }
+}
+
+
+
 // Light style
 @if $enable-light-style {
   .light-style {

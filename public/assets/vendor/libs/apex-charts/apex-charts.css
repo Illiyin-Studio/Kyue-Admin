@@ -683,6 +683,19 @@
   height: 200%;
 }
 
+.avatar-wrap {
+  background-color: rgba(102, 193, 238, 0.2196078431);
+  border-radius: 12px;
+}
+.avatar-wrap .avatar.avatar-icon img {
+  padding: 6px;
+}
+
+.card.card-summary {
+  max-height: 185px;
+  height: 100%;
+}
+
 .light-style .apexcharts-canvas .apexcharts-tooltip {
   background: #fff;
   border-color: #d9dee3;
