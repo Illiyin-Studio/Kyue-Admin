@@ -30,6 +30,9 @@ Route::get('/user/details', $controller_path . '\UserController@details')->name(
 // Categories
 Route::get('/categories', $controller_path . '\CategoriesController@index')->name('dashboard-categories');
 
+// Booking
+Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');
+
 
 // layout
 Route::get('/layouts/without-menu', $controller_path . '\layouts\WithoutMenu@index')->name('layouts-without-menu');

@@ -58,6 +58,15 @@
       "slug": ["dashboard-categories"]
     },  
     {
+      "menuHeader": "Bookings"
+    },
+    {
+      "name": "Bookings",
+      "url": "/bookings",
+      "icon": "menu-icon tf-icons bx bx-cart",
+      "slug": ["dashboard-booking"]
+    },  
+    {
       "menuHeader": "Pages"
     },
     {
