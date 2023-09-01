@@ -21,11 +21,14 @@ Route::middleware('ExampleMiddleware')->group(function () {
 });
 
 // Dashboard
-Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard-analytics');
+Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
 
 // User
 Route::get('/user', $controller_path . '\UserController@index')->name('user-page');
-Route::get('/user/details', $controller_path . '\UserController@details')->name('user-details-page');
+Route::get('/user/details', $controller_path . '\UserController@details')->name('user-page-details');
+
+// Categories
+Route::get('/categories', $controller_path . '\CategoriesController@index')->name('dashboard-categories');
 
 
 // layout

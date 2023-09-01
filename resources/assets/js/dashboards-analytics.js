@@ -599,7 +599,7 @@
     incomeChart.render();
   }
 
-  // Income Chart - Area chart
+  // User Chart Registered - Area chart
   // --------------------------------------------------------------------
   const userChartEl = document.querySelector('#userChart'),
     userChartConfig = {
@@ -659,7 +659,7 @@
           opacityTo: 0.25,
           stops: [0, 95, 100]
         },
-        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+        colors: ['#66c1ee']
       },
       grid: {
         borderColor: borderColor,
@@ -726,7 +726,7 @@
           },
           track: {
             strokeWidth: '50%',
-            background: borderColor
+            background: '#66c1ee4d'
           },
           dataLabels: {
             show: true,
@@ -747,7 +747,7 @@
       },
       fill: {
         type: 'solid',
-        colors: config.colors.primary
+        colors: '#66c1ee'
       },
       stroke: {
         lineCap: 'round'
@@ -777,4 +777,76 @@
     const weeklyExpenses = new ApexCharts(weeklyExpensesEl, weeklyExpensesConfig);
     weeklyExpenses.render();
   }
+
+  // Increase Mini Chart - Radial Chart
+  // --------------------------------------------------------------------
+  const increaseOfWeekEl = document.querySelector('#increaseOfWeek'),
+    increaseOfWeekConfig = {
+      series: [14],
+      chart: {
+        width: 60,
+        height: 60,
+        type: 'radialBar'
+      },
+      plotOptions: {
+        radialBar: {
+          startAngle: 0,
+          endAngle: 360,
+          strokeWidth: '8',
+          hollow: {
+            margin: 2,
+            size: '45%'
+          },
+          track: {
+            strokeWidth: '50%',
+            background: '#66c1ee4d'
+          },
+          dataLabels: {
+            show: true,
+            name: {
+              show: false
+            },
+            value: {
+              offsetY: 5,
+              color: '#697a8d',
+              fontSize: '13px',
+              show: true
+            }
+          }
+        }
+      },
+      fill: {
+        type: 'solid',
+        colors: '#66c1ee'
+      },
+      stroke: {
+        lineCap: 'round'
+      },
+      grid: {
+        padding: {
+          top: -10,
+          bottom: -15,
+          left: -10,
+          right: -10
+        }
+      },
+      states: {
+        hover: {
+          filter: {
+            type: 'none'
+          }
+        },
+        active: {
+          filter: {
+            type: 'none'
+          }
+        }
+      }
+    };
+  if (typeof increaseOfWeekEl !== undefined && increaseOfWeekEl !== null) {
+    const increaseOfWeek = new ApexCharts(increaseOfWeekEl, increaseOfWeekConfig);
+    increaseOfWeek.render();
+  }
+
+  
 })();

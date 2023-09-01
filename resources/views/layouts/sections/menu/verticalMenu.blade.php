@@ -35,7 +35,7 @@
                     $activeClass = null;
                     $currentRouteName = Route::currentRouteName();
                     
-                    if ($currentRouteName === $menu->slug) {
+                    if (in_array($currentRouteName, $menu->slug)) {
                         $activeClass = 'active';
                     } elseif (isset($menu->submenu)) {
                         if (gettype($menu->slug) === 'array') {

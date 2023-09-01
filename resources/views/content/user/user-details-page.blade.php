@@ -78,7 +78,7 @@
                 </button>
               </div>
               @else
-              <span class="btn bg-label-danger me-2 mb-3">
+              <span class="btn bg-label-danger">
                 Non Active
               </span>
               @endif

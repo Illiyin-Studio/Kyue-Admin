@@ -204,19 +204,19 @@
       <div class="card-header">
         <ul class="nav nav-pills" role="tablist">
           <li class="nav-item">
-            <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-tabs-line-card-income" aria-controls="navs-tabs-line-card-income" aria-selected="true">Registered</button>
+            <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#userRegistered" aria-controls="userRegistered" aria-selected="true">Registered</button>
           </li>
           <li class="nav-item">
-            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" >Logged In</button>
+            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#userLoggedIn" aria-controls="userLoggedIn" aria-selected="true" >Logged In</button>
           </li>
           <li class="nav-item">
-            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" >Non Active</button>
+            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#userNonActive" aria-controls="userNonActive" aria-selected="true">Non Active</button>
           </li>
         </ul>
       </div>
       <div class="card-body px-0">
         <div class="tab-content p-0">
-          <div class="tab-pane fade show active" id="navs-tabs-line-card-income" role="tabpanel">
+          <div class="tab-pane fade show active" id="userRegistered" role="tabpanel">
             <div class="d-flex gap-3 p-4 pt-3">
               <div class="avatar-wrap">
                 <div class="avatar avatar-icon flex-shrink-0">
@@ -229,7 +229,7 @@
                   <h6 class="mb-0 me-1">456</h6>
                   <small class="text-success fw-semibold">
                     <i class='bx bx-chevron-up'></i>
-                    42.9%
+                    14%
                   </small>
                 </div>
               </div>
@@ -237,28 +237,28 @@
             <div id="userChart"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
               <div class="flex-shrink-0">
-                <div id="expensesOfWeek"></div>
+                <div id="increaseOfWeek"></div>
               </div>
               <div>
-                <p class="mb-n1 mt-1">Expenses This Week</p>
-                <small class="text-muted">$39 less than last week</small>
+                <p class="mb-n1 mt-1">Increase This Week</p>
+                <small class="text-muted">100+ User registered this last week</small>
               </div>
             </div>
           </div>
-          <div class="tab-pane fade show" id="navs-tabs-expenses" role="tabpanel">
+          <div class="tab-pane fade show" id="userLoggedIn" role="tabpanel">
             <div id="incomeChart"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
               <div>
-                <p class="mb-n1 mt-1">Expenses Tabs 2</p>
+                <p class="mb-n1 mt-1">User Logged in</p>
                 <small class="text-muted">Expenses Tabs 2</small>
               </div>
             </div>
           </div>
-          <div class="tab-pane fade show" id="navs-tabs-profit" role="tabpanel">
+          <div class="tab-pane fade show" id="userNonActive" role="tabpanel">
             <div id="incomeChart"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
               <div>
-                <p class="mb-n1 mt-1">Profit Tabs 3</p>
+                <p class="mb-n1 mt-1">User Non Active</p>
                 <small class="text-muted">Profit Tabs 3</small>
               </div>
             </div>
