@@ -6,6 +6,37 @@
       "icon": "menu-icon tf-icons bx bx-home-circle",
       "slug": ["dashboard"]
     },
+    
+    {
+      "menuHeader": "User"
+    },
+    {
+      "url": "/user",
+      "name": "User",
+      "icon": "menu-icon tf-icons bx bx-user",
+      "slug": ["user-page","user-page-details"]
+    },
+    {
+      "menuHeader": "Categories"
+    },
+    {
+      "name": "Categories",
+      "url": "/categories",
+      "icon": "menu-icon tf-icons bx bx-category",
+      "slug": ["dashboard-categories"]
+    },  
+    {
+      "menuHeader": "Bookings"
+    },
+    {
+      "name": "Bookings",
+      "url": "/bookings",
+      "icon": "menu-icon tf-icons bx bx-cart",
+      "slug": ["dashboard-booking"]
+    },
+    {
+      "menuHeader": "Layout"
+    },
     {
       "name": "Layouts",
       "icon": "menu-icon tf-icons bx bx-layout",
@@ -39,34 +70,9 @@
         }
       ]
     },
-    {
-      "menuHeader": "User"
-    },
-    {
-      "url": "/user",
-      "name": "User",
-      "icon": "menu-icon tf-icons bx bx-user",
-      "slug": ["user-page","user-page-details"]
-    },
-    {
-      "menuHeader": "Categories"
-    },
-    {
-      "name": "Categories",
-      "url": "/categories",
-      "icon": "menu-icon tf-icons bx bx-category",
-      "slug": ["dashboard-categories"]
-    },  
-    {
-      "menuHeader": "Bookings"
-    },
-    {
-      "name": "Bookings",
-      "url": "/bookings",
-      "icon": "menu-icon tf-icons bx bx-cart",
-      "slug": ["dashboard-booking"]
-    },  
-    {
+
+
+{
       "menuHeader": "Pages"
     },
     {
@@ -227,5 +233,6 @@
       "slug": ["documentation"],
       "target": "_blank"
     }
+    
   ]
 }

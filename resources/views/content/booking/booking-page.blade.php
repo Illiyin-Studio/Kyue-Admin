@@ -4,6 +4,7 @@
 
 @section('vendor-style')
 <link href="{{ asset('assets/vendor/libs/DataTables/datatables.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="{{asset('assets/vendor/css/pages/page-bookings.css')}}">
 @endsection
 
 @section('vendor-script')
@@ -49,39 +50,30 @@
                 </tr>
             </thead>
             <tbody>
-                
+                @foreach ($staticBookingData as $index => $data)
                 <tr>
-                    <td>1</td>
-                    <td>Nihala Beauty Salon</td>
-                    <td>solikin</td>
-                    <td>Jane</td>
-                    <td>Blow Dry</td>
-                    <td>Hello! I’d like to have a classic bridal makeup.</td>
-                    <td>£60.00</td>
-                    <td>Today, 18 Jan 2023 at 10:00</td>
-                    <td><span class="badge bg-label-success">Confirmed</span></td>
+                    <td>{{$index + 1}}</td>
+                    <td>{{$data -> partnerName}}</td>
+                    <td>{{$data -> customerName}}</td>
+                    <td>{{$data -> staffName}}</td>
+                    <td>{{ implode(', ', $data -> servicesSelected) }}</td>
+                    <td>{{$data -> customerComment}}</td>
+                    <td>£{{ number_format($data->totalPrice, 2) }}</td>
+                    <td>{{$data -> bookingDate}}</td>
+                    <td>
+                        @if($data->bookingStatus == 1)
+                        <span class="badge bg-label-success">Confirmed</span>
+                        @else
+                        <span class="badge bg-label-danger">Cancelled</span>
+                        @endif
+                    </td>
                     <td>
                         <div class="d-flex justify-content-center gap-2">
-                            <a href="#" class="btn btn-md btn-primary text-white">Details</a>
+                            <a href="/bookings/details" class="btn btn-md btn-primary text-white">Details</a>
                         </div>
                     </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Nihala Beauty Salon</td>
-                    <td>arifin</td>
-                    <td>Diana</td>
-                    <td>Fresh Cut</td>
-                    <td>Hello! I’d like to have a classic bridal makeup.</td>
-                    <td>£30.00</td>
-                    <td>Today, 20 Jan 2023 at 12:00</td>
-                    <td><span class="badge bg-label-danger">Canceled</span></td>
-                    <td>
-                        <div class="d-flex justify-content-center gap-2">
-                            <a href="#" class="btn btn-md btn-primary text-white">Details</a>
-                        </div>
-                    </td>
-                </tr>
+                </tr>                
+                @endforeach
             </tbody>
         </table>
 
