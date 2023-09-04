@@ -109,7 +109,7 @@ class UserController extends Controller
                 'phone' => '+628121233412',
                 'birth' => '2008-08-18',
                 'status' => 1
-            ], // Example Statis User
+            ], // Example Static User
         ];
 
         return view('content.user.user-page', compact('staticUser'));

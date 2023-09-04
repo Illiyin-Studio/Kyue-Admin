@@ -1,6 +1,6 @@
 @extends('layouts/contentNavbarLayout')
 
-@section('title', 'User Data List')
+@section('title', 'Dashboard - User')
 
 @section('vendor-style')
     <link href="{{ asset('assets/vendor/libs/DataTables/datatables.css') }}" rel="stylesheet">

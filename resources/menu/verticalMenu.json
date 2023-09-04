@@ -56,6 +56,15 @@
       "url": "/categories",
       "icon": "menu-icon tf-icons bx bx-category",
       "slug": ["dashboard-categories"]
+    },
+    {
+      "menuHeader": "Company"
+    },
+    {
+      "name": "Company",
+      "url": "/categoriesa",
+      "icon": "menu-icon tf-icons bx bx-buildings",
+      "slug": ["dashboard-categoriesa"]
     },  
     {
       "menuHeader": "Pages"

@@ -11,12 +11,15 @@ document.addEventListener('DOMContentLoaded', function (e) {
     // Update/reset user image of account page
     let accountUserImage = document.getElementById('uploadedAvatar');
     const fileInput = document.querySelector('.account-file-input'),
-      resetFileInput = document.querySelector('.account-image-reset');
+    resetFileInput = document.querySelector('.account-image-reset');
+
+    console.log(fileInput)
 
     if (accountUserImage) {
       const resetImage = accountUserImage.src;
       fileInput.onchange = () => {
         if (fileInput.files[0]) {
+          console.log(fileInput.files[0]);
           accountUserImage.src = window.URL.createObjectURL(fileInput.files[0]);
         }
       };
@@ -25,5 +28,8 @@ document.addEventListener('DOMContentLoaded', function (e) {
         accountUserImage.src = resetImage;
       };
     }
+
   })();
 });
+
+
