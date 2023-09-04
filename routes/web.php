@@ -32,6 +32,7 @@ Route::get('/categories', $controller_path . '\CategoriesController@index')->nam
 
 // Booking
 Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');
+Route::get('/bookings/details', $controller_path . '\BookingsController@details')->name('dashboard-booking-details');
 
 
 // layout
