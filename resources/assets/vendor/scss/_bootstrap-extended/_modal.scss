@@ -36,14 +36,16 @@
     .btn-close {
       margin-top: -1.25rem;
     }
+
+    h2.modal-title {
+      font-weight: 600;
+    }
   }
 
     .modal-content {
-      @include border-top-radius(0);
-  
       .modal-title-wrap {
         .modal-title-textbox {
-          padding: 12px;
+          padding: 16px;
           border-radius: 12px;
 
           &--warning {
@@ -51,8 +53,9 @@
           }
         }
       }
-  
     }
+
+
 }
 
 // modal footer
@@ -90,7 +93,6 @@
   }
 
   .modal-content {
-    @include border-top-radius(0);
 
   .modal-title-wrap {
     span {

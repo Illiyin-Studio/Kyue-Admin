@@ -7675,12 +7675,11 @@ form select.selectpicker.is-invalid ~ .btn {
 .modal .modal-header .btn-close {
   margin-top: -1.25rem;
 }
-.modal .modal-content {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+.modal .modal-header h2.modal-title, .modal .modal-header .modal-title.h2 {
+  font-weight: 600;
 }
 .modal .modal-content .modal-title-wrap .modal-title-textbox {
-  padding: 12px;
+  padding: 16px;
   border-radius: 12px;
 }
 .modal .modal-content .modal-title-wrap .modal-title-textbox--warning {
@@ -7708,10 +7707,6 @@ form select.selectpicker.is-invalid ~ .btn {
 
 .modal-top .modal-dialog {
   margin-top: 0;
-}
-.modal-top .modal-content {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
 }
 .modal-top .modal-content .modal-title-wrap span {
   background-color: black;

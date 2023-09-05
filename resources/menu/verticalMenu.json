@@ -7,8 +7,8 @@
       "slug": ["dashboard"]
     },
     {
-      "name": "Layouts",
-      "icon": "menu-icon tf-icons bx bx-layout",
+      "name": "Settings",
+      "icon": "menu-icon tf-icons bx bx-cog",
       "slug": ["layouts"],
       "submenu": [
         {
@@ -55,17 +55,26 @@
       "name": "Categories",
       "url": "/categories",
       "icon": "menu-icon tf-icons bx bx-category",
-      "slug": ["dashboard-categories"]
+      "slug": ["categories-page"]
     },
     {
       "menuHeader": "Company"
     },
     {
       "name": "Company",
-      "url": "/categoriesa",
+      "url": "/company",
       "icon": "menu-icon tf-icons bx bx-buildings",
-      "slug": ["dashboard-categoriesa"]
-    },  
+      "slug": ["company-page","company-page-details"]
+    },
+    {
+      "menuHeader": "Staff"
+    },
+    {
+      "name": "Staff",
+      "url": "/staff",
+      "icon": "menu-icon tf-icons bx bx-user-pin",
+      "slug": ["staff-page","staff-page-details"]
+    },    
     {
       "menuHeader": "Pages"
     },

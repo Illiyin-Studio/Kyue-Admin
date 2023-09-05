@@ -113,12 +113,35 @@
         </div>
         <form id="formAccountDeactivation">
           <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" name="accountActivation" id="accountActivation" />
-            <label class="form-check-label" for="accountActivation">I confirm my account deactivation</label>
+            <input class="form-check-input" type="checkbox" name="accountDeactivation" id="accountDeactivation" />
+            <label class="form-check-label" for="accountDeactivation">I confirm my account deactivation</label>
           </div>
-          <button type="button" class="btn btn-danger">
+          <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#nonActiveAccount">
             Deactivate
-          </button>      
+          </button>
+          <!-- Modal -->
+          <div class="modal fade" id="nonActiveAccount" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered" role="document" aria-hidden="true">
+              <div class="modal-content">
+                <div class="modal-header d-flex flex-column gap-3">
+                  <div class="modal-icon">
+                    <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
+                  </div>
+                  <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
+                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to Deactivate this account?</h2>
+                    <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
+                      Remember that user deactivate carries inherent risks, and is critical to maintaining the security and integrity of your system. Proceed with caution and diligence to ensure safe reintegration into your platform.
+                    </span>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-danger w-50">Deactivate</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        <!-- Modal -->  
         </form>
       </div>
       @endif

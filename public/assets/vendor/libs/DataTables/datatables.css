@@ -319,6 +319,7 @@ table.dataTable tbody tr.selected a {
 table.dataTable tbody th,
 table.dataTable tbody td {
   padding: 8px 10px;
+  font-size: 14px;
 }
 table.dataTable.row-border > tbody > tr > th,
 table.dataTable.row-border > tbody > tr > td, table.dataTable.display > tbody > tr > th,

@@ -28,8 +28,11 @@ Route::get('/user', $controller_path . '\UserController@index')->name('user-page
 Route::get('/user/details', $controller_path . '\UserController@details')->name('user-page-details');
 
 // Categories
-Route::get('/categories', $controller_path . '\CategoriesController@index')->name('dashboard-categories');
+Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
 
+// Company
+Route::get('/company', $controller_path . '\CompanyController@index')->name('company-page');
+Route::get('/company/details', $controller_path . '\CompanyController@details')->name('company-page-details');
 
 // layout
 Route::get('/layouts/without-menu', $controller_path . '\layouts\WithoutMenu@index')->name('layouts-without-menu');
