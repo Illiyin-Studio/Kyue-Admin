@@ -778,6 +778,14 @@ html:not(.layout-menu-collapsed) .bg-menu-theme .menu-inner .menu-item .menu-lin
   background-color: #b4bdc6;
 }
 
+.app-chat .sidebar-body .chat-contact-list li.active {
+  background-color: #5caed6;
+}
+
+.app-chat .app-chat-history .chat-history .chat-message.chat-message-right .chat-message-text {
+  background-color: #5caed6 !important;
+}
+
 .bg-footer-theme {
   background-color: #f5f5f9 !important;
   color: #697a8d;
