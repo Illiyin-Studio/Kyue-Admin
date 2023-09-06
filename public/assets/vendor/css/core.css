@@ -7681,9 +7681,13 @@ form select.selectpicker.is-invalid ~ .btn {
 .modal .modal-content .modal-title-wrap .modal-title-textbox {
   padding: 16px;
   border-radius: 12px;
+  color: black !important;
 }
 .modal .modal-content .modal-title-wrap .modal-title-textbox--warning {
   background-color: rgba(246, 190, 44, 0.0901960784);
+}
+.modal .modal-content .modal-title-wrap .modal-title-textbox--danger {
+  background-color: rgba(246, 53, 44, 0.0784313725);
 }
 
 .modal-footer {

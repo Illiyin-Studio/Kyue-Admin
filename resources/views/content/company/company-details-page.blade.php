@@ -55,7 +55,7 @@
       <!-- Account -->
       <div class="card-body">
         <div class="d-flex align-items-start align-items-sm-center gap-4">
-          <img src="{{asset('assets/img/avatars/1.png')}}" alt="company-avatar" class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
+          <img src="{{asset('assets/img/illustrations/company-example.jpg')}}" alt="company-avatar" class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
           <div class="d-flex flex-column gap-3 button-wrapper">
               @if($company->status === 0)
               <div class="d-flex gap-3">

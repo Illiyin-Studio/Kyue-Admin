@@ -30,7 +30,7 @@
     <div class="card">
         <h4 class="card-header">User Data List</h4>
         <div class="card-body">
-            <table id="userDataList" class="table">
+            <table id="userDataList" class="table table-responsive">
                 <thead>
                     <tr>
                         <th>No</th>

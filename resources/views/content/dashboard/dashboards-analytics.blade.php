@@ -17,9 +17,9 @@
 @section('content')
 <div class="row">
   <!-- Card top -->
-  <div class="col-lg-12 col-md-6 order-1">
+  <div class="col-lg-12 col-md-12 order-1 flex-sm-wrap">
     <div class="row">
-      <div class="col-lg-4 col-md-12 col-6 mb-4">
+      <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
         <div class="card card-summary">
           <div class="card-body">
             <div class="card-title d-flex align-items-start justify-content-between">
@@ -44,7 +44,7 @@
           </div>
         </div>
       </div>
-      <div class="col-lg-4 col-md-12 col-6 mb-4">
+      <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
         <div class="card card-summary">
           <div class="card-body">
             <div class="card-title d-flex align-items-start justify-content-between">
@@ -69,7 +69,7 @@
           </div>
         </div>
       </div>
-      <div class="col-lg-4 col-md-12 col-6 mb-4">
+      <div class="col-lg-4 col-md-12 col-sm-12 mb-4">
         <div class="card card-summary">
           <div class="card-body">
             <div class="card-title d-flex align-items-start justify-content-between">
@@ -100,7 +100,7 @@
   <div class="col-12 col-lg-12 order-2 order-md-3 order-lg-2 mb-4">
     <div class="card">
       <div class="row row-bordered g-0">
-        <div class="col-lg-12 col-md-8">
+        <div class="col-lg-12 col-md-12">
           <div class="d-flex align-items-center justify-content-between">
             <h5 class="card-header m-0 me-2 pb-3">Total Booking</h5>
             <div class="text-center">
@@ -124,7 +124,7 @@
 </div>
 <div class="row">
   <!-- Expense Overview -->
-  <div class="col-md-6 col-lg-12 order-1 mb-4">
+  <div class="col-md-12 col-lg-12 order-1 mb-4">
     <div class="card h-100">
       <div class="card-header">
         <ul class="nav nav-pills" role="tablist">
@@ -199,7 +199,7 @@
 <!-- User -->
 <div class="row">
   <!-- User Overview -->
-  <div class="col-md-6 col-lg-12 order-1 mb-4">
+  <div class="col-md-12 col-lg-12 order-1 mb-4">
     <div class="card h-100">
       <div class="card-header">
         <ul class="nav nav-pills" role="tablist">

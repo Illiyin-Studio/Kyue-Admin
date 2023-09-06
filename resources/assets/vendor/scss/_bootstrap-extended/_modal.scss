@@ -47,9 +47,14 @@
         .modal-title-textbox {
           padding: 16px;
           border-radius: 12px;
+          color: black !important;
 
           &--warning {
             background-color: #f6be2c17;  
+          }
+
+          &--danger {
+            background-color: #f6352c14;
           }
         }
       }

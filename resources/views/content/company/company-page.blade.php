@@ -63,7 +63,34 @@
                         <td>
                             <div class="d-flex justify-content-center gap-2">
                                 <a href="/company/details" class="btn btn-md btn-primary text-white">Details</a>
-                                <a class="btn btn-md btn-danger text-white">Delete</a>                        
+                                <div class="">
+                                    <a class="btn btn-md btn-danger text-white" data-bs-toggle="modal" data-bs-target="#deleteCompany">
+                                    Delete
+                                    </a>
+                                    <!-- Modal -->
+                                    <div class="modal fade" id="deleteCompany" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered" role="document">
+                                        <div class="modal-content">
+                                        <div class="modal-header d-flex flex-column gap-3">
+                                            <div class="modal-icon">
+                                            <img src="{{asset('assets/img/icons/unicons/icon-danger.svg')}}" width="100px" alt="chart success">
+                                            </div>
+                                            <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
+                                            <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to delete this Company?</h2>
+                                            <span class="modal-title-textbox modal-title-textbox--danger text-black text-center">
+                                                This process is irreversible, and all data related to this company will be permanently deleted. Please carefully consider this decision before proceeding.
+                                            </span>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
+                                            <button type="button" class="btn btn-danger w-50">Delete</button>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    <!-- Modal -->
+                                </div>                        
                             </div>
                         </td>
                     </tr>

@@ -35,7 +35,7 @@
                 <!-- Content -->
                   <div class="row ">
                     <div class="col-lg-12">
-                        <div class="d-flex flex-column align-items-start align-items-sm-center gap-4">
+                        <div class="d-flex flex-column align-items-center  gap-4">
                         <img src="{{asset('assets/img/illustrations/placeholder-img.jpg')}}" alt="categories-avatar" class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
                         <div class="button-wrapper">
                             <label for="upload" class="btn btn-primary me-2 mb-4" tabindex="0">
@@ -57,7 +57,7 @@
                   </div>
                 </div>
                 <!-- Content -->
-                <div class="modal-footer d-flex">
+                <div class="modal-footer d-flex flex-sm-column">
                   <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
                   <button type="button" class="btn btn-primary w-50">Add Categories</button>
                 </div>
@@ -71,7 +71,7 @@
     <!-- Waiting for customing to sass -->
     <div class="categories">
         <div class="row">
-            <div class="categories__card-wrapper col-lg-3">
+            <div class="categories__card-wrapper col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="card categories__card">
                     <div class="categories__icon">
                         <img src="{{asset('assets/img/icons/unicons/icon-services-hair.svg')}}" width="32px" alt="chart success">
@@ -94,7 +94,7 @@
                             <!-- Content -->
                             <div class="row ">
                                 <div class="col-lg-12">
-                                    <div class="d-flex flex-column align-items-start align-items-sm-center gap-4">
+                                    <div class="d-flex flex-column align-items-center gap-4">
                                     <img src="{{asset('assets/img/icons/unicons/icon-services-hair.svg')}}" alt="categories" class="d-block rounded" height="100" width="100" id="uploadedCategories" />
                                     <div class="button-wrapper">
                                         <label for="upload-edit" class="btn btn-primary me-2 mb-4" tabindex="0">
@@ -126,7 +126,7 @@
                     <!-- Modal -->
                 </div>
             </div>
-            <div class="categories__card-wrapper col-lg-3">
+            <div class="categories__card-wrapper col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="card categories__card">
                     <div class="categories__icon">
                         <img src="{{asset('assets/img/icons/unicons/icon-services-nails.svg')}}" width="32px" alt="chart success">
@@ -139,7 +139,7 @@
                     <h4 class="card-header pt-2"><span>Nails</span></h4>
                 </div>
             </div>
-            <div class="categories__card-wrapper col-lg-3">
+            <div class="categories__card-wrapper col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="card categories__card">
                     <div class="categories__icon">
                         <img src="{{asset('assets/img/icons/unicons/icon-services-waxing.svg')}}" width="32px" alt="chart success">
@@ -152,7 +152,7 @@
                     <h4 class="card-header pt-2"><span>Waxing</span></h4>
                 </div>
             </div>
-            <div class="categories__card-wrapper col-lg-3">
+            <div class="categories__card-wrapper col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="card categories__card">
                     <div class="categories__icon">
                         <img src="{{asset('assets/img/icons/unicons/icon-services-beauty.svg')}}" width="32px" alt="chart success">
@@ -165,7 +165,7 @@
                     <h4 class="card-header pt-2"><span>Beauty</span></h4>
                 </div>
             </div>
-            <div class="categories__card-wrapper col-lg-3">
+            <div class="categories__card-wrapper col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="card categories__card">
                     <div class="categories__icon">
                         <img src="{{asset('assets/img/icons/unicons/icon-services-barbershop.svg')}}" width="32px" alt="chart success">
@@ -178,7 +178,7 @@
                     <h4 class="card-header pt-2"><span>Barbershop</span></h4>
                 </div>
             </div>
-            <div class="categories__card-wrapper col-lg-3">
+            <div class="categories__card-wrapper col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="card categories__card">
                     <div class="categories__icon">
                         <img src="{{asset('assets/img/icons/unicons/icon-services-eyebrows.svg')}}" width="32px" alt="chart success">
@@ -191,7 +191,7 @@
                     <h4 class="card-header pt-2"><span>Eyebrows</span></h4>
                 </div>
             </div>
-            <div class="categories__card-wrapper col-lg-3">
+            <div class="categories__card-wrapper col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="card categories__card">
                     <div class="categories__icon">
                         <img src="{{asset('assets/img/icons/unicons/icon-services-massage.svg')}}" width="32px" alt="chart success">
