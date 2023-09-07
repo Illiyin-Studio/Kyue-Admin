@@ -1,8 +1,8 @@
 @extends('layouts/contentNavbarLayout')
 
-@section('title', 'Account settings - Account')
+@section('title', 'Dashboard - User details')
 
-@section('page-script')
+@section('-script')
 <script src="{{asset('assets/js/pages-account-settings-account.js')}}"></script>
 @endsection
 
@@ -28,31 +28,20 @@
           <div class="modal fade" id="activeAccount" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
               <div class="modal-content">
-                <div class="modal-header">
-                  <h4 class="modal-title" id="modalCenterTitle">Are you sure to activate this account?</h4>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                  <div class="row">
-                    <div class="col mb-3">
-                      <label for="nameWithTitle" class="form-label">Name</label>
-                      <input type="text" id="nameWithTitle" class="form-control" placeholder="Enter Name">
-                    </div>
+                <div class="modal-header d-flex flex-column gap-3">
+                  <div class="modal-icon">
+                    <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
                   </div>
-                  <div class="row g-2">
-                    <div class="col mb-0">
-                      <label for="emailWithTitle" class="form-label">Email</label>
-                      <input type="text" id="emailWithTitle" class="form-control" placeholder="xxxx@xxx.xx">
-                    </div>
-                    <div class="col mb-0">
-                      <label for="dobWithTitle" class="form-label">DOB</label>
-                      <input type="text" id="dobWithTitle" class="form-control" placeholder="DD / MM / YY">
-                    </div>
+                  <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
+                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to activate this account?</h2>
+                    <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
+                      Remember that user reactivation carries inherent risks, and is critical to maintaining the security and integrity of your system. Proceed with caution and diligence to ensure safe reintegration into your platform.
+                    </span>
                   </div>
                 </div>
                 <div class="modal-footer">
-                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-                  <button type="button" class="btn btn-primary">Save changes</button>
+                  <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-primary w-50">Reactivate</button>
                 </div>
               </div>
             </div>
@@ -73,9 +62,6 @@
                 <span class="btn bg-label-primary">
                   Active
                 </span>
-                <button type="button" class="btn btn-danger" >
-                  Deactivate
-                </button>
               </div>
               @else
               <span class="btn bg-label-danger">
@@ -127,12 +113,35 @@
         </div>
         <form id="formAccountDeactivation">
           <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" name="accountActivation" id="accountActivation" />
-            <label class="form-check-label" for="accountActivation">I confirm my account deactivation</label>
+            <input class="form-check-input" type="checkbox" name="accountDeactivation" id="accountDeactivation" />
+            <label class="form-check-label" for="accountDeactivation">I confirm my account deactivation</label>
           </div>
-          <button type="button" class="btn btn-danger">
+          <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#nonActiveAccount">
             Deactivate
-          </button>      
+          </button>
+          <!-- Modal -->
+          <div class="modal fade" id="nonActiveAccount" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered" role="document" aria-hidden="true">
+              <div class="modal-content">
+                <div class="modal-header d-flex flex-column gap-3">
+                  <div class="modal-icon">
+                    <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
+                  </div>
+                  <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
+                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to Deactivate this account?</h2>
+                    <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
+                      Remember that user deactivate carries inherent risks, and is critical to maintaining the security and integrity of your system. Proceed with caution and diligence to ensure safe reintegration into your platform.
+                    </span>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-danger w-50">Deactivate</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        <!-- Modal -->  
         </form>
       </div>
       @endif

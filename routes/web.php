@@ -28,7 +28,15 @@ Route::get('/user', $controller_path . '\UserController@index')->name('user-page
 Route::get('/user/details', $controller_path . '\UserController@details')->name('user-page-details');
 
 // Categories
-Route::get('/categories', $controller_path . '\CategoriesController@index')->name('dashboard-categories');
+Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
+
+// Company
+Route::get('/company', $controller_path . '\CompanyController@index')->name('company-page');
+Route::get('/company/details', $controller_path . '\CompanyController@details')->name('company-page-details');
+
+// Staff 
+Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
+Route::get('/staff/details', $controller_path . '\StaffController@details')->name('staff-page-details');
 
 // Booking
 Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');

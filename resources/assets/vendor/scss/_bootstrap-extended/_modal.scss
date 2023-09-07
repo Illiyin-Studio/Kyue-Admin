@@ -36,11 +36,38 @@
     .btn-close {
       margin-top: -1.25rem;
     }
+
+    h2.modal-title {
+      font-weight: 600;
+    }
   }
+
+    .modal-content {
+      .modal-title-wrap {
+        .modal-title-textbox {
+          padding: 16px;
+          border-radius: 12px;
+          color: black !important;
+
+          &--warning {
+            background-color: #f6be2c17;  
+          }
+
+          &--danger {
+            background-color: #f6352c14;
+          }
+        }
+      }
+    }
+
+
 }
 
 // modal footer
 .modal-footer {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: nowrap !important;
   padding: $modal-footer-padding;
 }
 
@@ -71,9 +98,17 @@
   }
 
   .modal-content {
-    @include border-top-radius(0);
+
+  .modal-title-wrap {
+    span {
+      background-color: black;
+    }
+  }    
+  
   }
 }
+
+
 
 // Responsive
 // *******************************************************************************
