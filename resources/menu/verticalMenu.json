@@ -44,6 +44,15 @@
       "slug": ["dashboard-messages"]
     },
     {
+      "menuHeader": "Revenue"
+    },
+    {
+      "name": "Revenue",
+      "url": "/revenue",
+      "icon": "menu-icon tf-icons bx bx-dollar-circle",
+      "slug": ["dashboard-revenue"]
+    },
+    {
       "menuHeader": "Layout"
     },
     {

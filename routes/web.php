@@ -37,6 +37,10 @@ Route::get('/bookings/details', $controller_path . '\BookingsController@details'
 // Messages
 Route::get('/messages', $controller_path . '\MessagesController@index')->name('dashboard-messages');
 
+// Revenue
+Route::get('/revenue', $controller_path . '\RevenueController@index')->name('dashboard-revenue');
+Route::get('/revenue/details', $controller_path . '\RevenueController@details')->name('dashboard-revenue-details');
+
 // layout
 Route::get('/layouts/without-menu', $controller_path . '\layouts\WithoutMenu@index')->name('layouts-without-menu');
 Route::get('/layouts/without-navbar', $controller_path . '\layouts\WithoutNavbar@index')->name('layouts-without-navbar');
