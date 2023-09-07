@@ -6,6 +6,46 @@
       "icon": "menu-icon tf-icons bx bx-home-circle",
       "slug": ["dashboard"]
     },
+    
+    {
+      "menuHeader": "User"
+    },
+    {
+      "url": "/user",
+      "name": "User",
+      "icon": "menu-icon tf-icons bx bx-user",
+      "slug": ["user-page","user-page-details"]
+    },
+    {
+      "menuHeader": "Categories"
+    },
+    {
+      "name": "Categories",
+      "url": "/categories",
+      "icon": "menu-icon tf-icons bx bx-category",
+      "slug": ["dashboard-categories"]
+    },  
+    {
+      "menuHeader": "Bookings"
+    },
+    {
+      "name": "Bookings",
+      "url": "/bookings",
+      "icon": "menu-icon tf-icons bx bx-cart",
+      "slug": ["dashboard-booking"]
+    },
+    {
+      "menuHeader": "Messages"
+    },
+    {
+      "name": "Messages",
+      "url": "/messages",
+      "icon": "menu-icon tf-icons bx bx-chat",
+      "slug": ["dashboard-messages"]
+    },
+    {
+      "menuHeader": "Layout"
+    },
     {
       "name": "Settings",
       "icon": "menu-icon tf-icons bx bx-cog",
@@ -39,6 +79,7 @@
         }
       ]
     },
+<<<<<<< HEAD
     {
       "menuHeader": "User"
     },
@@ -76,6 +117,11 @@
       "slug": ["staff-page","staff-page-details"]
     },    
     {
+=======
+
+
+{
+>>>>>>> fd6c0da544896fd47be1354855b85c343d4d5a23
       "menuHeader": "Pages"
     },
     {
@@ -236,5 +282,6 @@
       "slug": ["documentation"],
       "target": "_blank"
     }
+    
   ]
 }

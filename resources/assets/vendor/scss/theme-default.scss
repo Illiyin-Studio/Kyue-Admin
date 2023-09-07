@@ -108,6 +108,16 @@ $primary-color: #66c1ee;
   }
 }
 
+// App Chat
+// ---------------------------------------------------------------------------
+.app-chat .sidebar-body .chat-contact-list li.active {
+  background-color: #5caed6
+}
+
+.app-chat .app-chat-history .chat-history .chat-message.chat-message-right .chat-message-text {
+  background-color: #5caed6!important
+}
+
 // Footer
 // ---------------------------------------------------------------------------
 @include template-footer-style(

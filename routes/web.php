@@ -38,6 +38,12 @@ Route::get('/company/details', $controller_path . '\CompanyController@details')-
 Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
 Route::get('/staff/details', $controller_path . '\StaffController@details')->name('staff-page-details');
 
+// Booking
+Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');
+Route::get('/bookings/details', $controller_path . '\BookingsController@details')->name('dashboard-booking-details');
+
+// Messages
+Route::get('/messages', $controller_path . '\MessagesController@index')->name('dashboard-messages');
 
 // layout
 Route::get('/layouts/without-menu', $controller_path . '\layouts\WithoutMenu@index')->name('layouts-without-menu');
