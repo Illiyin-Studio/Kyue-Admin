@@ -17,6 +17,24 @@
       "slug": ["user-page","user-page-details"]
     },
     {
+      "menuHeader": "Company"
+    },
+    {
+      "name": "Company",
+      "url": "/company",
+      "icon": "menu-icon tf-icons bx bx-buildings",
+      "slug": ["company-page","company-page-details"]
+    },
+    {
+      "menuHeader": "Staff"
+    },
+    {
+      "name": "Staff",
+      "url": "/staff",
+      "icon": "menu-icon tf-icons bx bx-user-pin",
+      "slug": ["staff-page","staff-page-details"]
+    },
+    {
       "menuHeader": "Categories"
     },
     {
@@ -79,42 +97,7 @@
         }
       ]
     },
-    {
-      "menuHeader": "User"
-    },
-    {
-      "url": "/user",
-      "name": "User",
-      "icon": "menu-icon tf-icons bx bx-user",
-      "slug": ["user-page","user-page-details"]
-    },
-    {
-      "menuHeader": "Categories"
-    },
-    {
-      "name": "Categories",
-      "url": "/categories",
-      "icon": "menu-icon tf-icons bx bx-category",
-      "slug": ["categories-page"]
-    },
-    {
-      "menuHeader": "Company"
-    },
-    {
-      "name": "Company",
-      "url": "/company",
-      "icon": "menu-icon tf-icons bx bx-buildings",
-      "slug": ["company-page","company-page-details"]
-    },
-    {
-      "menuHeader": "Staff"
-    },
-    {
-      "name": "Staff",
-      "url": "/staff",
-      "icon": "menu-icon tf-icons bx bx-user-pin",
-      "slug": ["staff-page","staff-page-details"]
-    },    
+        
 {
       "menuHeader": "Pages"
     },
