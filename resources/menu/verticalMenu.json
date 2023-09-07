@@ -79,7 +79,6 @@
         }
       ]
     },
-<<<<<<< HEAD
     {
       "menuHeader": "User"
     },
@@ -116,12 +115,7 @@
       "icon": "menu-icon tf-icons bx bx-user-pin",
       "slug": ["staff-page","staff-page-details"]
     },    
-    {
-=======
-
-
 {
->>>>>>> fd6c0da544896fd47be1354855b85c343d4d5a23
       "menuHeader": "Pages"
     },
     {
