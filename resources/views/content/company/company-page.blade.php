@@ -34,7 +34,7 @@
                 <thead>
                     <tr>
                         <th>No</th>
-                        <th>Company Name</th>
+                        <th>Company</th>
                         <th>Address</th>
                         <th>Postcode</th>
                         <th>City</th>

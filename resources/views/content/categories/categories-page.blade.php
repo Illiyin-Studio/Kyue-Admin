@@ -57,7 +57,7 @@
                   </div>
                 </div>
                 <!-- Content -->
-                <div class="modal-footer d-flex flex-sm-column">
+                <div class="modal-footer d-flex">
                   <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
                   <button type="button" class="btn btn-primary w-50">Add Categories</button>
                 </div>

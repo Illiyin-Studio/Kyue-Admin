@@ -34,6 +34,11 @@ Route::get('/categories', $controller_path . '\CategoriesController@index')->nam
 Route::get('/company', $controller_path . '\CompanyController@index')->name('company-page');
 Route::get('/company/details', $controller_path . '\CompanyController@details')->name('company-page-details');
 
+// Staff 
+Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
+Route::get('/staff/details', $controller_path . '\StaffController@details')->name('staff-page-details');
+
+
 // layout
 Route::get('/layouts/without-menu', $controller_path . '\layouts\WithoutMenu@index')->name('layouts-without-menu');
 Route::get('/layouts/without-navbar', $controller_path . '\layouts\WithoutNavbar@index')->name('layouts-without-navbar');
