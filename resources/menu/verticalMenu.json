@@ -41,7 +41,7 @@
       "name": "Categories",
       "url": "/categories",
       "icon": "menu-icon tf-icons bx bx-category",
-      "slug": ["dashboard-categories"]
+      "slug": ["categories-page"]
     },  
     {
       "menuHeader": "Bookings"
