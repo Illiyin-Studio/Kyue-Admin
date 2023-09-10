@@ -13,7 +13,7 @@ class CompanyController extends Controller
         $staticCompany = [
             (object) [
                 'id' => '1',
-                'companyName' => 'Star Web Systems',
+                'companyName' => 'Nihala Beuaty Salon',
                 'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
                 'postcode' => '11211',
                 'city' => 'Chicago',
@@ -121,18 +121,96 @@ class CompanyController extends Controller
         $staticCompany = [
             (object) [
                 'id' => '1',
-                'companyName' => 'Star Web Systems',
+                'companyName' => 'Nihala Beuaty Salon',
                 'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
+                'description' => 'A beauty salon is a business that deals with cosmetic, facial, and hair care for both men and women.',
                 'postcode' => '66156',
                 'city' => 'Chicago',
                 'country' => 'USA',
                 'owner' => 'John Doe',
                 'ownerPhoneNumber' => '+1155426',
-                'mainCategory' => 'Hair, Nails, Waxing',
+                'mainServices' => 'Haircut, Nails, Facial',
                 'heard' => 'Recommended by friend',
-                'status' => 1
+                'status' => 0
             ], // Example Static Company
         ];
-       return view('content.company.company-details-page', compact('staticCompany'));
+
+        // 0 : Active | 1 : Inactive
+        $staticStaff = [
+            (object) [
+                "id_staff" => 1,
+                "name" => "Solikin Al Nasr",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Star Web Systems',
+                "position" => "Owner",
+                'status' => 1
+            ],
+            (object)[
+                "id_staff" => 2,
+                "name" => "Fahmi",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Star Web Systems',
+                "position" => "Employee",
+                'status' => 1
+            ],
+            (object)[
+                "id_staff" => 3,
+                "name" => "Evan",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Star Web Systems',
+                "position" => "Employee",
+                'status' => 1
+            ],
+            (object)[
+                "id_staff" => 4,
+                "name" => "Firman",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Data Analyst Corp',
+                "position" => "Employee",
+                'status' => 0
+            ],
+            (object)[
+                "id_staff" => 5,
+                "name" => "Windah",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Data Analyst Corp',
+                "position" => "Employee",
+                'status' => 0
+            ],
+            (object)[
+                "id_staff" => 6,
+                "name" => "Bayu",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Star Web Systems',
+                "position" => "Employee",
+                'status' => 0
+            ],
+            (object)[
+                "id_staff" => 7,
+                "name" => "Windah",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Star Web Systems',
+                "position" => "Employee",
+                'status' => 1
+            ],
+            (object)[
+                "id_staff" => 8,
+                "name" => "Windah",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Data Analyst Corp',
+                "position" => "Employee",
+                'status' => 0
+            ],
+            (object)[
+                "id_staff" => 9,
+                "name" => "Windah",
+                "email" => "solikin@mail.co",
+                'companyName' => 'Star Web Systems',
+                "position" => "Employee",
+                'status' => 1
+            ],
+        ];
+
+       return view('content.company.company-details-page', compact('staticCompany','staticStaff'));
     }   
 }

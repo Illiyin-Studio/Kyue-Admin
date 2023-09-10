@@ -1,5 +1,5 @@
 {
-    "/assets/vendor/js/bootstrap.js": "/assets/vendor/js/bootstrap.js?id=09fd4539792039484f63ddc7d6ad183e",
+    "/assets/vendor/js/bootstrap.js": "/assets/vendor/js/bootstrap.js?id=819b83e112f7e77f5a6e6c4036fa877e",
     "/assets/vendor/js/helpers.js": "/assets/vendor/js/helpers.js?id=652de0c924a4f3bc12038b97f836031c",
     "/assets/vendor/js/menu.js": "/assets/vendor/js/menu.js?id=7c32224f344a4a7c8370786c19e0ba03",
     "/assets/vendor/libs/apex-charts/apexcharts.js": "/assets/vendor/libs/apex-charts/apexcharts.js?id=716f6e16e2af9867f48fd8ea2bbc57bd",
@@ -21,6 +21,7 @@
     "/assets/vendor/css/theme-default.css": "/assets/vendor/css/theme-default.css?id=a936e0f612cfbabc04ba6e41c34ea836",
     "/assets/vendor/css/pages/page-misc.css": "/assets/vendor/css/pages/page-misc.css?id=6d56c07127f671ad0b498633118dd893",
     "/assets/vendor/css/pages/page-icons.css": "/assets/vendor/css/pages/page-icons.css?id=a8b868ea376ebd3b2fe67e93022c550f",
+    "/assets/vendor/css/pages/page-company.css": "/assets/vendor/css/pages/page-company.css?id=5ea172a2989e8beaba7591920358fbec",
     "/assets/vendor/css/pages/page-categories.css": "/assets/vendor/css/pages/page-categories.css?id=6de7822380b9fa92c2e911f6c08466c6",
     "/assets/vendor/css/pages/page-bookings.css": "/assets/vendor/css/pages/page-bookings.css?id=b2753510bf0f09349f71650d7bc5dcb1",
     "/assets/js/config.js": "/assets/js/config.js?id=ef35f2b04fd5a37df33c779678ea87da",

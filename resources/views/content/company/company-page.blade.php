@@ -28,7 +28,7 @@
     </div>
 
     <div class="card">
-        <h4 class="card-header">User Data List</h4>
+        <h4 class="card-header">Company Data List</h4>
         <div class="card-body">
             <table id="userDataList" class="table">
                 <thead>
