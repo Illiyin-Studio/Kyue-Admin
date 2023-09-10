@@ -154,7 +154,6 @@
                         <th>No</th>
                         <th>Name</th>
                         <th>Email</th>
-                        <th>Company</th>
                         <th>Position</th>
                         <th>Status</th>
                         <th>Action</th>
@@ -167,7 +166,6 @@
                         <td>{{ $staff->id_staff }}</td>
                         <td>{{ $staff->name }}</td>
                         <td>{{ $staff->email }}</td>
-                        <td>{{ $staff->companyName }}</td>
                         <td>{{ $staff->position }}</td>
                         <td>
                             @if($staff->status === 0) 
