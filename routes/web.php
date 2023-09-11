@@ -31,8 +31,8 @@ Route::get('/user/details', $controller_path . '\UserController@details')->name(
 Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
 
 // Partner
-Route::get('/partner', $controller_path . '\partnerController@index')->name('partner-page');
-Route::get('/partner/details', $controller_path . '\partnerController@details')->name('partner-page-details');
+Route::get('/partner', $controller_path . '\PartnerController@index')->name('partner-page');
+Route::get('/partner/details', $controller_path . '\PartnerController@details')->name('partner-page-details');
 
 // Staff 
 Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
