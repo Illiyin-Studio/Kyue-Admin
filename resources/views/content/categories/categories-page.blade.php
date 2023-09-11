@@ -4,7 +4,6 @@
 
 @section('vendor-style')
     <link rel="stylesheet" href="{{asset('assets/vendor/css/pages/page-categories.css')}}">
-    <link href="{{ asset('assets/vendor/libs/DataTables/datatables.css') }}" rel="stylesheet">
 @endsection
 
 @section('vendor-script')

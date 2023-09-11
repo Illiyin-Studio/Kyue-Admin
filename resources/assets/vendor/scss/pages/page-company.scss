@@ -1,0 +1,139 @@
+.bookingReview {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+
+    .bookingReviewTitle {
+        font-size: 20px;
+        font-weight: 500;
+        color: #162238;
+        line-height: 1.20;
+    }
+
+    .bookingReviewGroup {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+
+        .bookingReviewItem {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 16px;
+            width: 100%;
+
+            .reviewProfile {
+                display: block;
+                width: 48px;
+                height: 48px;
+                border-radius: 100%;
+                overflow: hidden;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 100%;
+                }
+            }
+
+            .reviewContent {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                width: 100%;
+
+                .reviewHeader {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: flex-start;
+                    justify-content: space-between;
+                    gap: 16px;
+                    width: 100%;
+
+                    .reviewNameRating {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 6px;
+
+                        .reviewName {
+                            font-size: 16px;
+                            font-weight: 500;
+                            line-height: 1.25;
+                            color: #162238;
+                        }
+
+                        .reviewRating {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: flex-start;
+                            gap: 6px;
+
+                            .IconStarSM {
+                                path {
+                                    fill: #E0E3EB;
+                                }
+
+                                &.active {
+                                    path {
+                                        fill: #FD964B;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .reviewDatesText {
+                        font-size: 14px;
+                        font-weight: 400;
+                        line-height: 1.57;
+                        color: #959EAE;
+                    }
+                }
+
+                .reviewDetail {
+                    display: inline-block;
+                    width: 100%;
+
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.50;
+                    color: #162238;
+
+                    .reviewDetailReadMore {
+                        cursor: pointer;
+                        display: inline;
+                        color: #66C1EE;
+                    }
+
+                    .reviewDetailText {
+                        display: inline;
+                        width: 100%;
+                    }
+                }
+            }
+        }
+
+        .divider {
+            display: block;
+            width: 100%;
+            height: 1px;
+            background-color: #E0E3EB;
+        }
+    }
+
+    .showMore {
+        width: 100%;
+        text-align: center;
+
+        color: #66C1EE;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+}

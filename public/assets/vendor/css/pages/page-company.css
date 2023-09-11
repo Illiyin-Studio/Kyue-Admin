@@ -1,0 +1,116 @@
+.bookingReview {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+.bookingReview .bookingReviewTitle {
+  font-size: 20px;
+  font-weight: 500;
+  color: #162238;
+  line-height: 1.2;
+}
+.bookingReview .bookingReviewGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  width: 100%;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewProfile {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 100%;
+  overflow: hidden;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewProfile img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 100%;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewHeader .reviewNameRating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewHeader .reviewNameRating .reviewName {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #162238;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewHeader .reviewNameRating .reviewRating {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 6px;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewHeader .reviewNameRating .reviewRating .IconStarSM path {
+  fill: #E0E3EB;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewHeader .reviewNameRating .reviewRating .IconStarSM.active path {
+  fill: #FD964B;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewHeader .reviewDatesText {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.57;
+  color: #959EAE;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewDetail {
+  display: inline-block;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #162238;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewDetail .reviewDetailReadMore {
+  cursor: pointer;
+  display: inline;
+  color: #66C1EE;
+}
+.bookingReview .bookingReviewGroup .bookingReviewItem .reviewContent .reviewDetail .reviewDetailText {
+  display: inline;
+  width: 100%;
+}
+.bookingReview .bookingReviewGroup .divider {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: #E0E3EB;
+}
+.bookingReview .showMore {
+  width: 100%;
+  text-align: center;
+  color: #66C1EE;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
