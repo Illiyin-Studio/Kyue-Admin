@@ -782,65 +782,101 @@
   // --------------------------------------------------------------------
   const increaseOfWeekEl = document.querySelector('#increaseOfWeek'),
     increaseOfWeekConfig = {
-      series: [14],
-      chart: {
-        width: 60,
-        height: 60,
-        type: 'radialBar'
-      },
-      plotOptions: {
-        radialBar: {
-          startAngle: 0,
-          endAngle: 360,
-          strokeWidth: '8',
-          hollow: {
-            margin: 2,
-            size: '45%'
-          },
-          track: {
-            strokeWidth: '50%',
-            background: '#66c1ee4d'
-          },
-          dataLabels: {
-            show: true,
-            name: {
-              show: false
-            },
-            value: {
-              offsetY: 5,
-              color: '#697a8d',
-              fontSize: '13px',
-              show: true
-            }
-          }
+      series: [
+        {
+          name:'Total Withdraw',
+          data: [24, 21, 30, 22, 42, 26, 35]
         }
+      ],
+      chart: {
+        height: 215,
+        parentHeightOffset: 0,
+        parentWidthOffset: 0,
+        toolbar: {
+          show: false
+        },
+        type: 'area'
       },
-      fill: {
-        type: 'solid',
-        colors: '#66c1ee'
+      dataLabels: {
+        enabled: false
       },
       stroke: {
-        lineCap: 'round'
+        width: 2,
+        curve: 'smooth',
+        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+      },
+      legend: {
+        show: false
+      },
+      markers: {
+        size: 6,
+        colors: 'transparent',
+        strokeColors: 'transparent',
+        strokeWidth: 4,
+        discrete: [
+          {
+            fillColor: config.colors.white,
+            seriesIndex: 0,
+            dataPointIndex: 7,
+            strokeColor: config.colors.primary,
+            strokeWidth: 2,
+            size: 6,
+            radius: 8
+          }
+        ],
+        hover: {
+          size: 7
+        }
+      },
+      colors: [config.colors.primary],
+      fill: {
+        type: 'gradient',
+        gradient: {
+          shade: shadeColor,
+          shadeIntensity: 0.6,
+          opacityFrom: 0.5,
+          opacityTo: 0.25,
+          stops: [0, 95, 100]
+        },
+        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
       },
       grid: {
+        borderColor: borderColor,
+        strokeDashArray: 3,
         padding: {
-          top: -10,
-          bottom: -15,
+          top: -20,
+          bottom: -8,
           left: -10,
-          right: -10
+          right: 8
         }
       },
-      states: {
-        hover: {
-          filter: {
-            type: 'none'
-          }
+      xaxis: {
+        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        axisBorder: {
+          show: true
         },
-        active: {
-          filter: {
-            type: 'none'
+        axisTicks: {
+          show: true
+        },
+        labels: {
+          show: true,
+          style: {
+            fontSize: '10px',
+            colors: axisColor
           }
         }
+      },
+      yaxis: {
+        labels: {
+          style: {
+          colors: '#000000',
+          fontSize: '12px'
+        },
+          show: true
+        },
+        min: 10,
+        max: 50,
+        tickAmount: 4
       }
     };
   if (typeof increaseOfWeekEl !== undefined && increaseOfWeekEl !== null) {
