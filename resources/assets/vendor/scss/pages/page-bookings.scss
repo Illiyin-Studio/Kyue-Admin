@@ -1,6 +1,27 @@
 @import '../_custom-variables/pages';
 @import '../_bootstrap-extended/include';
+@import '../theme-default.scss';
 
 .booking{
   background-color: darkblue;
+}
+.booking-details{
+  .card-header{
+    border-bottom-width: 1px;
+  }
+  .order-price{
+    color: $primary-color;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-lg;
+  }  
+  .order-total-price{
+    color: $primary-color;
+    font-size: $font-size-lg;
+  }
+  .order-comment{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 240px;    
+  }
 }

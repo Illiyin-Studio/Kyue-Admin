@@ -30,9 +30,9 @@ Route::get('/user/details', $controller_path . '\UserController@details')->name(
 // Categories
 Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
 
-// Company
-Route::get('/company', $controller_path . '\CompanyController@index')->name('company-page');
-Route::get('/company/details', $controller_path . '\CompanyController@details')->name('company-page-details');
+// Partner
+Route::get('/partner', $controller_path . '\partnerController@index')->name('partner-page');
+Route::get('/partner/details', $controller_path . '\partnerController@details')->name('partner-page-details');
 
 // Staff 
 Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class CompanyController extends Controller
+class PartnerController extends Controller
 {
    public function index() 
     {
@@ -112,7 +112,7 @@ class CompanyController extends Controller
             ], // Example Static Company
         ];
 
-        return view('content.company.company-page', compact('staticCompany'));
+        return view('content.partner.partner-page', compact('staticCompany'));
     }
 
     public function details() {

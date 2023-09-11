@@ -1,6 +1,6 @@
 @extends('layouts/contentNavbarLayout')
 
-@section('title', 'Dashboard - Company details')
+@section('title', 'Dashboard - Partner details')
 
 @section('vendor-style')
     <link rel="stylesheet" href="{{ asset('assets/vendor/css/pages/page-company.css') }}">
@@ -24,7 +24,7 @@
 
 @section('content')
 <h4 class="fw-bold py-3 mb-4">
-  <span class="text-muted fw-light">Company /</span> Details
+  <span class="text-muted fw-light">Partner /</span> Details
 </h4>
 
 <div class="row">
@@ -33,7 +33,7 @@
     @if($company->status === 1)
     <div class="d-flex justify-content-between alert alert-danger p-4" role="alert">
         <div class="d-flex flex-column gap-1">
-          <span class="fw-bold fs-5"> We noticed this Company is currently inactive.</span>
+          <span class="fw-bold fs-5"> We noticed this Partner is currently inactive.</span>
           <span class="fw-normal fs-6"> Don't miss out!, To reactivate it click the "Activate" button to get back in action.</span>
         </div> 
         <div class="">
@@ -49,9 +49,9 @@
                     <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
                   </div>
                   <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
-                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to activate this Company?</h2>
+                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to activate this Partner?</h2>
                     <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
-                      Remember that company reactivation carries inherent risks, and is critical to maintaining the security. Proceed with caution and diligence to ensure safe reintegration into your platform.
+                      Remember that partner reactivation carries inherent risks, and is critical to maintaining the security. Proceed with caution and diligence to ensure safe reintegration into your platform.
                     </span>
                   </div>
                 </div>
@@ -67,7 +67,7 @@
     </div>
     @endif
     <div class="card mb-4">
-      <h5 class="card-header">Company Details</h5>
+      <h5 class="card-header">Partner Details</h5>
       <!-- Account -->
       <div class="card-body">
         <div class="d-flex align-items-start align-items-sm-center gap-4">
@@ -286,14 +286,14 @@
       <div class="card-body">
         <div class="mb-3 col-12 mb-0">
           <div class="alert alert-warning">
-            <h6 class="alert-heading fw-bold mb-1">Are you sure you want to deactive this company?</h6>
-            <p class="mb-0">Once you deactive this company, All company activity on this website will be stopped.</p>
+            <h6 class="alert-heading fw-bold mb-1">Are you sure you want to deactive this partner?</h6>
+            <p class="mb-0">Once you deactive this partner, All partner activity on this website will be stopped.</p>
           </div>
         </div>
         <form id="formAccountDeactivation">
           <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" name="accountDeactivation" id="accountDeactivation" />
-            <label class="form-check-label" for="accountDeactivation">I confirm this company deactivation</label>
+            <label class="form-check-label" for="accountDeactivation">I confirm my partner deactivation</label>
           </div>
           <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#nonActiveAccount">
             Deactivate
@@ -307,9 +307,9 @@
                     <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
                   </div>
                   <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
-                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to Deactivate this company?</h2>
+                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to Deactivate this partner?</h2>
                     <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
-                      Remember that company deactivation carries inherent risks, and is critical to maintaining the security. Proceed with caution and diligence to ensure safe reintegration into your platform.
+                      Remember that partner deactivation carries inherent risks, and is critical to maintaining the security. Proceed with caution and diligence to ensure safe reintegration into your platform.
                     </span>
                   </div>
                 </div>

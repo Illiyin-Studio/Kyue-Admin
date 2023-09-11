@@ -1,0 +1,15 @@
+@import '../_custom-variables/pages';
+@import '../_bootstrap-extended/include';
+
+.dashboard{
+  .dashboard-nav-pills{
+    border-bottom: 1px solid $gray-100;
+  }
+  .dashboard-nav-item{
+    flex-grow: 1;
+
+    button{
+      border-radius: unset;
+    }
+  }
+}

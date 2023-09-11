@@ -22,7 +22,7 @@
 @section('content')
     <div class="py-3 mb-4 d-flex align-items-center justify-content-between">
         <h4 class="fw-bold ">
-            <span class="text-muted fw-light">Company /</span> Data list
+            <span class="text-muted fw-light">Partner /</span> Data list
         </h4>
         <a class="btn btn-primary text-white">Add Data</a>
     </div>
@@ -34,7 +34,7 @@
                 <thead>
                     <tr>
                         <th>No</th>
-                        <th>Company</th>
+                        <th>partner</th>
                         <th>Address</th>
                         <th>Postcode</th>
                         <th>City</th>
@@ -62,7 +62,7 @@
                         </td>
                         <td>
                             <div class="d-flex justify-content-center gap-2">
-                                <a href="/company/details" class="btn btn-md btn-primary text-white">Details</a>
+                                <a href="/partner/details" class="btn btn-md btn-primary text-white">Details</a>
                                 <div class="">
                                     <a class="btn btn-md btn-danger text-white" data-bs-toggle="modal" data-bs-target="#deleteCompany">
                                     Delete
@@ -76,9 +76,9 @@
                                             <img src="{{asset('assets/img/icons/unicons/icon-danger.svg')}}" width="100px" alt="chart success">
                                             </div>
                                             <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
-                                            <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to delete this Company?</h2>
+                                            <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to delete this Partner?</h2>
                                             <span class="modal-title-textbox modal-title-textbox--danger text-black text-center">
-                                                This process is irreversible, and all data related to this company will be permanently deleted. Please carefully consider this decision before proceeding.
+                                                This process is irreversible, and all data related to this partner will be permanently deleted. Please carefully consider this decision before proceeding.
                                             </span>
                                             </div>
                                         </div>

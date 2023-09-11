@@ -4,6 +4,7 @@
 
 @section('vendor-style')
 <link rel="stylesheet" href="{{asset('assets/vendor/libs/apex-charts/apex-charts.css')}}">
+<link rel="stylesheet" href="{{asset('assets/vendor/css/pages/page-dashboard.css')}}">
 @endsection
 
 @section('vendor-script')
@@ -33,8 +34,7 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                  <a class="dropdown-item" href="/booking">View More</a>
-                  <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                  <a class="dropdown-item" href="/booking">View Detail</a>                  
                 </div>
               </div>
             </div>
@@ -58,8 +58,7 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                  <a class="dropdown-item" href="/revenue">View More</a>
-                  <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                  <a class="dropdown-item" href="/revenue">View Detail</a>                  
                 </div>
               </div>
             </div>
@@ -83,8 +82,7 @@
                   <i class="bx bx-dots-vertical-rounded"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                  <a class="dropdown-item" href="/user">View More</a>
-                  <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                  <a class="dropdown-item" href="/user">View Detail</a>                  
                 </div>
               </div>
             </div>
@@ -122,26 +120,23 @@
     </div>
   </div>
 </div>
-<div class="row">
+<div class="row dashboard">
   <!-- Expense Overview -->
   <div class="col-md-12 col-lg-12 order-1 mb-4">
     <div class="card h-100">
       <div class="card-header">
-        <ul class="nav nav-pills" role="tablist">
-          <li class="nav-item">
-            <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-tabs-line-card-income" aria-controls="navs-tabs-line-card-income" aria-selected="true">Revenue</button>
+        <ul class="nav nav-pills dashboard-nav-pills" role="tablist">
+          <li class="nav-item dashboard-nav-item">
+            <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-tabs-revenue" aria-controls="navs-tabs-revenue" aria-selected="true">Revenue</button>
           </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-tabs-expenses" aria-controls="navs-tabs-expenses" aria-selected="true">Expenses</button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-tabs-profit" aria-controls="navs-tabs-profit" aria-selected="true">Profit</button>
+          <li class="nav-item dashboard-nav-item">
+            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-tabs-withdraw" aria-controls="navs-tabs-withdraw" aria-selected="true">Withdraw</button>
           </li>
         </ul>
       </div>
       <div class="card-body px-0">
         <div class="tab-content p-0">
-          <div class="tab-pane fade show active" id="navs-tabs-line-card-income" role="tabpanel">
+          <div class="tab-pane fade show active" id="navs-tabs-revenue" role="tabpanel">
             <div class="d-flex gap-3 p-4 pt-3">
               <div class="avatar-wrap">
                 <div class="avatar avatar-icon flex-shrink-0">
@@ -165,29 +160,40 @@
                 <div id="expensesOfWeek"></div>
               </div>
               <div>
-                <p class="mb-n1 mt-1">Expenses This Week</p>
+                <p class="mb-n1 mt-1">Revenue This Week</p>
                 <small class="text-muted">$39 less than last week</small>
               </div>
             </div>
           </div>
-          <div class="tab-pane fade show" id="navs-tabs-expenses" role="tabpanel">
-            <div id="incomeChart"></div>
-            <div class="d-flex justify-content-center pt-4 gap-2">
+          <div class="tab-pane fade show" id="navs-tabs-withdraw" role="tabpanel">
+            <div class="d-flex gap-3 p-4 pt-3">
+              <div class="avatar-wrap">
+                <div class="avatar avatar-icon flex-shrink-0">
+                  <img src="{{asset('assets/img/icons/unicons/dollar-outline.svg')}}" alt="chart success" class="rounded">
+                </div>
+              </div> 
               <div>
-                <p class="mb-n1 mt-1">Expenses Tabs 2</p>
-                <small class="text-muted">Expenses Tabs 2</small>
+                <small class="text-muted d-block">Total Withdraw</small>
+                <div class="d-flex align-items-center">
+                  <h6 class="mb-0 me-1">$233.60</h6>
+                  <small class="text-success fw-semibold">
+                    <i class='bx bx-chevron-up'></i>
+                    42.9%
+                  </small>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="tab-pane fade show" id="navs-tabs-profit" role="tabpanel">
-            <div id="incomeChart"></div>
+            <div id="increaseOfWeek"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
+              <div class="flex-shrink-0">
+                <div id="increaseOfWeek"></div>
+              </div>
               <div>
-                <p class="mb-n1 mt-1">Profit Tabs 3</p>
-                <small class="text-muted">Profit Tabs 3</small>
+                <p class="mb-n1 mt-1">Withdraw This Week</p>
+                <small class="text-muted">$12 less than last week</small>
               </div>
             </div>
-          </div>
+          </div>          
         </div>
       </div>
     </div>
@@ -246,7 +252,9 @@
             </div>
           </div>
           <div class="tab-pane fade show" id="userLoggedIn" role="tabpanel">
-            <div id="incomeChart"></div>
+            <div class="flex-shriink-0">
+              <div id="incomeChart"></div>
+            </div>
             <div class="d-flex justify-content-center pt-4 gap-2">
               <div>
                 <p class="mb-n1 mt-1">User Logged in</p>
@@ -255,7 +263,9 @@
             </div>
           </div>
           <div class="tab-pane fade show" id="userNonActive" role="tabpanel">
-            <div id="incomeChart"></div>
+            <div class="flex-shrink-0">
+              <div id="incomeChart"></div>
+            </div>
             <div class="d-flex justify-content-center pt-4 gap-2">
               <div>
                 <p class="mb-n1 mt-1">User Non Active</p>
