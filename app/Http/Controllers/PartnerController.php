@@ -211,6 +211,6 @@ class PartnerController extends Controller
             ],
         ];
 
-       return view('content.company.company-details-page', compact('staticCompany','staticStaff'));
+       return view('content.partner.partner-details-page', compact('staticCompany','staticStaff'));
     }   
 }
