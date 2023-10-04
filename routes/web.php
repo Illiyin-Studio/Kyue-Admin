@@ -15,13 +15,25 @@ use Illuminate\Support\Facades\Route;
 
 $controller_path = 'App\Http\Controllers';
 
+// Authentication
+Route::get('/auth/login-basic', $controller_path . '\authentications\LoginBasic@index')->name('auth-login-basic');
+Route::post('/auth/login', $controller_path . '\authentications\LoginBasic@login')->name('auth-login');
+Route::post('/auth/logout', $controller_path . '\authentications\LoginBasic@logout')->name('auth-logout');
+Route::get('/auth/register-basic', $controller_path . '\authentications\RegisterBasic@index')->name('auth-register-basic');
+Route::get('/auth/forgot-password-basic', $controller_path . '\authentications\ForgotPasswordBasic@index')->name('auth-reset-password-basic');
+Route::get('/auth/forgot-password', $controller_path . '\authentications\ForgotPasswordBasic@store')->name('auth-reset-password');
+
 // Example Middleware
-Route::middleware('ExampleMiddleware')->group(function () {
+Route::middleware('SessionMiddleware')->group(function () {
+    $controller_path = 'App\Http\Controllers';    
+});
+
+Route::group(['middleware' => 'admin.session' ], function () {
     $controller_path = 'App\Http\Controllers';
+    Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
 });
 
 // Dashboard
-Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
 
 // User
 Route::get('/user', $controller_path . '\UserController@index')->name('user-page');
@@ -66,13 +78,6 @@ Route::get('/pages/account-settings-notifications', $controller_path . '\pages\A
 Route::get('/pages/account-settings-connections', $controller_path . '\pages\AccountSettingsConnections@index')->name('pages-account-settings-connections');
 Route::get('/pages/misc-error', $controller_path . '\pages\MiscError@index')->name('pages-misc-error');
 Route::get('/pages/misc-under-maintenance', $controller_path . '\pages\MiscUnderMaintenance@index')->name('pages-misc-under-maintenance');
-
-// authentication
-Route::get('/auth/login-basic', $controller_path . '\authentications\LoginBasic@index')->name('auth-login-basic');
-Route::post('/auth/login', $controller_path . '\authentications\LoginBasic@login')->name('auth-login');
-Route::post('/auth/logout', $controller_path . '\authentications\LoginBasic@logout')->name('auth-logout');
-Route::get('/auth/register-basic', $controller_path . '\authentications\RegisterBasic@index')->name('auth-register-basic');
-Route::get('/auth/forgot-password-basic', $controller_path . '\authentications\ForgotPasswordBasic@index')->name('auth-reset-password-basic');
 
 // cards
 Route::get('/cards/basic', $controller_path . '\cards\CardBasic@index')->name('cards-basic');
