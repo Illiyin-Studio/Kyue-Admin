@@ -1,12 +1,14 @@
 /public/build
 /public/hot
 /public/storage
+/public/assets
 /storage/*.key
 /vendor
 .env
 .env.backup
 .env.production
 .phpunit.result.cache
+mix-manifest.json
 Homestead.json
 Homestead.yaml
 node_modules

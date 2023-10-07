@@ -11,10 +11,10 @@ document.addEventListener('DOMContentLoaded', function (e) {
     console.log("2222222222");
 
     // Update/reset categories image 
-    let categoriesImg = document.getElementById('uploadedCategories');
+    let categoriesImg = document.getElementById('categoriesIconModal');
     const categoriesInput = document.querySelector('.categories-file-input'),
     resetCategoriesInput = document.querySelector('.categories-image-reset');
-
+    const savedImage = categoriesImg.src;
     console.log(categoriesImg); 
     
     if (categoriesImg) {
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function (e) {
       };
       resetCategoriesInput.onclick = () => {
         categoriesInput.value = '';
-        categoriesImg.src = resetImage;
+        categoriesImg.src = savedImage;
       };
     }
 

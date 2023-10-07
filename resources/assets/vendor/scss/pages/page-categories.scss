@@ -1,7 +1,7 @@
 .categories {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    // gap: 48px;
     
     .card {
         &.categories__card {
@@ -12,6 +12,8 @@
     }
    
     &__icon {
+        width: 70px;
+        height: 70px;
         position:absolute; 
         top:0; 
         left:0;
@@ -36,5 +38,9 @@
         }
     }
 
-
+    form{
+        .account-file-input{
+            display: none;
+        }
+    }
 }
