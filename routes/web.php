@@ -31,6 +31,12 @@ Route::middleware('SessionMiddleware')->group(function () {
 Route::group(['middleware' => 'admin.session' ], function () {
     $controller_path = 'App\Http\Controllers';
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
+
+    // Categories
+    Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
+    Route::get('/categories-show/{id}', $controller_path . '\CategoriesController@showCategory')->name('categories-show');
+    Route::post('/categories-update', $controller_path . '\CategoriesController@updateCategory')->name('categories-update');
+    Route::post('/categories-store', $controller_path . '\CategoriesController@storeCategory')->name('categories-store');
 });
 
 // Dashboard
@@ -38,9 +44,6 @@ Route::group(['middleware' => 'admin.session' ], function () {
 // User
 Route::get('/user', $controller_path . '\UserController@index')->name('user-page');
 Route::get('/user/details', $controller_path . '\UserController@details')->name('user-page-details');
-
-// Categories
-Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
 
 // Partner
 Route::get('/partner', $controller_path . '\partnerController@index')->name('partner-page');
