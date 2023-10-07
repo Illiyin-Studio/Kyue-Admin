@@ -1,7 +1,6 @@
 .categories {
   display: flex;
   flex-direction: column;
-  gap: 48px;
 }
 .categories .card.categories__card {
   width: 100%;
@@ -9,6 +8,8 @@
   position: relative;
 }
 .categories__icon {
+  width: 70px;
+  height: 70px;
   position: absolute;
   top: 0;
   left: 0;
@@ -27,4 +28,7 @@
 }
 .categories__card-wrapper {
   margin-top: 64px !important;
+}
+.categories form .account-file-input {
+  display: none;
 }
