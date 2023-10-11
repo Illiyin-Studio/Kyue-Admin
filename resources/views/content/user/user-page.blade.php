@@ -47,7 +47,6 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- Fetch Static User --}}
                 @foreach ($data->data as $customer)
                 <tr>
                     <td>{{ $loop->index+1 }}</td>
