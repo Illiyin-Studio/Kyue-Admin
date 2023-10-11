@@ -213,8 +213,8 @@
         <div class="modal fade" id="categoryEditModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <form class="modal-content" id="categoriesUpdateForm" action="" enctype="multipart/form-data">
-                    <div class="modal-conte@csrfnt">
-                        
+                    <div class="modal-content">
+                    @csrf
                         <input type="hidden" id="utoken" value="{{ Session::get('token') }}"/> 
                         <div class="modal-header">
                             <h3 class="modal-title w-100 text-center" id="modalCenterTitle">Edit Categories</h3>
