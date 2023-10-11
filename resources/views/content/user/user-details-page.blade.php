@@ -6,48 +6,105 @@
 <script src="{{asset('assets/js/pages-account-settings-account.js')}}"></script>
 @endsection
 
+@section('page-script')
+<script type="text/javascript">
+  $(document).ready(function() {
+    $('#reactivateForm').submit(function(e) {
+      e.preventDefault();
+      const formdata = new FormData(this);
+      $.ajax({
+        type: 'POST',
+        url: '/customer-update-status',
+        data: formdata,
+        processData: false,
+        contentType: false,
+        headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        },
+        success: function(response) {
+          $('#activeAccount').modal('hide');
+          location.reload();
+        },
+        error: function(xhr) {
+          console.log(xhr);
+        }
+      });
+    });
+    $('#formAccountDeactivation').submit(function(e) {
+      e.preventDefault();
+      const formdata = new FormData(this);
+      
+      $.ajax({
+        type: 'POST',
+        url: '/customer-update-status',
+        data: formdata,
+        processData: false,
+        contentType: false,
+        headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        },
+        success: function(response) {
+          $('#nonActiveAccount').modal('hide');
+          location.reload();
+        },
+        error: function(xhr) {
+          console.log(xhr);
+        }
+      });
+    });
+
+    $('#accountDeactivation').on('change', function() {
+      {
+        (this).checked ? $('#buttonDeactivation').removeAttr("disabled").button('refresh') : $('#buttonDeactivation').attr("disabled", "disabled").button('refresh')
+      }
+    })
+  })
+</script>
+@endsection
+
 @section('content')
 <h4 class="fw-bold py-3 mb-4">
-  <span class="text-muted fw-light">User /</span> Details
+  <a href="/customer" class="text-muted fw-light">User</a> / Details
 </h4>
 
 <div class="row">
-  @foreach($staticUser as $user)
   <div class="col-md-12">
-    @if($user->status === 1)
+    @if($data->data->soft_delete === 1)
     <div class="d-flex justify-content-between alert alert-danger p-4" role="alert">
-        <div class="d-flex flex-column gap-1">
-          <span class="fw-bold fs-5"> We noticed this account is currently inactive.</span>
-          <span class="fw-normal fs-6"> Don't miss out!, To reactivate it click the "Activate" button to get back in action.</span>
-        </div> 
-        <div class="">
-          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#activeAccount">
-            Activate
-          </button>
-          <!-- Modal -->
-          <div class="modal fade" id="activeAccount" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered" role="document">
-              <div class="modal-content">
-                <div class="modal-header d-flex flex-column gap-3">
-                  <div class="modal-icon">
-                    <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
-                  </div>
-                  <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
-                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to activate this account?</h2>
-                    <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
-                      Remember that user reactivation carries inherent risks, and is critical to maintaining the security and integrity of your system. Proceed with caution and diligence to ensure safe reintegration into your platform.
-                    </span>
-                  </div>
+      <div class="d-flex flex-column gap-1">
+        <span class="fw-bold fs-5"> We noticed this account is currently inactive.</span>
+        <span class="fw-normal fs-6"> Don't miss out!, To reactivate it click the "Activate" button to get back in action.</span>
+      </div>
+      <div class="">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#activeAccount">
+          Activate
+        </button>
+        <!-- Modal -->
+        <div class="modal fade" id="activeAccount" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <form class="modal-content" id="reactivateForm">
+              {{ csrf_field() }}
+              <input type="hidden" name="user_uuid" id="user_uuid" value="{{$data->data->uuid}}">
+              <div class="modal-header d-flex flex-column gap-3">
+                <div class="modal-icon">
+                  <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
                 </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
-                  <button type="button" class="btn btn-primary w-50">Reactivate</button>
+                <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
+                  <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to activate this account?</h2>
+                  <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
+                    Remember that user reactivation carries inherent risks, and is critical to maintaining the security and integrity of your system. Proceed with caution and diligence to ensure safe reintegration into your platform.
+                  </span>
                 </div>
               </div>
-            </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary w-50">Reactivate</button>
+              </div>
+            </form>
           </div>
-        <!-- Modal -->
         </div>
+        <!-- Modal -->
+      </div>
     </div>
     @endif
     <div class="card mb-4">
@@ -57,19 +114,19 @@
         <div class="d-flex align-items-start align-items-sm-center gap-4">
           <img src="{{asset('assets/img/avatars/1.png')}}" alt="user-avatar" class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
           <div class="d-flex flex-column gap-3 button-wrapper">
-              @if($user->status === 0)
-              <div class="d-flex gap-3">
-                <span class="btn bg-label-primary">
-                  Active
-                </span>
-              </div>
-              @else
-              <span class="btn bg-label-danger">
-                Non Active
+            @if($data->data->soft_delete === 0)
+            <div class="d-flex gap-3">
+              <span class="btn bg-label-primary">
+                Active
               </span>
-              @endif
-              <p class="text-muted mb-0">{{$user->email}}</p>
             </div>
+            @else
+            <span class="btn bg-label-danger">
+              Non Active
+            </span>
+            @endif
+            <p class="text-muted mb-0">{{$data->data->email}}</p>
+          </div>
         </div>
       </div>
       <hr class="my-0">
@@ -78,23 +135,20 @@
           <div class="row">
             <div class="d-flex flex-column mb-3 col-md-6">
               <label for="firstName" class="form-label">Fullname</label>
-              <span class="form-control">{{$user->fullname}}</span>
+              <span class="form-control">{{$data->data->fullname}}</span>
             </div>
-            <div class="d-flex flex-column mb-3 col-md-6">
-              <label for="firstName" class="form-label">Username</label>
-              <span class="form-control">{{$user->username}}</</span>
-            </div>
+
             <div class="d-flex flex-column mb-3 col-md-6">
               <label for="firstName" class="form-label">Email</label>
-              <span class="form-control">{{$user->email}}</span>
+              <span class="form-control">{{$data->data->email}}</span>
             </div>
             <div class="d-flex flex-column mb-3 col-md-6">
               <label for="firstName" class="form-label">Phone</label>
-              <span class="form-control">{{$user->phone}}</span>
+              <span class="form-control">{{$data->data->phone}}</span>
             </div>
             <div class="d-flex flex-column mb-3 col-md-6">
               <label for="firstName" class="form-label">Birth</label>
-              <span class="form-control">{{$user->birth}}</span>
+              <span class="form-control">{{$data->data->birth}}</span>
             </div>
           </div>
         </form>
@@ -102,7 +156,7 @@
       <!-- Deactive Account -->
     </div>
     <div class="card" id="deactiveAccount">
-      @if($user->status === 0)
+      @if($data->data->soft_delete === 0)
       <h5 class="card-header">Deactive Account</h5>
       <div class="card-body">
         <div class="mb-3 col-12 mb-0">
@@ -112,11 +166,13 @@
           </div>
         </div>
         <form id="formAccountDeactivation">
+          {{ csrf_field() }}
+          <input type="hidden" name="user_uuid" id="user_uuid" value="{{$data->data->uuid}}">
           <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" name="accountDeactivation" id="accountDeactivation" />
             <label class="form-check-label" for="accountDeactivation">I confirm my account deactivation</label>
           </div>
-          <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#nonActiveAccount">
+          <button type="button" id="buttonDeactivation" class="btn btn-danger" disabled data-bs-toggle="modal" data-bs-target="#nonActiveAccount">
             Deactivate
           </button>
           <!-- Modal -->
@@ -136,16 +192,15 @@
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-outline-secondary w-50" data-bs-dismiss="modal">Close</button>
-                  <button type="button" class="btn btn-danger w-50">Deactivate</button>
+                  <button type="submit" class="btn btn-danger w-50" id="buttonDeactivation">Deactivate</button>
                 </div>
               </div>
             </div>
           </div>
-        <!-- Modal -->  
+          <!-- Modal -->
         </form>
       </div>
       @endif
-      @endforeach
     </div>
   </div>
 </div>

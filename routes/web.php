@@ -30,6 +30,7 @@ Route::middleware('SessionMiddleware')->group(function () {
 
 Route::group(['middleware' => 'admin.session' ], function () {
     $controller_path = 'App\Http\Controllers';
+    // Dashboard
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
 
     // Categories
@@ -37,32 +38,32 @@ Route::group(['middleware' => 'admin.session' ], function () {
     Route::get('/categories-show/{id}', $controller_path . '\CategoriesController@showCategory')->name('categories-show');
     Route::post('/categories-update', $controller_path . '\CategoriesController@updateCategory')->name('categories-update');
     Route::post('/categories-store', $controller_path . '\CategoriesController@storeCategory')->name('categories-store');
+    
+    // User
+    Route::get('/customer', $controller_path . '\UserController@index')->name('user-page');
+    Route::get('/customer/details/{id}', $controller_path . '\UserController@userDetails')->name('user-page-details');
+    Route::post('/customer-update-status', $controller_path . '\UserController@updateStatus')->name('user-update-status');
+    
+    // Partner
+    Route::get('/partner', $controller_path . '\partnerController@index')->name('partner-page');
+    Route::get('/partner/details', $controller_path . '\partnerController@details')->name('partner-page-details');
+    
+    // Staff 
+    Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
+    Route::get('/staff/details', $controller_path . '\StaffController@details')->name('staff-page-details');
+    
+    // Booking
+    Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');
+    Route::get('/bookings/details', $controller_path . '\BookingsController@details')->name('dashboard-booking-details');
+    
+    // Messages
+    Route::get('/messages', $controller_path . '\MessagesController@index')->name('dashboard-messages');
+    
+    // Revenue
+    Route::get('/revenue', $controller_path . '\RevenueController@index')->name('dashboard-revenue');
+    Route::get('/revenue/details', $controller_path . '\RevenueController@details')->name('dashboard-revenue-details');
 });
 
-// Dashboard
-
-// User
-Route::get('/user', $controller_path . '\UserController@index')->name('user-page');
-Route::get('/user/details', $controller_path . '\UserController@details')->name('user-page-details');
-
-// Partner
-Route::get('/partner', $controller_path . '\PartnerController@index')->name('partner-page');
-Route::get('/partner/details', $controller_path . '\PartnerController@details')->name('partner-page-details');
-
-// Staff 
-Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
-Route::get('/staff/details', $controller_path . '\StaffController@details')->name('staff-page-details');
-
-// Booking
-Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');
-Route::get('/bookings/details', $controller_path . '\BookingsController@details')->name('dashboard-booking-details');
-
-// Messages
-Route::get('/messages', $controller_path . '\MessagesController@index')->name('dashboard-messages');
-
-// Revenue
-Route::get('/revenue', $controller_path . '\RevenueController@index')->name('dashboard-revenue');
-Route::get('/revenue/details', $controller_path . '\RevenueController@details')->name('dashboard-revenue-details');
 
 // layout
 Route::get('/layouts/without-menu', $controller_path . '\layouts\WithoutMenu@index')->name('layouts-without-menu');

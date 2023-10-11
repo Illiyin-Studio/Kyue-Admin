@@ -11,8 +11,8 @@
       "menuHeader": "User"
     },
     {
-      "url": "/user",
-      "name": "User",
+      "url": "/customer",
+      "name": "Customer",
       "icon": "menu-icon tf-icons bx bx-user",
       "slug": ["user-page","user-page-details"]
     },
