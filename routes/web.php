@@ -46,7 +46,8 @@ Route::group(['middleware' => 'admin.session' ], function () {
     
     // Partner
     Route::get('/partner', $controller_path . '\partnerController@index')->name('partner-page');
-    Route::get('/partner/details', $controller_path . '\partnerController@details')->name('partner-page-details');
+    Route::get('/partner/details/{id}', $controller_path . '\partnerController@details')->name('partner-page-details');
+    Route::post('/partner-update-status', $controller_path . '\partnerController@updateStatus')->name('partner-update-status');
     
     // Staff 
     Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');

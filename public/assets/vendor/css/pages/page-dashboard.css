@@ -1,9 +1,1 @@
-.dashboard .dashboard-nav-pills {
-  border-bottom: 1px solid rgba(67, 89, 113, 0.1);
-}
-.dashboard .dashboard-nav-item {
-  flex-grow: 1;
-}
-.dashboard .dashboard-nav-item button {
-  border-radius: unset;
-}
+.dashboard .dashboard-nav-pills{border-bottom:1px solid rgba(67,89,113,.1)}.dashboard .dashboard-nav-item{flex-grow:1}.dashboard .dashboard-nav-item button{border-radius:unset}
