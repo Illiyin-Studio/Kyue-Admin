@@ -50,18 +50,18 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($staticBookingData as $index => $data)
+                @foreach ($data as $booking)
                 <tr>
-                    <td>{{$index + 1}}</td>
-                    <td>{{$data -> partnerName}}</td>
-                    <td>{{$data -> customerName}}</td>
-                    <td>{{$data -> staffName}}</td>
-                    <td>{{ implode(', ', $data -> servicesSelected) }}</td>
-                    <td>{{$data -> customerComment}}</td>
-                    <td>£{{ number_format($data->totalPrice, 2) }}</td>
-                    <td>{{$data -> bookingDate}}</td>
+                    <td>{{$loop->index + 1}}</td>
+                    <td>{{$booking -> company_name}}</td>
+                    <td>{{$booking -> customer_name}}</td>
+                    <td>{{$booking -> staff_name}}</td>
+                    <td>{{ implode(', ', $booking -> servicesSelected) }}</td>
+                    <td>{{$booking -> customerComment}}</td>
+                    <td>£{{ number_format($booking->totalPrice, 2) }}</td>
+                    <td>{{$booking -> bookingDate}}</td>
                     <td>
-                        @if($data->bookingStatus == 1)
+                        @if($booking->bookingStatus == 1)
                         <span class="badge bg-label-success">Confirmed</span>
                         @else
                         <span class="badge bg-label-danger">Cancelled</span>
@@ -72,7 +72,7 @@
                             <a href="/bookings/details" class="btn btn-md btn-primary text-white">Details</a>
                         </div>
                     </td>
-                </tr>                
+                </tr>
                 @endforeach
             </tbody>
         </table>

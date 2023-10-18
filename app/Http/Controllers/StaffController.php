@@ -4,109 +4,100 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Crypt;
 
 class StaffController extends Controller
 {
-    public function index() 
+    public function index()
     {
-        // 0 : Active | 1 : Inactive
-        $staticStaff = [
-            (object) [
-                "id_staff" => 1,
-                "name" => "Solikin Al Nasr",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Owner",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 2,
-                "name" => "Fahmi",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 3,
-                "name" => "Evan",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 4,
-                "name" => "Firman",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Data Analyst Corp',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 5,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Data Analyst Corp',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 6,
-                "name" => "Bayu",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 7,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 8,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Data Analyst Corp',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 9,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
+        $client = new Client;
+        $authorization = Session::get('token');
+        // Request Staff Data
+        $urlStaff = env('APP_URL') . "partner-staff/show-all";
+        $headers = [
+            'Authorization' => $authorization
         ];
+        $request = $client->get($urlStaff,  ['headers' => $headers]);
+        $response = (string)$request->getBody();
+        $staffData = json_decode($response);
 
+        // Request Partner Data
+        $urlPartner = env('APP_URL') . "partner/show-all";
+        $headerspartner = [
+            'Authorization' => $authorization
+        ];
+        $requestPartner = $client->get($urlPartner,  ['headers' => $headerspartner]);
+        $responsePartner = (string)$requestPartner->getBody();
+        $partnerData = json_decode($responsePartner);
 
-
-
-        return view('content.staff.staff-page', compact('staticStaff'));
+        // Create a dictionary of partner data for quick lookup
+        $partnerDictionary = collect($partnerData->data)->keyBy('id_partner');
+        // dd($partnerDictionary);
+        $data = collect($staffData->data)->map(function ($staff) use ($partnerDictionary) {
+            // Check if the id_partner exists in the dictionary
+            // dd($staff);
+            if ($partnerDictionary->has($staff->id_partner)) {
+                // Get the partner's name and add it to the staff data
+                $staff->company_name = $partnerDictionary[$staff->id_partner]->company_name;
+            } else {
+                // Handle the case where the id_partner doesn't match any partner
+                $staff->company_name = 'Unknown Partner';
+            }
+            return $staff;
+        });
+        // dd($data);
+        return view('content.staff.staff-page', ['data' => $data]);
     }
 
-    public function details() {
-        // 0 : Active | 1 : Inactive 
-
-        $staticStaff = [
-            (object) [
-                'id' => '1',
-                'companyName' => 'Star Web Systems',
-                'name' => 'Solikin Al-Nasr',
-                'description' => 'Star Web Systems Employee',
-                'position' => 'Owner',
-                'rating' => 4.5,
-                "email" => "solikin@mail.co",
-                'specialization' => 'Hair, Nails, Waxing',
-                'status' => 1
-            ], // Example Static Company
+    public function details($id)
+    {
+        $idStaff = Crypt::decrypt($id);
+        $client = new Client;
+        $authorization = Session::get('token');
+        // Request Staff Data
+        $urlStaff = env('APP_URL') . "partner-staff/details";
+        $headers = [
+            'Authorization' => $authorization
         ];
-       return view('content.staff.staff-details-page', compact('staticStaff'));
-    }   
+        $body = [
+            'id_staff' => $idStaff
+        ];
+        $request = $client->post(
+            $urlStaff,
+            [
+                'headers' => $headers,
+                'form_params' => $body
+            ]
+        );
+        $response = (string)$request->getBody();
+        $staffData = json_decode($response);
+
+        // Request Partner Data
+        $urlPartner = env('APP_URL') . "partner/show-all";
+        $headerspartner = [
+            'Authorization' => $authorization
+        ];
+        $requestPartner = $client->get($urlPartner,  ['headers' => $headerspartner]);
+        $responsePartner = (string)$requestPartner->getBody();
+        $partnerData = json_decode($responsePartner);
+
+        $partnerDictionary = collect($partnerData->data)->keyBy('id_partner');
+        if (is_object($staffData)) {
+            $staffDetails = $staffData->data;
+
+            if (property_exists($staffDetails, 'id_partner') && $partnerDictionary->has($staffDetails->id_partner)) {
+                $staffDetails->company_name = $partnerDictionary[$staffDetails->id_partner]->company_name;
+            } else {
+                $staffDetails->company_name = 'Unknown Partner';
+            }
+        } else {
+            $staffDetails = (object) [
+                'company_name' => 'Unknown Company',
+            ];
+        }
+        // dd($staffDetails);
+        return view('content.staff.staff-details-page', ['staff' => $staffDetails]);
+    }
 }
