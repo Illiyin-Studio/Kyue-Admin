@@ -100,4 +100,29 @@ class StaffController extends Controller
         // dd($staffDetails);
         return view('content.staff.staff-details-page', ['staff' => $staffDetails]);
     }
+
+    public function updateStatus(Request $request)
+    {
+        $staffId = $request->input('id_staff');
+
+        $client = new Client;
+        $authorization = Session::get('token');
+        $url = env('APP_URL') . "partner-staff/update-status";
+        $headers = [
+            'Authorization' => $authorization
+        ];
+        $body = [
+            'id_staff' => $staffId
+        ];
+        $request = $client->post($url,  [
+            'headers' => $headers,
+            'form_params' => $body
+        ]);
+        $response = $request->getBody();
+        $data = json_decode($response);
+        if ($data->success) {
+            return response()->json($data);
+        }
+        return response()->json($data);
+    }
 }

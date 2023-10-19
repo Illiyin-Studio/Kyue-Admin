@@ -52,6 +52,7 @@ Route::group(['middleware' => 'admin.session' ], function () {
     // Staff 
     Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
     Route::get('/staff/details/{id}', $controller_path . '\StaffController@details')->name('staff-page-details');
+    Route::post('/staff-update-status', $controller_path . '\StaffController@updateStatus')->name('staff-update-status');
     
     // Booking
     Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');

@@ -52,7 +52,7 @@
                         </div>
                     </div>
                     <span class="fw-semibold d-block mb-1">Total Revenue</span>
-                    <h3 class="card-title mb-1">$700,000    </h3>                    
+                    <h3 class="card-title mb-1">$ {{$summary->data->total_revenue}}</h3>                    
                 </div>
             </div>
         </div>
@@ -75,8 +75,8 @@
                             </div>
                         </div>
                     </div>
-                    <span>Last Month Revenue</span>
-                    <h3 class="card-title text-nowrap mb-1">$4,679</h3>
+                    <span>This Week Revenue</span>
+                    <h3 class="card-title text-nowrap mb-1">$ {{$summary->data->week}}</h3>
                     <!-- <small class="text-success fw-semibold"><i class='bx bx-up-arrow-alt'></i> +28.42%</small> -->
                 </div>
             </div>
@@ -101,7 +101,7 @@
                         </div>
                     </div>
                     <span>This Month Revenue</span>
-                    <h3 class="card-title text-nowrap mb-1">$5,119</h3>
+                    <h3 class="card-title text-nowrap mb-1">$ {{$summary->data->month}}</h3>
                     <!-- <small class="text-success fw-semibold"><i class='bx bx-up-arrow-alt'></i> +28.42%</small> -->
                 </div>
             </div>
@@ -124,14 +124,15 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($staticRevenuegData as $index => $data)
+                @foreach ($data as $revenue)
                 <tr>
-                    <td>{{$index + 1}}</td>
-                    <td>#{{$data -> transactionID}}</td>
-                    <td>{{$data -> bookingDate}}</td>
-                    <td>{{$data -> salonName}}</td>
-                    <td>{{ implode(', ', $data -> servicesSelected) }}</td>
-                    <td>£{{ number_format($data->totalPrice, 2) }}</td>
+                    <td>{{$loop->index + 1}}</td>
+                    <td>{{$revenue -> booking_code}}</td>
+                    <td>{{$revenue -> datetime}}</td>
+                    <td>{{$revenue -> company_name}}</td>
+                    {{--<td>{{ implode(', ', $revenue -> servicesSelected) }}</td>--}}
+                    <td>Services</td>
+                    <td>£{{ number_format($revenue->total_booking, 2) }}</td>
                     <td>
                         <div class="d-flex justify-content-center gap-2">
                             <a href="/revenue/details" class="btn btn-md btn-primary text-white">Details</a>
