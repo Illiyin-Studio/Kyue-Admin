@@ -142,7 +142,7 @@ class RevenueController extends Controller
         $responseBooking = (string)$requestBooking->getBody();
         $dataBooking = json_decode($responseBooking);
 
-        dd($dataBooking);
+        // dd($dataBooking);
         return view('content.revenue.revenue-details-page', [
             'revenue' => $revenueData->data,
             'partner' => $dataPartner->data,
