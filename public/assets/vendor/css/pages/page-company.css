@@ -107,7 +107,7 @@
   background-color: #E0E3EB;
 }
 .bookingReview .showMore {
-  width: 100%;
+  margin: 0 auto;
   text-align: center;
   color: #66C1EE;
   font-size: 16px;

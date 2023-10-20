@@ -56,6 +56,7 @@ class StaffController extends Controller
         $idStaff = Crypt::decrypt($id);
         $client = new Client;
         $authorization = Session::get('token');
+        
         // Request Staff Data
         $urlStaff = env('APP_URL') . "partner-staff/details";
         $headers = [

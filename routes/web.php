@@ -55,15 +55,15 @@ Route::group(['middleware' => 'admin.session' ], function () {
     Route::post('/staff-update-status', $controller_path . '\StaffController@updateStatus')->name('staff-update-status');
     
     // Booking
-    Route::get('/bookings', $controller_path . '\BookingsController@index')->name('dashboard-booking');
-    Route::get('/bookings/details', $controller_path . '\BookingsController@details')->name('dashboard-booking-details');
+    Route::get('/bookings', $controller_path . '\BookingsController@index')->name('booking-page');
+    Route::get('/bookings/details/{id}', $controller_path . '\BookingsController@details')->name('booking-page-details');
     
     // Messages
     Route::get('/messages', $controller_path . '\MessagesController@index')->name('dashboard-messages');
     
     // Revenue
     Route::get('/revenue', $controller_path . '\RevenueController@index')->name('dashboard-revenue');
-    Route::get('/revenue/details', $controller_path . '\RevenueController@details')->name('dashboard-revenue-details');
+    Route::get('/revenue/details/{id}', $controller_path . '\RevenueController@details')->name('revenue-page-details');
 });
 
 

@@ -158,8 +158,23 @@
               </span>
             </div>
             <div class="d-flex flex-column mb-3 col-md-6">
+              <label for="firstName" class="form-label">Star Rating</label>
+              <span class="form-control">
+                {{$staff->email}}
+              </span>
+            </div>
+            @if($staff->staff_specialization != null)
+            <div class="d-flex flex-column mb-3 col-md-6">
+              <label for="firstName" class="form-label">Specializations</label>
+              <span class="form-control">
+                @foreach($staff->staff_specialization as $specialization)
+                  {{$specialization->staff_specialization}}@if (!$loop->last),@endif
+                @endforeach
+              </span>
+            </div>
+            @endif
+            <div class="d-flex flex-column mb-3 col-md-6">
               <label for="firstName" class="form-label">Availability</label>
-
               <div class="dropdown">
                 <button class="d-flex justify-content-between align-items-center form-control dropdown-toggle w-100" type="button" id="dropdownToggle" data-bs-toggle="dropdown" aria-expanded="false">
                   Availability

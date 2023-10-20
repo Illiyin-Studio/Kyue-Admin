@@ -56,12 +56,16 @@
                     <td>{{$booking -> company_name}}</td>
                     <td>{{$booking -> customer_name}}</td>
                     <td>{{$booking -> staff_name}}</td>
-                    <td>{{ implode(', ', $booking -> servicesSelected) }}</td>
-                    <td>{{$booking -> customerComment}}</td>
-                    <td>£{{ number_format($booking->totalPrice, 2) }}</td>
-                    <td>{{$booking -> bookingDate}}</td>
                     <td>
-                        @if($booking->bookingStatus == 1)
+                        @foreach($booking->booking_service as $service)
+                            {{$service->name_service}}@if (!$loop->last),@endif
+                        @endforeach
+                    </td>
+                    <td>{{$booking -> comment}}</td>
+                    <td>£{{ number_format($booking->total_payment, 2) }}</td>
+                    <td>{{$booking -> datetime}}</td>
+                    <td>
+                        @if($booking->status == 1)
                         <span class="badge bg-label-success">Confirmed</span>
                         @else
                         <span class="badge bg-label-danger">Cancelled</span>
@@ -69,7 +73,7 @@
                     </td>
                     <td>
                         <div class="d-flex justify-content-center gap-2">
-                            <a href="/bookings/details" class="btn btn-md btn-primary text-white">Details</a>
+                            <a href="{{ route('booking-page-details', ['id' => encrypt($booking->id_booking)]) }}" class="btn btn-md btn-primary text-white">Details</a>
                         </div>
                     </td>
                 </tr>

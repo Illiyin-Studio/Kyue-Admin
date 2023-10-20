@@ -32,7 +32,8 @@
 
     <div class="d-flex flex-column justify-content-center">
         <h5 class="mb-1 mt-3">Order #0021 <span class="badge bg-label-success me-2 ms-2">Paid</span></h5>
-        <p class="text-body">18 Sep, <span id="orderYear">2023</span>, 10:00 (ET)</p>
+        <!-- <p class="text-body">18 Sep, <span id="orderYear">2023</span>, 10:00 (ET)</p> -->
+        <p class="text-body">{{$dataWithService->data->datetime}}</p>
     </div>
     <div class="d-flex align-content-center flex-wrap gap-2">
         <button class="btn btn-info print-order">Print Order</button>
@@ -49,50 +50,41 @@
                 <h5 class="card-title m-0">Booking details</h5>
             </div>
             <ul class="card-body pt-4 m-0">
+                @foreach($dataWithService->data->booking_service as $service)
                 <li class="d-flex mb-4">
                     <div class="d-flex w-100 flex-wrap justify-content-between gap-2">
                         <div class="me-2">
-                            <h6 class="mb-0">Blow Dry</h6>
-                            <small class="text-muted">11.00 - 12.00</small>
+                            <h6 class="mb-0">{{$service->name_service}}</h6>
+                            <small class="text-muted">{{ $service->range_time}}</small>
                         </div>
                         <div class="user-progress">
-                            <span class="order-price">$60.00</span>
+                            <span class="order-price">${{$service->price}}</span>
                         </div>
                     </div>
                 </li>
-                <li class="d-flex">
-                    <div class="d-flex w-100 flex-wrap justify-content-between gap-2">
-                        <div class="me-2">
-                            <h6 class="mb-0">Fresh Cut</h6>
-                            <small class="text-muted">12.00 - 12.45</small>
-                        </div>
-                        <div class="user-progress">
-                            <span class="order-price">$18.00</span>
-                        </div>
-                    </div>
-                </li>
+                @endforeach
             </ul>
             <div class="d-flex justify-content-between align-items-start m-3 mb-2 p-1">
                 <div class="order-comment">
                     <span class="text-heading">Customer Note :</span>
-                    <small class="text-muted">Hello! I’d like to have a classic bridal makeup.</small>
+                    <small class="text-muted">{{$dataWithService->data->comment}}</small>
                 </div>
                 <div class="order-calculations">
                     <div class="d-flex justify-content-between mb-2">
                         <span class="w-px-100">Subtotal:</span>
-                        <span class="text-heading">$88</span>
+                        <span class="text-heading">${{$dataWithService->data->total_booking}}</span>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="w-px-100">Discount:</span>
-                        <span class="text-heading mb-0">$0</span>
+                        <span class="text-heading mb-0">${{$dataWithService->data->total_discount}}</span>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="w-px-100">Fee:</span>
-                        <span class="text-heading">$15</span>
+                        <span class="text-heading">$0</span>
                     </div>
                     <div class="d-flex justify-content-between">
                         <h6 class="w-px-100 mb-0">Total:</h6>
-                        <h6 class="order-total-price mb-0">$103</h6>
+                        <h6 class="order-total-price mb-0">${{$dataWithService->data->total_payment}}</h6>
                     </div>
                 </div>
             </div>
@@ -109,8 +101,8 @@
                         <img src="https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template/demo/assets/img/avatars/1.png" alt="Avatar" class="rounded-circle">
                     </div>
                     <div class="d-flex flex-column">
-                        <a href="https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template/demo-1/app/user/view/account" class="text-body text-nowrap">
-                            <h6 class="mb-0">Laksa</h6>
+                        <a href="#" class="text-body text-nowrap">
+                            <h6 class="mb-0">{{$dataWithCustomer->data->customer->fullname}}</h6>
                         </a>
                         <small class="text-muted">Customer ID: #58909</small>
                     </div>
@@ -118,8 +110,8 @@
                 <div class="d-flex justify-content-between">
                     <h6>Contact info</h6>
                 </div>
-                <p class=" mb-1">Email: laksamanaa@mail.com</p>
-                <p class=" mb-0">Mobile: +62 972-322-422</p>
+                <p class=" mb-1">Email: {{$dataWithCustomer->data->customer->email}}</p>
+                <p class=" mb-0">Mobile: {{$dataWithCustomer->data->customer->phone}}</p>
             </div>
         </div>
 
@@ -129,9 +121,9 @@
             </div>
             <div class="card-body">
                 <h6 class="mb-0 pb-2">Partner</h6>
-                <p class="mb-4">Nihala Beauty Salon <br>16 Newgate Street <br>UK <br>+6289687058734</p>
+                <p class="mb-4">{{$dataPartner->data->company_name}} <br>{{$dataPartner->data->address}} <br>{{$dataPartner->data->country}} <br>{{$dataPartner->data->phone}}</p>
                 <h6 class="mb-0 pb-2">Staff</h6>
-                <p class="mb-0">Jane - Team Member <br>janediona_@mail.co</p>
+                <p class="mb-0">{{$dataStaff->data->name}} - {{$dataStaff->data->position}} <br>{{$dataStaff->data->email}}</p>
             </div>
 
         </div>

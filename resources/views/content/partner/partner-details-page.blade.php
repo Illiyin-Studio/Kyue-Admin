@@ -224,6 +224,8 @@
       <div class="card-body bookingReview">
         <p class="bookingReviewTitle">Latest Reviews</p>
         <div class="bookingReviewGroup">
+          @if($partnerReviews != null)
+          @foreach($partnerReviews as $review)
           <div class="bookingReviewItem">
             <div class="reviewProfile">
               <img class="reviewProfileSrc" src="{{asset('assets/img/illustrations/review-1.png')}}" alt='Profile' />
@@ -231,51 +233,29 @@
             <div class="reviewContent">
               <div class="reviewHeader">
                 <div class="reviewNameRating">
-                  <p class="reviewName">Jennie Whang</p>
+                  <p class="reviewName">{{ $review->customer_name }}</p>
                   <div class="reviewRating">
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-muted bx bxs-star"></span>
+                    @for ($i = 1; $i <= 5; $i++) 
+                      @if ($i <=$review->star_rating) 
+                      <span class="d-flex align-items-center text-warning bx bxs-star"></span>
+                      @else
+                      <span class="d-flex align-items-center text-muted bx bxs-star"></span>
+                      @endif
+                    @endfor
                   </div>
                 </div>
                 <div class="reviewDates">
-                  <p class="reviewDatesText">2 days ago</p>
+                  <p class="reviewDatesText">{{ $review->created_at }}</p>
                 </div>
               </div>
               <div class="reviewDetail">
-                <p class="reviewDetailText">The place was clean, great serivce, stall are friendly. I will certainly recommend to my friends and visit again! ;)</p>
+                <p class="reviewDetailText">{{ $review->comment }}</p>
               </div>
             </div>
           </div>
           <div class="divider"></div>
-          <div class="bookingReviewItem">
-            <div class="reviewProfile">
-              <img class="reviewProfileSrc" src="{{asset('assets/img/illustrations/review-2.png')}}" alt='Profile' />
-            </div>
-            <div class="reviewContent">
-              <div class="reviewHeader">
-                <div class="reviewNameRating">
-                  <p class="reviewName">Mandy Pierce</p>
-                  <div class="reviewRating">
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-warning bx bxs-star"></span>
-                    <span class="d-flex align-items-center text-muted bx bxs-star"></span>
-                  </div>
-                </div>
-                <div class="reviewDates">
-                  <p class="reviewDatesText">2 days ago</p>
-                </div>
-              </div>
-              <div class="reviewDetail">
-                <p class="reviewDetailText">The price seemed decent. I paid 488 for 1 year package of lash lift and semi permanent mascara.</p>
-              </div>
-            </div>
-          </div>
-          <div class="divider"></div>
+          @endforeach
+          @endif
           <a href="#" class="showMore">Show More</a>
         </div>
       </div>

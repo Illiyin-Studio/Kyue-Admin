@@ -52,7 +52,7 @@
                         </div>
                     </div>
                     <span class="fw-semibold d-block mb-1">Total Revenue</span>
-                    <h3 class="card-title mb-1">$ {{$summary->data->total_revenue}}</h3>                    
+                    <h3 class="card-title mb-1">$ {{$summary->data->total_revenue}}</h3>
                 </div>
             </div>
         </div>
@@ -130,12 +130,17 @@
                     <td>{{$revenue -> booking_code}}</td>
                     <td>{{$revenue -> datetime}}</td>
                     <td>{{$revenue -> company_name}}</td>
-                    {{--<td>{{ implode(', ', $revenue -> servicesSelected) }}</td>--}}
-                    <td>Services</td>
+
+                    <td>
+                        @foreach($revenue->booking_service as $service)
+                            {{$service->name_service}}@if (!$loop->last),@endif
+                        @endforeach
+                    </td>
+                    <!-- <td>Services</td> -->
                     <td>£{{ number_format($revenue->total_booking, 2) }}</td>
                     <td>
                         <div class="d-flex justify-content-center gap-2">
-                            <a href="/revenue/details" class="btn btn-md btn-primary text-white">Details</a>
+                            <a href="{{ route('revenue-page-details', ['id' => encrypt($revenue->id_booking)]) }}" class="btn btn-md btn-primary text-white">Details</a>
                         </div>
                     </td>
                 </tr>
