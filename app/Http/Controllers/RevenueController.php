@@ -5,51 +5,153 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Crypt;
 
 class RevenueController extends Controller
 {
-    
+
     public function index()
     {
-        $staticRevenuegData = [
-            (object) [
-                'transactionID' => 12,
-                'bookingDate' => $this->formatRelativeDate(Carbon::tomorrow()),
-                'salonName' => 'Nihala Beauty Salon',                
-                'servicesSelected' => ['Blow Dry'],                
-                'totalPrice' => 60,                
-            ], 
-            (object) [
-                'transactionID' => 14,
-                'bookingDate' => $this->formatRelativeDate(Carbon::create(2023, 8, 31)),
-                'salonName' => 'Nihala Beauty Salon',                
-                'servicesSelected' => ['Blow Dry', 'Fresh Cut'],                 
-                'totalPrice' => 88,                
-            ], 
-        ];
-        return view('content.revenue.revenue-page', compact('staticRevenuegData'));    
-        // return view('content.revenue.revenue-page');    
+        $client = new Client;
+        $authorization = Session::get('token');
+        $headers = ['Authorization' => $authorization];
+        // Request Revenue Data
+        $urlRevenue = env('APP_URL') . "revenue/show-all";
+        $requestRevenue = $client->get($urlRevenue,  ['headers' => $headers]);
+        $responseRevenue = (string)$requestRevenue->getBody();
+        $dataRevenue = json_decode($responseRevenue);
+
+        // Request Partner Data
+        $urlPartner = env('APP_URL') . "partner/show-all";
+        $requestPartner = $client->get($urlPartner,  ['headers' => $headers]);
+        $responsePartner = (string)$requestPartner->getBody();
+        $dataPartner = json_decode($responsePartner);
+
+
+        // Request Booking Data
+        $urlBooking = env('APP_URL') . "booking/show-all";
+        $requestBooking = $client->get($urlBooking,  ['headers' => $headers]);
+        $responseBooking = (string)$requestBooking->getBody();
+        $dataBooking = json_decode($responseBooking);
+
+        // Request Summary Data
+        $urlSummary = env('APP_URL') . "revenue/summary";
+        $requestSummary = $client->get($urlSummary, ['headers' => $headers]);
+        $responseSummary = (string)$requestSummary->getBody();
+        $dataSummary = json_decode($responseSummary);
+
+
+        // Join the data
+        $partnerDictionary = collect($dataPartner->data)->keyBy('id_partner');
+        $bookingDictionary = collect($dataBooking->data)->keyBy('id_booking');
+
+        $data = collect($dataRevenue->data)->map(function ($revenue) use ($partnerDictionary, $bookingDictionary) {
+            // $date = Carbon::parse($revenue->datetime);
+            // $now = Carbon::now();
+            // $diffInDays = $date->startOfDay()->diffInDays($now->startOfDay());
+            // $formattedDate = '';
+            // if ($diffInDays === 0) {
+            //     $formattedDate = 'Today, ' . $date->format('d-M-Y');
+            // } elseif ($diffInDays === 1) {
+            //     $formattedDate = 'Yesterday, ' . $date->format('d-M-Y');
+            // } elseif ($diffInDays === -1) {
+            //     $formattedDate = 'Tomorrow, ' . $date->format('d-M-Y');
+            // } else {
+            //     $formattedDate = $date->format('l, d F Y'); // For dates 2 or more days away
+            // }
+
+            $revenue->datetime = $this->formatRelativeDate($revenue->datetime);
+            $revenue->company_name = $partnerDictionary[$revenue->id_partner]->company_name;
+            $revenue->booking_service = $bookingDictionary[$revenue->id_booking]->booking_service;
+
+
+            return $revenue;
+        });
+        // dd($data);
+        return view('content.revenue.revenue-page')->with('data', $data)->with('summary', $dataSummary);
     }
 
-    public function details(){
-        $staticRevenuegData = [
-            (object) [
-                'transactionID' => 12,
-                'bookingDate' => $this->formatRelativeDate(Carbon::tomorrow()),
-                'salonName' => 'Nihala Beauty Salon',                
-                'servicesSelected' => ['Blow Dry'],                
-                'totalPrice' => 60,                
-            ], 
-            (object) [
-                'transactionID' => 14,
-                'bookingDate' => $this->formatRelativeDate(Carbon::create(2023, 8, 31)),
-                'salonName' => 'Nihala Beauty Salon',                
-                'servicesSelected' => ['Blow Dry', 'Fresh Cut'],                 
-                'totalPrice' => 88,                
-            ], 
+    public function details($id)
+    {
+        $idBooking = Crypt::decrypt($id);
+        $client = new Client;
+        $authorization = Session::get('token');
+        $headers = [
+            'Authorization' => $authorization
         ];
-        // return view('content.revenue.revenue-page', compact('staticBookingData'));    
-        return view('content.revenue.revenue-details-page');    
+        // Request Revenue Data
+        $urlRevenue = env('APP_URL') . "revenue/show";
+        $body = [
+            'id_booking' => $idBooking
+        ];
+        $request = $client->post($urlRevenue,[
+                'headers' => $headers,
+                'form_params' => $body
+            ]
+        );
+        $response = (string)$request->getBody();
+        $revenueData = json_decode($response);
+
+        // Request Partner Data
+        $urlPartner = env('APP_URL') . "partner/show";
+        $bodyPartner = [
+            'id_partner' => $revenueData->data->id_partner
+        ];
+        $requestPartner = $client->post($urlPartner,  [
+            'headers' => $headers,
+            'form_params' => $bodyPartner
+        ]);
+        $responsePartner = (string)$requestPartner->getBody();
+        $dataPartner = json_decode($responsePartner);
+
+        // Request Staff Data
+        $urlStaff = env('APP_URL') . "partner-staff/details";
+        $bodyStaff = [
+            'id_staff' => $revenueData->data->id_staff
+        ];
+        $requestStaff = $client->post($urlStaff,  [
+            'headers' => $headers,
+            'form_params' => $bodyStaff
+        ]);
+        $responseStaff = (string)$requestStaff->getBody();
+        $dataStaff = json_decode($responseStaff);
+        
+        // Request Staff Data
+        $urlCustomer = env('APP_URL') . "customer/show";
+        $bodyCustomer = [
+            'uuid' => $revenueData->data->uuid
+        ];
+        $requestCustomer = $client->post($urlCustomer,  [
+            'headers' => $headers,
+            'form_params' => $bodyCustomer
+        ]);
+        $responseCustomer = (string)$requestCustomer->getBody();
+        $dataCustomer = json_decode($responseCustomer);
+
+        // Request Booking Data
+        $urlBooking = env('APP_URL') . "booking/show-with-service";
+        $bodyBooking = [
+            'id_booking' => $revenueData->data->id_booking
+        ];
+        $requestBooking = $client->post($urlBooking,  [
+            'headers' => $headers,
+            'form_params' => $bodyBooking
+        ]);
+        $responseBooking = (string)$requestBooking->getBody();
+        $dataBooking = json_decode($responseBooking);
+
+        // dd($dataBooking);
+        return view('content.revenue.revenue-details-page', [
+            'revenue' => $revenueData->data,
+            'partner' => $dataPartner->data,
+            'staff' => $dataStaff->data,
+            'customer' => $dataCustomer,
+            'booking' => $dataBooking->data,
+            ]
+        );
+        // return view('content.revenue.revenue-details-page');
     }
 
     // Function to format the date

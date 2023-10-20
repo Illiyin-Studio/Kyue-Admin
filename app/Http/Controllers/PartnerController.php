@@ -3,214 +3,124 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Crypt;
 
 class PartnerController extends Controller
 {
-   public function index() 
+    public function index()
     {
-        // 0 : Active | 1 : Inactive
-        $staticCompany = [
-            (object) [
-                'id' => '1',
-                'companyName' => 'Nihala Beuaty Salon',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '11211',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 1
-            ],
-            (object)[
-                'id' => '2',
-                'companyName' => 'Robo Data Analytics',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '11772',
-                'city' => 'Chicago',
-                'country' => 'USA	',
-                'status' => 1
-            ],
-            (object)[
-                'id' => '3',
-                'companyName' => 'Sideline Web Informatics',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '11772',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 1
-            ],
-            (object)[
-                'id' => '4',
-                'companyName' => 'Nebula Informatics Corp',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '66156',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 0
-            ],
-            (object)[
-                'id' => '5',
-                'companyName' => 'Macro Analytica',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '11772',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 0
-            ],
-            (object)[
-                'id' => '6',
-                'companyName' => 'Sideline Web Informatics',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '66156',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 1
-            ],
-            (object)[
-                'id' => '7',
-                'companyName' => 'Nebula Informatics Corp',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '11772',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 0
-            ],
-            (object)[
-                'id' => '8',
-                'companyName' => 'Star Web Systems',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '16155',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 1
-            ],
-            (object)[
-                'id' => '9',
-                'companyName' => 'Fiesta Chickhen Nugget',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '11772',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 0
-            ],
-            (object)[
-                'id' => '10',
-                'companyName' => 'Nebula Informatics Corp',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '1672',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 0
-            ],
-            (object)[
-                'id' => '11',
-                'companyName' => 'Macro Analytica',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'postcode' => '66156',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'status' => 1
-            ], // Example Static Company
+        $client = new Client;
+        $authorization = Session::get('token');
+        $url = env('APP_URL') . "partner/show-all";
+        $headers = [
+            'Authorization' => $authorization
         ];
-
-        return view('content.partner.partner-page', compact('staticCompany'));
+        $request = $client->get($url,  ['headers' => $headers]);
+        $response = (string)$request->getBody();
+        $data = json_decode($response);
+        // dd($data->data);
+        return view('content.partner.partner-page', ['data' => $data]);
     }
 
-    public function details() {
-        // 0 : Active | 1 : Inactive 
-
-        $staticCompany = [
-            (object) [
-                'id' => '1',
-                'companyName' => 'Nihala Beuaty Salon',
-                'address' => '93 NORTH 9TH STREET, BROOKLYN NY 11211',
-                'description' => 'A beauty salon is a business that deals with cosmetic, facial, and hair care for both men and women.',
-                'postcode' => '66156',
-                'city' => 'Chicago',
-                'country' => 'USA',
-                'owner' => 'John Doe',
-                'ownerPhoneNumber' => '+1155426',
-                'mainServices' => 'Haircut, Nails, Facial',
-                'heard' => 'Recommended by friend',
-                'status' => 0
-            ], // Example Static Company
+    public function details($id)
+    {
+        $idPartner = Crypt::decrypt($id);
+        $client = new Client;
+        $authorization = Session::get('token');
+        $urlPartner = env('APP_URL') . "partner/show";
+        $urlCustomer = env('APP_URL') . "customer/show-all";
+        $urlPartnerReviews = env('APP_URL') . "partner/reviews";
+        $urlPartnerStaff = env('APP_URL') . "partner-staff/list";
+        $headers = [
+            'Authorization' => $authorization
+        ];
+        $body = [
+            'id_partner' => $idPartner
         ];
 
-        // 0 : Active | 1 : Inactive
-        $staticStaff = [
-            (object) [
-                "id_staff" => 1,
-                "name" => "Solikin Al Nasr",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Owner",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 2,
-                "name" => "Fahmi",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 3,
-                "name" => "Evan",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 4,
-                "name" => "Firman",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Data Analyst Corp',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 5,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Data Analyst Corp',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 6,
-                "name" => "Bayu",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 7,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
-            (object)[
-                "id_staff" => 8,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Data Analyst Corp',
-                "position" => "Employee",
-                'status' => 0
-            ],
-            (object)[
-                "id_staff" => 9,
-                "name" => "Windah",
-                "email" => "solikin@mail.co",
-                'companyName' => 'Star Web Systems',
-                "position" => "Employee",
-                'status' => 1
-            ],
-        ];
+        // Request partner Data
+        $requestPartner = $client->post($urlPartner,  [
+            'headers' => $headers,
+            'form_params' => $body
+        ]);
+        $responsePartner = $requestPartner->getBody();
+        $partnerData = json_decode($responsePartner);
 
-       return view('content.partner.partner-details-page', compact('staticCompany','staticStaff'));
-    }   
+        // Request customer Data
+        $requestCustomer = $client->get($urlCustomer,  ['headers' => $headers]);
+        $responseCustomer = $requestCustomer->getBody();
+        $customerData = json_decode($responseCustomer);
+        $customerCollection = $customerData->data;
+
+        // Request Partner Reviews
+        $requestReviews = $client->post($urlPartnerReviews,  [
+            'headers' => $headers,
+            'form_params' => $body
+        ]);
+        $responseReviews = $requestReviews->getBody();
+        $partnerReviews = json_decode($responseReviews);
+        $reviewsCollection = $partnerReviews->data;
+
+        // Request partner staff Data
+        $requestPartnerStaff = $client->post($urlPartnerStaff,  [
+            'headers' => $headers,
+            'form_params' => $body
+        ]);
+        $responsePartnerStaff = $requestPartnerStaff->getBody();
+        $partnerStaffRaw = json_decode($responsePartnerStaff);
+        if ($partnerStaffRaw->success) {
+            $partnerStaffData = $partnerStaffRaw;
+        } else {
+            $partnerStaffData = null;
+        }
+        
+        // Use collections to join the data
+        // dd($partnerReviews);
+        if ($reviewsCollection != "Reviews is empty") {
+            $reviewsData = collect($reviewsCollection)->map(function ($review) use ($customerCollection) {
+                $customer = collect($customerCollection)->firstWhere('id_customer', $review->id_customer);
+                $review->customer_name = $customer->fullname;
+                $review->customer_icon = $customer->profile_icon;
+                $review->created_at = Carbon::parse($review->created_at)->diffForHumans();
+                return $review;
+            });
+        } else {
+            $reviewsData = null;
+        }
+
+        return view('content.partner.partner-details-page', [
+            'partnerData' => $partnerData->data,
+            'partnerStaffData' => $partnerStaffData,
+            'partnerReviews' => $reviewsData,
+        ]);
+    }
+
+    public function updateStatus(Request $request)
+    {
+        $partnerUuid = $request->input('partner_uuid');
+
+        $client = new Client;
+        $authorization = Session::get('token');
+        $url = env('APP_URL') . "partner/update-status";
+        $headers = [
+            'Authorization' => $authorization
+        ];
+        $body = [
+            'uuid' => $partnerUuid
+        ];
+        $request = $client->post($url,  [
+            'headers' => $headers,
+            'form_params' => $body
+        ]);
+        $response = $request->getBody();
+        $data = json_decode($response);
+        if ($data->success) {
+            return response()->json($partnerUuid);
+        }
+        return response()->json($partnerUuid);
+    }
 }

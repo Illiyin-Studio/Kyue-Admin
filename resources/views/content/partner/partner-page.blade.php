@@ -24,7 +24,7 @@
         <h4 class="fw-bold ">
             <span class="text-muted fw-light">Partner /</span> Data list
         </h4>
-        <a class="btn btn-primary text-white">Add Data</a>
+        <!-- <a class="btn btn-primary text-white">Add Data</a> -->
     </div>
 
     <div class="card">
@@ -44,17 +44,16 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {{-- Fetch Static User --}}
-                    @foreach ($staticCompany as $company)
+                    @foreach ($data->data as $partner)
                     <tr>
-                        <td>{{ $company->id }}</td>
-                        <td>{{ $company->companyName }}</td>
-                        <td>{{ $company->address }}</td>
-                        <td>{{ $company->postcode }}</td>
-                        <td>{{ $company->city }}</td>
-                        <td>{{ $company->country }}</td>
+                        <td>{{ $loop->index+1 }}</td>
+                        <td>{{ $partner->company_name }}</td>
+                        <td>{{ $partner->address }}</td>
+                        <td>{{ $partner->postcode }}</td>
+                        <td>{{ $partner->city }}</td>
+                        <td>{{ $partner->country }}</td>
                         <td>
-                            @if($company->status === 0) 
+                            @if($partner->soft_delete === 0) 
                                <span class="badge bg-label-primary me-1">Active</span>
                             @else 
                                 <span class="badge bg-label-danger me-1">Non Active</span>
@@ -62,12 +61,12 @@
                         </td>
                         <td>
                             <div class="d-flex justify-content-center gap-2">
-                                <a href="/partner/details" class="btn btn-md btn-primary text-white">Details</a>
-                                <div class="">
+                                <a href="{{ route('partner-page-details', ['id' => encrypt($partner->id_partner)]) }}" class="btn btn-md btn-secondary text-white">Details</a>
+                                <!-- <div class="">
                                     <a class="btn btn-md btn-danger text-white" data-bs-toggle="modal" data-bs-target="#deleteCompany">
                                     Delete
                                     </a>
-                                    <!-- Modal -->
+                                    
                                     <div class="modal fade" id="deleteCompany" tabindex="-1" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered" role="document">
                                         <div class="modal-content">
@@ -89,8 +88,8 @@
                                         </div>
                                     </div>
                                     </div>
-                                    <!-- Modal -->
-                                </div>                        
+                                    
+                                </div>                         -->
                             </div>
                         </td>
                     </tr>
