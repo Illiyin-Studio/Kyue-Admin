@@ -25,14 +25,15 @@
 
 @section('content')
     <h4 class="py-3 mb-4">
-        <a href="/bookings" class="text-muted fw-light">Revenue /</a> Revenue Details
+        <a href="/revenue" class="text-muted fw-light">Revenue /</a> Revenue Details
     </h4>
 
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
 
         <div class="d-flex flex-column justify-content-center">
             <h5 class="mb-1 mt-3">Order #0021 <span class="badge bg-label-success me-2 ms-2">Paid</span></h5>
-            <p class="text-body">18 Sep, <span id="orderYear">2023</span>, 10:00 (ET)</p>
+            <!-- <p class="text-body">18 Sep, <span id="orderYear">2023</span>, 10:00 (ET)</p> -->
+            <p class="text-body">{{ $booking->datetime}}</p>
         </div>
         <div class="d-flex align-content-center flex-wrap gap-2">
             <button class="btn btn-danger delete-order">Delete Order</button>
@@ -58,32 +59,21 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="odd">                                    
+                                @foreach($booking->booking_service as $service)
+                                <tr class="odd">
                                     <td class="sorting_1">
-                                        <div class="d-flex justify-content-start align-items-center text-nowrap">                                            
+                                        <div class="d-flex justify-content-start align-items-center text-nowrap">
                                             <div class="d-flex flex-column">
-                                                <h5 class="mb-0">Blow Dry</h5>
+                                                <h5 class="mb-0">{{$service->name_service}}</h5>
                                             </div>
                                         </div>
-                                    </td>                                    
-                                    <td><span class="text-body">1h</span></td>
+                                    </td>
+                                    <td><span class="text-body">{{$service->duration}}m</span></td>
                                     <td>
-                                        <h6 class="mb-0">$60</h6>
+                                        <h6 class="mb-0">${{$service->price}}</h6>
                                     </td>
                                 </tr>
-                                <tr class="even">                                    
-                                    <td class="sorting_1">
-                                        <div class="d-flex justify-content-start align-items-center text-nowrap">                                            
-                                            <div class="d-flex flex-column">
-                                                <h5 class="mb-0">Fresh Cut</h5>
-                                            </div>
-                                        </div>
-                                    </td>                                    
-                                    <td><span class="text-body">30min</span></td>
-                                    <td>
-                                        <h6 class="mb-0">$22</h6>
-                                    </td>
-                                </tr>                               
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -91,19 +81,19 @@
                         <div class="order-calculations">
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="w-px-100">Subtotal:</span>
-                                <span class="text-heading">$88</span>
+                                <span class="text-heading">${{$booking->total_booking}}</span>
                             </div>
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="w-px-100">Discount:</span>
-                                <span class="text-heading mb-0">$0</span>
+                                <span class="text-heading mb-0">${{$booking->total_discount}}</span>
                             </div>
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="w-px-100">Fee:</span>
-                                <span class="text-heading">$15</span>
+                                <span class="text-heading">$0</span>
                             </div>
                             <div class="d-flex justify-content-between">
                                 <h6 class="w-px-100 mb-0">Total:</h6>
-                                <h6 class="mb-0">$103</h6>
+                                <h6 class="mb-0">${{$booking->total_payment}}</h6>
                             </div>
                         </div>
                     </div>
@@ -122,7 +112,7 @@
                         </div>
                         <div class="d-flex flex-column">
                             <a href="https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template/demo-1/app/user/view/account" class="text-body text-nowrap">
-                                <h6 class="mb-0">Laksa</h6>
+                                <h6 class="mb-0">{{$customer->fullname}}</h6>
                             </a>
                             <small class="text-muted">Customer ID: #58909</small>
                         </div>
@@ -130,8 +120,8 @@
                     <div class="d-flex justify-content-between">
                         <h6>Contact info</h6>                        
                     </div>
-                    <p class=" mb-1">Email: laksamanaa@mail.com</p>
-                    <p class=" mb-0">Mobile: +62 972-322-422</p>
+                    <p class=" mb-1">Email: {{$customer->email}}</p>
+                    <p class=" mb-0">Mobile: {{$customer->phone}}</p>
                 </div>
             </div>
             
@@ -141,9 +131,9 @@
                 </div>
                 <div class="card-body">
                     <h6 class="mb-0 pb-2">Partner</h6>
-                    <p class="mb-4">Nihala Beauty Salon <br>16 Newgate Street <br>UK <br>+6289687058734</p>
+                    <p class="mb-4">{{$partner->company_name}} <br>{{$partner->address}} <br>{{$partner->country}} <br>{{$partner->phone}}</p>
                     <h6 class="mb-0 pb-2">Staff</h6>
-                    <p class="mb-0">Jane - Team Member <br>janediona_@mail.co</p>
+                    <p class="mb-0">{{$staff->name}} - {{$staff->position}} <br>{{$staff->email}}</p>
                 </div>
 
             </div>

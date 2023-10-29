@@ -2,7 +2,7 @@
  * Dashboard Analytics
  */
 
-'use strict';
+"use strict";
 
 (function () {
   let cardColor, headingColor, axisColor, shadeColor, borderColor;
@@ -14,66 +14,69 @@
 
   // Total Revenue Report Chart - Bar Chart
   // --------------------------------------------------------------------
-  const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
+  const totalRevenueChartEl = document.querySelector("#totalRevenueChart"),
     totalRevenueChartOptions = {
       series: [
         {
-          name: 'Booked',
-          data: [20, 60, 45, 25, 30, 45, 40]
+          name: "Booked",
+          data: [20, 60, 45, 25, 30, 45, 40, 50, 48, 32, 28, 63],
         },
       ],
       chart: {
         height: 300,
         stacked: true,
-        type: 'bar',
-        toolbar: { show: false }
+        type: "bar",
+        toolbar: { show: false },
       },
       plotOptions: {
         bar: {
           horizontal: false,
-          columnWidth: '33%',
+          columnWidth: "33%",
           borderRadius: 12,
-          startingShape: 'rounded',
-          endingShape: 'rounded',
+          startingShape: "rounded",
+          endingShape: "rounded",
           colors: {
-          ranges: [{
-          from: 0,
-          to: 10000,
-          color: '#4cc4ff' // Ganti dengan warna yang diinginkan
-          }, {
-          from: 51,
-          to: 10000,
-          color: '#4cc4ff' // Ganti dengan warna yang diinginkan
-            }]
-          }
-        }
+            ranges: [
+              {
+                from: 0,
+                to: 10000,
+                color: "#4cc4ff", // Ganti dengan warna yang diinginkan
+              },
+              {
+                from: 51,
+                to: 10000,
+                color: "#4cc4ff", // Ganti dengan warna yang diinginkan
+              },
+            ],
+          },
+        },
       },
       colors: [config.colors.primary, config.colors.info],
       dataLabels: {
-        enabled: true
+        enabled: true,
       },
       stroke: {
-        curve: 'smooth',
+        curve: "smooth",
         width: 6,
-        lineCap: 'round',
-        colors: [cardColor]
+        lineCap: "round",
+        colors: [cardColor],
       },
       legend: {
         show: true,
-        horizontalAlign: 'left',
-        position: 'top',
+        horizontalAlign: "left",
+        position: "top",
         markers: {
           height: 8,
           width: 8,
           radius: 12,
-          offsetX: -3
+          offsetX: -3,
         },
         labels: {
-          colors: axisColor
+          colors: axisColor,
         },
         itemMargin: {
-          horizontal: 10
-        }
+          horizontal: 10,
+        },
       },
       grid: {
         borderColor: borderColor,
@@ -81,23 +84,36 @@
           top: 0,
           bottom: -8,
           left: 20,
-          right: 20
-        }
+          right: 20,
+        },
       },
       xaxis: {
-        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        categories: [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ],
         labels: {
           style: {
-            fontSize: '12px',
-            colors: axisColor
-          }
+            fontSize: "12px",
+            colors: axisColor,
+          },
         },
         axisTicks: {
-          show: false
+          show: false,
         },
         axisBorder: {
-          show: false
-        }
+          show: false,
+        },
       },
       responsive: [
         {
@@ -106,10 +122,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '40%'
-              }
-            }
-          }
+                columnWidth: "40%",
+              },
+            },
+          },
         },
         {
           breakpoint: 1580,
@@ -117,10 +133,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '35%'
-              }
-            }
-          }
+                columnWidth: "35%",
+              },
+            },
+          },
         },
         {
           breakpoint: 1440,
@@ -128,10 +144,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '42%'
-              }
-            }
-          }
+                columnWidth: "42%",
+              },
+            },
+          },
         },
         {
           breakpoint: 1300,
@@ -139,10 +155,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '48%'
-              }
-            }
-          }
+                columnWidth: "48%",
+              },
+            },
+          },
         },
         {
           breakpoint: 1200,
@@ -150,10 +166,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '40%'
-              }
-            }
-          }
+                columnWidth: "40%",
+              },
+            },
+          },
         },
         {
           breakpoint: 1040,
@@ -161,10 +177,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 11,
-                columnWidth: '48%'
-              }
-            }
-          }
+                columnWidth: "48%",
+              },
+            },
+          },
         },
         {
           breakpoint: 991,
@@ -172,10 +188,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '30%'
-              }
-            }
-          }
+                columnWidth: "30%",
+              },
+            },
+          },
         },
         {
           breakpoint: 840,
@@ -183,10 +199,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '35%'
-              }
-            }
-          }
+                columnWidth: "35%",
+              },
+            },
+          },
         },
         {
           breakpoint: 768,
@@ -194,10 +210,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '28%'
-              }
-            }
-          }
+                columnWidth: "28%",
+              },
+            },
+          },
         },
         {
           breakpoint: 640,
@@ -205,10 +221,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '32%'
-              }
-            }
-          }
+                columnWidth: "32%",
+              },
+            },
+          },
         },
         {
           breakpoint: 576,
@@ -216,10 +232,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '37%'
-              }
-            }
-          }
+                columnWidth: "37%",
+              },
+            },
+          },
         },
         {
           breakpoint: 480,
@@ -227,10 +243,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '45%'
-              }
-            }
-          }
+                columnWidth: "45%",
+              },
+            },
+          },
         },
         {
           breakpoint: 420,
@@ -238,10 +254,10 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '52%'
-              }
-            }
-          }
+                columnWidth: "52%",
+              },
+            },
+          },
         },
         {
           breakpoint: 380,
@@ -249,27 +265,33 @@
             plotOptions: {
               bar: {
                 borderRadius: 10,
-                columnWidth: '60%'
-              }
-            }
-          }
-        }
+                columnWidth: "60%",
+              },
+            },
+          },
+        },
       ],
       states: {
         hover: {
           filter: {
-            type: 'none'
-          }
+            type: "none",
+          },
         },
         active: {
           filter: {
-            type: 'none'
-          }
-        }
-      }
+            type: "none",
+          },
+        },
+      },
     };
-  if (typeof totalRevenueChartEl !== undefined && totalRevenueChartEl !== null) {
-    const totalRevenueChart = new ApexCharts(totalRevenueChartEl, totalRevenueChartOptions);
+  const totalRevenueChart = new ApexCharts(
+    totalRevenueChartEl,
+    totalRevenueChartOptions
+  );
+  if (
+    typeof totalRevenueChartEl !== undefined &&
+    totalRevenueChartEl !== null
+  ) {
     totalRevenueChart.render();
   }
 
@@ -330,7 +352,7 @@
   //     stroke: {
   //       dashArray: 5
   //     },
-      
+
   //     grid: {
   //       padding: {
   //         top: -35,
@@ -362,14 +384,14 @@
 
   // Profit Report Line Chart
   // --------------------------------------------------------------------
-  const profileReportChartEl = document.querySelector('#profileReportChart'),
+  const profileReportChartEl = document.querySelector("#profileReportChart"),
     profileReportChartConfig = {
       chart: {
         height: 80,
         // width: 175,
-        type: 'line',
+        type: "line",
         toolbar: {
-          show: false
+          show: false,
         },
         dropShadow: {
           enabled: true,
@@ -377,156 +399,173 @@
           left: 5,
           blur: 3,
           color: config.colors.warning,
-          opacity: 0.15
+          opacity: 0.15,
         },
         sparkline: {
-          enabled: true
-        }
+          enabled: true,
+        },
       },
       grid: {
         show: false,
         padding: {
-          right: 8
-        }
+          right: 8,
+        },
       },
       colors: [config.colors.warning],
       dataLabels: {
-        enabled: false
+        enabled: false,
       },
       stroke: {
         width: 5,
-        curve: 'smooth'
+        curve: "smooth",
       },
       series: [
         {
-          data: [110, 270, 145, 245, 205, 285]
-        }
+          data: [110, 270, 145, 245, 205, 285],
+        },
       ],
       xaxis: {
         show: false,
         lines: {
-          show: false
+          show: false,
         },
         labels: {
-          show: false
+          show: false,
         },
         axisBorder: {
-          show: false
-        }
+          show: false,
+        },
       },
       yaxis: {
-        show: false
-      }
+        show: false,
+      },
     };
-  if (typeof profileReportChartEl !== undefined && profileReportChartEl !== null) {
-    const profileReportChart = new ApexCharts(profileReportChartEl, profileReportChartConfig);
+  if (
+    typeof profileReportChartEl !== undefined &&
+    profileReportChartEl !== null
+  ) {
+    const profileReportChart = new ApexCharts(
+      profileReportChartEl,
+      profileReportChartConfig
+    );
     profileReportChart.render();
   }
 
   // Order Statistics Chart
   // --------------------------------------------------------------------
-  const chartOrderStatistics = document.querySelector('#orderStatisticsChart'),
+  const chartOrderStatistics = document.querySelector("#orderStatisticsChart"),
     orderChartConfig = {
       chart: {
         height: 165,
         width: 130,
-        type: 'donut'
+        type: "donut",
       },
-      labels: ['Electronic', 'Sports', 'Decor', 'Fashion'],
+      labels: ["Electronic", "Sports", "Decor", "Fashion"],
       series: [85, 15, 50, 50],
-      colors: [config.colors.primary, config.colors.secondary, config.colors.info, config.colors.success],
+      colors: [
+        config.colors.primary,
+        config.colors.secondary,
+        config.colors.info,
+        config.colors.success,
+      ],
       stroke: {
         width: 5,
-        colors: cardColor
+        colors: cardColor,
       },
       dataLabels: {
         enabled: false,
         formatter: function (val, opt) {
-          return parseInt(val) + '%';
-        }
+          return parseInt(val) + "%";
+        },
       },
       legend: {
-        show: false
+        show: false,
       },
       grid: {
         padding: {
           top: 0,
           bottom: 0,
-          right: 15
-        }
+          right: 15,
+        },
       },
       plotOptions: {
         pie: {
           donut: {
-            size: '75%',
+            size: "75%",
             labels: {
               show: true,
               value: {
-                fontSize: '1.5rem',
-                fontFamily: 'Public Sans',
+                fontSize: "1.5rem",
+                fontFamily: "Public Sans",
                 color: headingColor,
                 offsetY: -15,
                 formatter: function (val) {
-                  return parseInt(val) + '%';
-                }
+                  return parseInt(val) + "%";
+                },
               },
               name: {
                 offsetY: 20,
-                fontFamily: 'Public Sans'
+                fontFamily: "Public Sans",
               },
               total: {
                 show: true,
-                fontSize: '0.8125rem',
+                fontSize: "0.8125rem",
                 color: axisColor,
-                label: 'Weekly',
+                label: "Weekly",
                 formatter: function (w) {
-                  return '38%';
-                }
-              }
-            }
-          }
-        }
-      }
+                  return "38%";
+                },
+              },
+            },
+          },
+        },
+      },
     };
-  if (typeof chartOrderStatistics !== undefined && chartOrderStatistics !== null) {
-    const statisticsChart = new ApexCharts(chartOrderStatistics, orderChartConfig);
+  if (
+    typeof chartOrderStatistics !== undefined &&
+    chartOrderStatistics !== null
+  ) {
+    const statisticsChart = new ApexCharts(
+      chartOrderStatistics,
+      orderChartConfig
+    );
     statisticsChart.render();
   }
 
   // Income Chart - Area chart
   // --------------------------------------------------------------------
-  const incomeChartEl = document.querySelector('#incomeChart'),
+  const incomeChartEl = document.querySelector("#incomeChart"),
     incomeChartConfig = {
       series: [
         {
-          name:'Total Revenue',
-          data: [24, 21, 30, 22, 42, 26, 35]
-        }
+          name: "Total Revenue",
+          data: [24, 21, 30, 22, 42, 26, 35],
+        },
       ],
       chart: {
         height: 215,
         parentHeightOffset: 0,
         parentWidthOffset: 0,
         toolbar: {
-          show: false
+          show: false,
         },
-        type: 'area'
+        type: "area",
       },
       dataLabels: {
-        enabled: false
+        enabled: false,
       },
       stroke: {
         width: 2,
-        curve: 'smooth',
-        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+        curve: "smooth",
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
       },
       legend: {
-        show: false
+        show: false,
       },
       markers: {
         size: 6,
-        colors: 'transparent',
-        strokeColors: 'transparent',
+        colors: "transparent",
+        strokeColors: "transparent",
         strokeWidth: 4,
         discrete: [
           {
@@ -536,24 +575,24 @@
             strokeColor: config.colors.primary,
             strokeWidth: 2,
             size: 6,
-            radius: 8
-          }
+            radius: 8,
+          },
         ],
         hover: {
-          size: 7
-        }
+          size: 7,
+        },
       },
       colors: [config.colors.primary],
       fill: {
-        type: 'gradient',
+        type: "gradient",
         gradient: {
           shade: shadeColor,
           shadeIntensity: 0.6,
           opacityFrom: 0.5,
           opacityTo: 0.25,
-          stops: [0, 95, 100]
+          stops: [0, 95, 100],
         },
-        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
       },
       grid: {
         borderColor: borderColor,
@@ -562,37 +601,45 @@
           top: -20,
           bottom: -8,
           left: -10,
-          right: 8
-        }
+          right: 8,
+        },
       },
       xaxis: {
-        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        categories: [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
         axisBorder: {
-          show: true
+          show: true,
         },
         axisTicks: {
-          show: true
+          show: true,
         },
         labels: {
           show: true,
           style: {
-            fontSize: '10px',
-            colors: axisColor
-          }
-        }
+            fontSize: "10px",
+            colors: axisColor,
+          },
+        },
       },
       yaxis: {
         labels: {
           style: {
-          colors: '#000000',
-          fontSize: '12px'
-        },
-          show: true
+            colors: "#000000",
+            fontSize: "12px",
+          },
+          show: true,
         },
         min: 10,
         max: 50,
-        tickAmount: 4
-      }
+        tickAmount: 4,
+      },
     };
   if (typeof incomeChartEl !== undefined && incomeChartEl !== null) {
     const incomeChart = new ApexCharts(incomeChartEl, incomeChartConfig);
@@ -601,38 +648,38 @@
 
   // User Chart Registered - Area chart
   // --------------------------------------------------------------------
-  const userChartEl = document.querySelector('#userChart'),
+  const userChartEl = document.querySelector("#userChart"),
     userChartConfig = {
       series: [
         {
-          name:'Total Revenue',
-          data: [50, 51, 70, 82, 42, 26, 25]
-        }
+          name: "Total Revenue",
+          data: [50, 51, 70, 82, 42, 26, 25],
+        },
       ],
       chart: {
         height: 215,
         parentHeightOffset: 0,
         parentWidthOffset: 0,
         toolbar: {
-          show: false
+          show: false,
         },
-        type: 'area'
+        type: "area",
       },
       dataLabels: {
-        enabled: false
+        enabled: false,
       },
       stroke: {
         width: 2,
-        curve: 'smooth',
-        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+        curve: "smooth",
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
       },
       legend: {
-        show: false
+        show: false,
       },
       markers: {
         size: 6,
-        colors: 'transparent',
-        strokeColors: 'transparent',
+        colors: "transparent",
+        strokeColors: "transparent",
         strokeWidth: 4,
         discrete: [
           {
@@ -642,24 +689,24 @@
             strokeColor: config.colors.primary,
             strokeWidth: 2,
             size: 6,
-            radius: 8
-          }
+            radius: 8,
+          },
         ],
         hover: {
-          size: 7
-        }
+          size: 7,
+        },
       },
       colors: [config.colors.primary],
       fill: {
-        type: 'gradient',
+        type: "gradient",
         gradient: {
           shade: shadeColor,
           shadeIntensity: 0.6,
           opacityFrom: 0.5,
           opacityTo: 0.25,
-          stops: [0, 95, 100]
+          stops: [0, 95, 100],
         },
-        colors: ['#66c1ee']
+        colors: ["#66c1ee"],
       },
       grid: {
         borderColor: borderColor,
@@ -668,37 +715,45 @@
           top: -20,
           bottom: -8,
           left: -10,
-          right: 8
-        }
+          right: 8,
+        },
       },
       xaxis: {
-        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        categories: [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
         axisBorder: {
-          show: true
+          show: true,
         },
         axisTicks: {
-          show: true
+          show: true,
         },
         labels: {
           show: true,
           style: {
-            fontSize: '10px',
-            colors: axisColor
-          }
-        }
+            fontSize: "10px",
+            colors: axisColor,
+          },
+        },
       },
       yaxis: {
         labels: {
           style: {
-          colors: '#000000',
-          fontSize: '12px'
-        },
-          show: true
+            colors: "#000000",
+            fontSize: "12px",
+          },
+          show: true,
         },
         min: 10,
         max: 100,
-        tickAmount: 4
-      }
+        tickAmount: 4,
+      },
     };
   if (typeof userChartEl !== undefined && userChartEl !== null) {
     const incomeChart = new ApexCharts(userChartEl, userChartConfig);
@@ -707,111 +762,114 @@
 
   // Expenses Mini Chart - Radial Chart
   // --------------------------------------------------------------------
-  const weeklyExpensesEl = document.querySelector('#expensesOfWeek'),
+  const weeklyExpensesEl = document.querySelector("#expensesOfWeek"),
     weeklyExpensesConfig = {
       series: [65],
       chart: {
         width: 60,
         height: 60,
-        type: 'radialBar'
+        type: "radialBar",
       },
       plotOptions: {
         radialBar: {
           startAngle: 0,
           endAngle: 360,
-          strokeWidth: '8',
+          strokeWidth: "8",
           hollow: {
             margin: 2,
-            size: '45%'
+            size: "45%",
           },
           track: {
-            strokeWidth: '50%',
-            background: '#66c1ee4d'
+            strokeWidth: "50%",
+            background: "#66c1ee4d",
           },
           dataLabels: {
             show: true,
             name: {
-              show: false
+              show: false,
             },
             value: {
               formatter: function (val) {
-                return '$' + parseInt(val);
+                return "$" + parseInt(val);
               },
               offsetY: 5,
-              color: '#697a8d',
-              fontSize: '13px',
-              show: true
-            }
-          }
-        }
+              color: "#697a8d",
+              fontSize: "13px",
+              show: true,
+            },
+          },
+        },
       },
       fill: {
-        type: 'solid',
-        colors: '#66c1ee'
+        type: "solid",
+        colors: "#66c1ee",
       },
       stroke: {
-        lineCap: 'round'
+        lineCap: "round",
       },
       grid: {
         padding: {
           top: -10,
           bottom: -15,
           left: -10,
-          right: -10
-        }
+          right: -10,
+        },
       },
       states: {
         hover: {
           filter: {
-            type: 'none'
-          }
+            type: "none",
+          },
         },
         active: {
           filter: {
-            type: 'none'
-          }
-        }
-      }
+            type: "none",
+          },
+        },
+      },
     };
   if (typeof weeklyExpensesEl !== undefined && weeklyExpensesEl !== null) {
-    const weeklyExpenses = new ApexCharts(weeklyExpensesEl, weeklyExpensesConfig);
+    const weeklyExpenses = new ApexCharts(
+      weeklyExpensesEl,
+      weeklyExpensesConfig
+    );
     weeklyExpenses.render();
   }
 
   // Increase Mini Chart - Radial Chart
   // --------------------------------------------------------------------
-  const increaseOfWeekEl = document.querySelector('#increaseOfWeek'),
+  const increaseOfWeekEl = document.querySelector("#increaseOfWeek"),
     increaseOfWeekConfig = {
       series: [
         {
-          name:'Total Withdraw',
-          data: [24, 21, 30, 22, 42, 26, 35]
-        }
+          name: "Total Withdraw",
+          data: [24, 21, 30, 22, 42, 26, 35],
+        },
       ],
       chart: {
         height: 215,
         parentHeightOffset: 0,
         parentWidthOffset: 0,
         toolbar: {
-          show: false
+          show: false,
         },
-        type: 'area'
+        type: "area",
       },
       dataLabels: {
-        enabled: false
+        enabled: false,
       },
       stroke: {
         width: 2,
-        curve: 'smooth',
-        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+        curve: "smooth",
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
       },
       legend: {
-        show: false
+        show: false,
       },
       markers: {
         size: 6,
-        colors: 'transparent',
-        strokeColors: 'transparent',
+        colors: "transparent",
+        strokeColors: "transparent",
         strokeWidth: 4,
         discrete: [
           {
@@ -821,24 +879,24 @@
             strokeColor: config.colors.primary,
             strokeWidth: 2,
             size: 6,
-            radius: 8
-          }
+            radius: 8,
+          },
         ],
         hover: {
-          size: 7
-        }
+          size: 7,
+        },
       },
       colors: [config.colors.primary],
       fill: {
-        type: 'gradient',
+        type: "gradient",
         gradient: {
           shade: shadeColor,
           shadeIntensity: 0.6,
           opacityFrom: 0.5,
           opacityTo: 0.25,
-          stops: [0, 95, 100]
+          stops: [0, 95, 100],
         },
-        colors: ['#66c1ee'] // Ganti dengan warna yang diinginkan
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
       },
       grid: {
         borderColor: borderColor,
@@ -847,42 +905,51 @@
           top: -20,
           bottom: -8,
           left: -10,
-          right: 8
-        }
+          right: 8,
+        },
       },
       xaxis: {
-        categories: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        categories: [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
         axisBorder: {
-          show: true
+          show: true,
         },
         axisTicks: {
-          show: true
+          show: true,
         },
         labels: {
           show: true,
           style: {
-            fontSize: '10px',
-            colors: axisColor
-          }
-        }
+            fontSize: "10px",
+            colors: axisColor,
+          },
+        },
       },
       yaxis: {
         labels: {
           style: {
-          colors: '#000000',
-          fontSize: '12px'
-        },
-          show: true
+            colors: "#000000",
+            fontSize: "12px",
+          },
+          show: true,
         },
         min: 10,
         max: 50,
-        tickAmount: 4
-      }
+        tickAmount: 4,
+      },
     };
   if (typeof increaseOfWeekEl !== undefined && increaseOfWeekEl !== null) {
-    const increaseOfWeek = new ApexCharts(increaseOfWeekEl, increaseOfWeekConfig);
+    const increaseOfWeek = new ApexCharts(
+      increaseOfWeekEl,
+      increaseOfWeekConfig
+    );
     increaseOfWeek.render();
   }
-
-  
 })();

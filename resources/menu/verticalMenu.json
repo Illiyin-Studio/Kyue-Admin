@@ -50,7 +50,7 @@
       "name": "Bookings",
       "url": "/bookings",
       "icon": "menu-icon tf-icons bx bx-cart",
-      "slug": ["dashboard-booking"]
+      "slug": ["booking-page", "booking-page-details"]
     },
     {
       "menuHeader": "Messages"
@@ -68,7 +68,7 @@
       "name": "Revenue",
       "url": "/revenue",
       "icon": "menu-icon tf-icons bx bx-dollar-circle",
-      "slug": ["dashboard-revenue"]
+      "slug": ["revenue-page", "revenue-page-details"]
     }    
   ]
 }
