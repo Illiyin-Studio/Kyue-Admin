@@ -41,15 +41,6 @@
                                 <img src="{{asset('assets/img/icons/unicons/bx-credit-card.svg')}}" alt="chart success" class="rounded">
                             </div>
                         </div>
-                        <div class="dropdown">
-                            <button class="btn p-0" type="button" id="cardOpt3" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="bx bx-dots-vertical-rounded"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                                <a class="dropdown-item" href="/booking">View More</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                            </div>
-                        </div>
                     </div>
                     <span class="fw-semibold d-block mb-1">Total Revenue</span>
                     <h3 class="card-title mb-1">$ {{$summary->data->total_revenue}}</h3>
@@ -63,15 +54,6 @@
                         <div class="avatar-wrap">
                             <div class="avatar avatar-icon flex-shrink-0">
                                 <img src="{{asset('assets/img/icons/unicons/bx-line-chart-down.svg')}}" alt="chart success" class="rounded">
-                            </div>
-                        </div>
-                        <div class="dropdown">
-                            <button class="btn p-0" type="button" id="cardOpt6" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="bx bx-dots-vertical-rounded"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                                <a class="dropdown-item" href="/revenue">View More</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
                             </div>
                         </div>
                     </div>
@@ -88,15 +70,6 @@
                         <div class="avatar-wrap">
                             <div class="avatar avatar-icon flex-shrink-0">
                                 <img src="{{asset('assets/img/icons/unicons/bx-line-chart.svg')}}" alt="chart success" class="rounded">
-                            </div>
-                        </div>
-                        <div class="dropdown">
-                            <button class="btn p-0" type="button" id="cardOpt6" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="bx bx-dots-vertical-rounded"></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                                <a class="dropdown-item" href="/user">View More</a>
-                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
                             </div>
                         </div>
                     </div>

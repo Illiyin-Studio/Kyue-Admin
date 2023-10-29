@@ -32,6 +32,7 @@ Route::group(['middleware' => 'admin.session' ], function () {
     $controller_path = 'App\Http\Controllers';
     // Dashboard
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
+    Route::post('/yearly-booking', $controller_path . '\dashboard\Analytics@yearlyBooking')->name('yearly-booking');
 
     // Categories
     Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
@@ -62,7 +63,7 @@ Route::group(['middleware' => 'admin.session' ], function () {
     Route::get('/messages', $controller_path . '\MessagesController@index')->name('dashboard-messages');
     
     // Revenue
-    Route::get('/revenue', $controller_path . '\RevenueController@index')->name('dashboard-revenue');
+    Route::get('/revenue', $controller_path . '\RevenueController@index')->name('revenue-page');
     Route::get('/revenue/details/{id}', $controller_path . '\RevenueController@details')->name('revenue-page-details');
 });
 

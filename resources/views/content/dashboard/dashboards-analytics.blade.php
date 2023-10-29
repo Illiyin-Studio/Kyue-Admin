@@ -13,6 +13,321 @@
 
 @section('page-script')
 <script src="{{asset('assets/js/dashboards-analytics.js')}}"></script>
+<script type="text/javascript">
+  let cardColor, headingColor, axisColor, shadeColor, borderColor;
+
+  cardColor = config.colors.white;
+  headingColor = config.colors.headingColor;
+  axisColor = config.colors.axisColor;
+  borderColor = config.colors.borderColor;
+
+  // Total Revenue Report Chart - Bar Chart
+  // --------------------------------------------------------------------
+
+  const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
+    totalRevenueChartOptions = {
+      series: [{
+        name: 'Booked',
+        data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }, ],
+      chart: {
+        height: 300,
+        stacked: true,
+        type: 'bar',
+        toolbar: {
+          show: false
+        }
+      },
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: '33%',
+          borderRadius: 12,
+          startingShape: 'rounded',
+          endingShape: 'rounded',
+          colors: {
+            ranges: [{
+              from: 0,
+              to: 10000,
+              color: '#4cc4ff' // Ganti dengan warna yang diinginkan
+            }, {
+              from: 51,
+              to: 10000,
+              color: '#4cc4ff' // Ganti dengan warna yang diinginkan
+            }]
+          }
+        }
+      },
+      colors: [config.colors.primary, config.colors.info],
+      dataLabels: {
+        enabled: true
+      },
+      stroke: {
+        curve: 'smooth',
+        width: 3,
+        lineCap: 'round',
+        colors: [cardColor]
+      },
+      legend: {
+        show: true,
+        horizontalAlign: 'left',
+        position: 'top',
+        markers: {
+          height: 8,
+          width: 8,
+          radius: 12,
+          offsetX: -3
+        },
+        labels: {
+          colors: axisColor
+        },
+        itemMargin: {
+          horizontal: 10
+        }
+      },
+      grid: {
+        borderColor: borderColor,
+        padding: {
+          top: 0,
+          bottom: -8,
+          left: 20,
+          right: 20
+        }
+      },
+      xaxis: {
+        categories: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        labels: {
+          style: {
+            fontSize: '12px',
+            colors: axisColor
+          }
+        },
+        axisTicks: {
+          show: false
+        },
+        axisBorder: {
+          show: false
+        }
+      },
+      responsive: [{
+          breakpoint: 1700,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '40%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 1580,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '35%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 1440,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '42%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 1300,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '48%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 1200,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '40%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 1040,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 11,
+                columnWidth: '48%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 991,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '30%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 840,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '35%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 768,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '28%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 640,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '32%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 576,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '37%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 480,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '45%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 420,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '52%'
+              }
+            }
+          }
+        },
+        {
+          breakpoint: 380,
+          options: {
+            plotOptions: {
+              bar: {
+                borderRadius: 10,
+                columnWidth: '60%'
+              }
+            }
+          }
+        }
+      ],
+      states: {
+        hover: {
+          filter: {
+            type: 'none'
+          }
+        },
+        active: {
+          filter: {
+            type: 'none'
+          }
+        }
+      }
+    };
+  const totalRevenueChart = new ApexCharts(totalRevenueChartEl, totalRevenueChartOptions);
+  if (typeof totalRevenueChartEl !== undefined && totalRevenueChartEl !== null) {
+    totalRevenueChart.render();
+    const formdata = new FormData();
+    formdata.append('bookingYear', 2023);
+    $.ajax({
+      type: 'POST',
+      url: '/yearly-booking',
+      data: formdata,
+      processData: false,
+      contentType: false,
+      headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      },
+      success: function(response) {
+        var updatedData = Object.values(response.data);
+        totalRevenueChart.updateSeries([{
+          data: updatedData
+        }]);
+      },
+      error: function(xhr) {
+        console.log(xhr);
+      }
+    });
+  }
+
+  function changeOption(year) {
+    document.getElementById("growthReportId").textContent = year;
+    const formdata = new FormData();
+    formdata.append('bookingYear', year);
+    $.ajax({
+      type: 'POST',
+      url: '/yearly-booking',
+      data: formdata,
+      processData: false,
+      contentType: false,
+      headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      },
+      success: function(response) {
+        var updatedData = Object.values(response.data);
+        totalRevenueChart.updateSeries([{
+          data: updatedData
+        }]);
+      },
+      error: function(xhr) {
+        console.log(xhr);
+      }
+    });
+  }
+</script>
 @endsection
 
 @section('content')
@@ -24,23 +339,14 @@
         <div class="card card-summary">
           <div class="card-body">
             <div class="card-title d-flex align-items-start justify-content-between">
-            <div class="avatar-wrap">
-              <div class="avatar avatar-icon flex-shrink-0">
-                <img src="{{asset('assets/img/icons/unicons/calendar.svg')}}" alt="chart success" class="rounded">
-              </div>
-            </div> 
-              <div class="dropdown">
-                <button class="btn p-0" type="button" id="cardOpt3" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  <i class="bx bx-dots-vertical-rounded"></i>
-                </button>
-                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                  <a class="dropdown-item" href="/booking">View Detail</a>                  
+              <div class="avatar-wrap">
+                <div class="avatar avatar-icon flex-shrink-0">
+                  <img src="{{asset('assets/img/icons/unicons/calendar.svg')}}" alt="chart success" class="rounded">
                 </div>
               </div>
             </div>
             <span class="fw-semibold d-block mb-1">Booking</span>
-            <h3 class="card-title mb-2">700</h3>
-            <small class="text-success fw-semibold"><i class='bx bx-up-arrow-alt'></i> +72.80%</small>
+            <h3 class="card-title mb-2">{{$summary->total_booking}}</h3>
           </div>
         </div>
       </div>
@@ -52,19 +358,10 @@
                 <div class="avatar avatar-icon flex-shrink-0">
                   <img src="{{asset('assets/img/icons/unicons/dollar-outline.svg')}}" alt="chart success" class="rounded">
                 </div>
-              </div> 
-              <div class="dropdown">
-                <button class="btn p-0" type="button" id="cardOpt6" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  <i class="bx bx-dots-vertical-rounded"></i>
-                </button>
-                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                  <a class="dropdown-item" href="/revenue">View Detail</a>                  
-                </div>
               </div>
             </div>
             <span>Revenue</span>
-            <h3 class="card-title text-nowrap mb-1">$4,679</h3>
-            <small class="text-success fw-semibold"><i class='bx bx-up-arrow-alt'></i> +28.42%</small>
+            <h3 class="card-title text-nowrap mb-1">${{$summary->total_revenue}}</h3>
           </div>
         </div>
       </div>
@@ -76,19 +373,10 @@
                 <div class="avatar avatar-icon flex-shrink-0">
                   <img src="{{asset('assets/img/icons/unicons/users.svg')}}" alt="chart success" class="rounded">
                 </div>
-              </div> 
-              <div class="dropdown">
-                <button class="btn p-0" type="button" id="cardOpt6" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  <i class="bx bx-dots-vertical-rounded"></i>
-                </button>
-                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                  <a class="dropdown-item" href="/user">View Detail</a>                  
-                </div>
               </div>
             </div>
             <span>User</span>
-            <h3 class="card-title text-nowrap mb-1">50</h3>
-            <small class="text-success fw-semibold"><i class='bx bx-up-arrow-alt'></i> +28.42%</small>
+            <h3 class="card-title text-nowrap mb-1">{{$summary->total_customer}}</h3>
           </div>
         </div>
       </div>
@@ -103,13 +391,11 @@
             <h5 class="card-header m-0 me-2 pb-3">Total Booking</h5>
             <div class="text-center">
               <div class="dropdown p-3">
-                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="growthReportId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  2022
-                </button>
+                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="growthReportId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">2023</button>
                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="growthReportId">
-                  <a class="dropdown-item" href="javascript:void(0);">2021</a>
-                  <a class="dropdown-item" href="javascript:void(0);">2020</a>
-                  <a class="dropdown-item" href="javascript:void(0);">2019</a>
+                  <a class="dropdown-item" href="javascript:void(0);" onclick="changeOption(2023)">2023</a>
+                  <a class="dropdown-item" href="javascript:void(0);" onclick="changeOption(2022)">2022</a>
+                  <a class="dropdown-item" href="javascript:void(0);" onclick="changeOption(2021)">2021</a>
                 </div>
               </div>
             </div>
@@ -142,7 +428,7 @@
                 <div class="avatar avatar-icon flex-shrink-0">
                   <img src="{{asset('assets/img/icons/unicons/dollar-outline.svg')}}" alt="chart success" class="rounded">
                 </div>
-              </div> 
+              </div>
               <div>
                 <small class="text-muted d-block">Total Revenue</small>
                 <div class="d-flex align-items-center">
@@ -171,7 +457,7 @@
                 <div class="avatar avatar-icon flex-shrink-0">
                   <img src="{{asset('assets/img/icons/unicons/dollar-outline.svg')}}" alt="chart success" class="rounded">
                 </div>
-              </div> 
+              </div>
               <div>
                 <small class="text-muted d-block">Total Withdraw</small>
                 <div class="d-flex align-items-center">
@@ -193,7 +479,7 @@
                 <small class="text-muted">$12 less than last week</small>
               </div>
             </div>
-          </div>          
+          </div>
         </div>
       </div>
     </div>
@@ -213,7 +499,7 @@
             <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#userRegistered" aria-controls="userRegistered" aria-selected="true">Registered</button>
           </li>
           <li class="nav-item">
-            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#userLoggedIn" aria-controls="userLoggedIn" aria-selected="true" >Logged In</button>
+            <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#userLoggedIn" aria-controls="userLoggedIn" aria-selected="true">Logged In</button>
           </li>
           <li class="nav-item">
             <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#userNonActive" aria-controls="userNonActive" aria-selected="true">Non Active</button>

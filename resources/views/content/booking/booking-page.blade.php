@@ -28,7 +28,7 @@
     <h4 class="fw-bold ">
         <span class="text-muted fw-light">Booking /</span> Data list
     </h4>
-    <a class="btn btn-primary text-white">Add Data</a>
+    <!-- <a class="btn btn-primary text-white">Add Data</a> -->
 </div>
 
 <div class="card">

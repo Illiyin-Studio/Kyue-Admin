@@ -117,20 +117,8 @@ class RevenueController extends Controller
         ]);
         $responseStaff = (string)$requestStaff->getBody();
         $dataStaff = json_decode($responseStaff);
-        
-        // Request Staff Data
-        $urlCustomer = env('APP_URL') . "customer/show";
-        $bodyCustomer = [
-            'uuid' => $revenueData->data->uuid
-        ];
-        $requestCustomer = $client->post($urlCustomer,  [
-            'headers' => $headers,
-            'form_params' => $bodyCustomer
-        ]);
-        $responseCustomer = (string)$requestCustomer->getBody();
-        $dataCustomer = json_decode($responseCustomer);
 
-        // Request Booking Data
+        // Request Booking Service Data
         $urlBooking = env('APP_URL') . "booking/show-with-service";
         $bodyBooking = [
             'id_booking' => $revenueData->data->id_booking
@@ -141,13 +129,38 @@ class RevenueController extends Controller
         ]);
         $responseBooking = (string)$requestBooking->getBody();
         $dataBooking = json_decode($responseBooking);
+        $dataBooking->data->datetime = Carbon::parse($dataBooking->data->datetime)->format('d M, Y, H:i (T)');
 
-        // dd($dataBooking);
+        // Request Booking Customer Data
+        $urlBookingCustomer = env('APP_URL') . "booking/show-with-customer";
+        $bodyBookingCustomer = [
+            'id_booking' => $revenueData->data->id_booking
+        ];
+        $requestBookingCustomer = $client->post($urlBookingCustomer,  [
+            'headers' => $headers,
+            'form_params' => $bodyBookingCustomer
+        ]);
+        $responseBookingCustomer = (string)$requestBookingCustomer->getBody();
+        $dataBookingCustomer = json_decode($responseBookingCustomer);
+
+        // Request Staff Data
+        $urlCustomer = env('APP_URL') . "customer/show";
+        $bodyCustomer = [
+            'uuid' => $dataBooking->data->uuid
+        ];
+        $requestCustomer = $client->post($urlCustomer,  [
+            'headers' => $headers,
+            'form_params' => $bodyCustomer
+        ]);
+        $responseCustomer = (string)$requestCustomer->getBody();
+        $dataCustomer = json_decode($responseCustomer);
+
+        // dd($dataBookingCustomer);
         return view('content.revenue.revenue-details-page', [
             'revenue' => $revenueData->data,
             'partner' => $dataPartner->data,
             'staff' => $dataStaff->data,
-            'customer' => $dataCustomer,
+            'customer' => $dataBookingCustomer->data->customer,
             'booking' => $dataBooking->data,
             ]
         );

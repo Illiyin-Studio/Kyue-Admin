@@ -63,7 +63,7 @@
                     </td>
                     <td>
                         <div class="d-flex justify-content-center gap-2">
-                            <a href="{{ route('user-page-details', ['id' => encrypt($customer->uuid)]) }}" class="btn btn-md btn-secondary text-white customer__table-button">Details</a>
+                            <a href="{{ route('user-page-details', ['id' => encrypt($customer->uuid)]) }}" class="btn btn-md btn-primary text-white customer__table-button">Details</a>
                             <!-- @if($customer->soft_delete === 0)
                             <div class="customer__table-button">
                                 <a class="btn btn-md btn-danger text-white customer__table-button" data-bs-toggle="modal" data-bs-target="#deleteUser">Deactivate</a>

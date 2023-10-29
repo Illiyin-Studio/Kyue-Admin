@@ -61,7 +61,7 @@
                         </td>
                         <td>
                             <div class="d-flex justify-content-center gap-2">
-                                <a href="{{ route('partner-page-details', ['id' => encrypt($partner->id_partner)]) }}" class="btn btn-md btn-secondary text-white">Details</a>
+                                <a href="{{ route('partner-page-details', ['id' => encrypt($partner->id_partner)]) }}" class="btn btn-md btn-primary text-white">Details</a>
                                 <!-- <div class="">
                                     <a class="btn btn-md btn-danger text-white" data-bs-toggle="modal" data-bs-target="#deleteCompany">
                                     Delete
