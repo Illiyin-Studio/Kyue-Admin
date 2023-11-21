@@ -30,6 +30,11 @@ Route::middleware('SessionMiddleware')->group(function () {
 
 Route::group(['middleware' => 'admin.session' ], function () {
     $controller_path = 'App\Http\Controllers';
+    // Notification
+    Route::get('/all-notif', $controller_path . '\NotificationController@index')->name('all-notification');
+    Route::get('/read-all-notif', $controller_path . '\NotificationController@readAll')->name('read-all-notification');
+    Route::post('/read-notif', $controller_path . '\NotificationController@readNotif')->name('read-notification');
+
     // Dashboard
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
     Route::post('/yearly-booking', $controller_path . '\dashboard\Analytics@yearlyBooking')->name('yearly-booking');

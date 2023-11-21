@@ -9,6 +9,7 @@
 <!-- END: Page Vendor JS-->
 <!-- BEGIN: Theme JS-->
 <script src="{{ asset(mix('assets/js/main.js')) }}"></script>
+<script src="{{ asset(mix('assets/js/notification.js')) }}"></script>
 
 <!-- END: Theme JS-->
 <!-- Pricing Modal JS-->

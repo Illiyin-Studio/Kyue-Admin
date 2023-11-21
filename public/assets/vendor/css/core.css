@@ -6732,6 +6732,28 @@ button:focus {
   text-transform: uppercase;
   line-height: 0.75;
 }
+.badge.badge-notifications {
+  display: inline-block;
+  margin: 0;
+  position: absolute;
+  top: auto;
+  transform: translate(-50%, -30%);
+}
+.badge:not(.badge-dot) {
+  font-size: 0.582rem;
+  line-height: 0.75rem;
+  padding: 0.05rem 0.2rem;
+}
+.badge.badge-dot {
+  background-color: #696cff;
+  border-radius: 50%;
+  display: inline-block;
+  height: 0.625rem;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+  width: 0.625rem;
+}
 
 .badge-center {
   display: inline-flex;
@@ -6762,6 +6784,43 @@ button:focus {
 .dropdown-menu .badge[class*=" float-"] {
   position: relative;
   top: 0.071em;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list {
+  max-height: 30rem;
+  overflow: auto;
+  scrollbar-width: auto;
+  scrollbar-color: rgba(67, 89, 113, 0.3) #fff;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list::-webkit-scrollbar {
+  width: 6px;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list::-webkit-scrollbar-track {
+  background: #fff;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list::-webkit-scrollbar-thumb {
+  background-color: rgba(67, 89, 113, 0.3);
+  border-radius: 10px;
+  border: 1px solid #fff;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list .dropdown-notifications-item {
+  cursor: pointer;
+  padding: 1rem;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list .dropdown-notifications-item .dropdown-notifications-actions {
+  text-align: center;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list .dropdown-notifications-item .dropdown-notifications-actions a {
+  display: block;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list .dropdown-notifications-item .dropdown-notifications-actions .dropdown-notifications-archive {
+  visibility: hidden;
+  color: #ff3e1d;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.dropdown-menu.dropdown-notifications .dropdown-notifications-list .dropdown-notifications-item:hover .dropdown-notifications-archive {
+  visibility: visible;
 }
 
 .dropdown-item {
@@ -14054,6 +14113,14 @@ html:not(.layout-menu-fixed) .menu-inner-shadow {
 .layout-navbar .navbar-nav-right {
   flex-basis: 100%;
 }
+.layout-navbar .badge-notifications {
+  padding: 0.2rem 0.4rem;
+  top: 0.5rem;
+}
+.layout-navbar .dropdown-notifications {
+  min-width: 22rem;
+  overflow: hidden;
+}
 .layout-navbar .navbar-search-wrapper .search-input,
 .layout-navbar .navbar-search-wrapper .input-group-text {
   background-color: transparent;
@@ -14131,6 +14198,9 @@ html:not(.layout-menu-fixed) .menu-inner-shadow {
     left: 0.9rem;
     min-width: auto;
     width: 92%;
+  }
+  .layout-navbar .badge-notifications {
+    top: auto;
   }
 }
 

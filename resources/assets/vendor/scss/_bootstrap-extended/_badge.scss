@@ -3,6 +3,29 @@
 .badge {
   text-transform: uppercase;
   line-height: $badge-line-height;
+
+  &.badge-notifications {
+    display: inline-block;
+    margin: 0;
+    position: absolute;
+    top: auto;
+    transform: translate(-50%, -30%);
+  }
+  &:not(.badge-dot) {
+    font-size: 0.582rem;
+    line-height: 0.75rem;
+    padding: 0.05rem 0.2rem;
+  }
+  &.badge-dot {
+    background-color: $purple;
+    border-radius: 50%;
+    display: inline-block;
+    height: 0.625rem;
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+    width: 0.625rem;
+  }
 }
 
 // Badge Center Style
