@@ -39,6 +39,10 @@ Route::group(['middleware' => 'admin.session' ], function () {
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
     Route::post('/yearly-booking', $controller_path . '\dashboard\Analytics@yearlyBooking')->name('yearly-booking');
 
+    // Admin
+    Route::get('/admin', $controller_path . '\AdminController@index')->name('admin-page');
+    Route::post('/admin-store', $controller_path . '\AdminController@storeAdmin')->name('admin-store');
+
     // Categories
     Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
     Route::get('/categories-show/{id}', $controller_path . '\CategoriesController@showCategory')->name('categories-show');
