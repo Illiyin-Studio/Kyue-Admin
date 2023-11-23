@@ -39,10 +39,6 @@ Route::group(['middleware' => 'admin.session' ], function () {
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
     Route::post('/yearly-booking', $controller_path . '\dashboard\Analytics@yearlyBooking')->name('yearly-booking');
 
-    // Admin
-    Route::get('/admin', $controller_path . '\AdminController@index')->name('admin-page');
-    Route::post('/admin-store', $controller_path . '\AdminController@storeAdmin')->name('admin-store');
-
     // Categories
     Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
     Route::get('/categories-show/{id}', $controller_path . '\CategoriesController@showCategory')->name('categories-show');
@@ -74,6 +70,14 @@ Route::group(['middleware' => 'admin.session' ], function () {
     // Revenue
     Route::get('/revenue', $controller_path . '\RevenueController@index')->name('revenue-page');
     Route::get('/revenue/details/{id}', $controller_path . '\RevenueController@details')->name('revenue-page-details');
+});
+
+Route::group(['middleware' => 'superadmin.session' ], function () {
+    $controller_path = 'App\Http\Controllers';
+
+    // Admin
+    Route::get('/admin', $controller_path . '\AdminController@index')->name('admin-page');
+    Route::post('/admin-store', $controller_path . '\AdminController@storeAdmin')->name('admin-store');
 });
 
 

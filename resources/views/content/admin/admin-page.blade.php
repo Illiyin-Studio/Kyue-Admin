@@ -12,6 +12,10 @@
 <script src="{{ asset('assets/vendor/libs/DataTables/datatables.min.js') }}"></script>
 <script>
     $(document).ready(() => {
+        
+        if ('{{ Session('level');}}' != 3) {
+            console.log("benar");
+        }
         $('#userDataList').DataTable({
             pageLength: 5,
             lengthMenu: [
@@ -51,6 +55,7 @@
     <h4 class="fw-bold ">
         <span class="text-muted fw-light">Admin /</span> Data list
     </h4>
+    @if(Session('level') != 3)
     <div class="">
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#adminAddModal">
             Add Admin
@@ -98,6 +103,7 @@
         </div>
         <!-- Modal -->
     </div>
+    @endif
 </div>
 
 <div class="card admin">

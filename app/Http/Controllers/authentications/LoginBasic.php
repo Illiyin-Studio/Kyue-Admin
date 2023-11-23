@@ -33,8 +33,12 @@ class LoginBasic extends Controller
         $response = $request->getBody();
         $data = json_decode($response);
         if ($data->success) {
-            Session::put('login', TRUE);
             Session::put('token', $data->data->token);
+            Session::put('level', $data->data->level);
+            Session::put('login', TRUE);
+            if ($data->data->level != 3) {
+                Session::put('superadmin', TRUE);
+            }
             return redirect('/')->withSuccess('You have successfully logged in!');
         } else {
             return redirect()->back()->withInput()->withErrors(['email' => 'Wrong password or email!']);

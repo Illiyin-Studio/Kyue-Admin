@@ -9,6 +9,12 @@
 @section('page-script')
 <script type="text/javascript">
   $(document).ready(function() {
+    var currentLevel = '{{ Session('level');}}';
+
+    if (currentLevel == 3) {
+        $('li.menu-header span.menu-header-text:contains("Admin")').parent().remove();
+        $('li.menu-item a div:contains("Admin")').parent().parent().remove();
+    }
     $('#reactivateForm').submit(function(e) {
       e.preventDefault();
       const formdata = new FormData(this);
@@ -153,8 +159,9 @@
           </div>
         </form>
       </div>
-      <!-- Deactive Account -->
     </div>
+    @if(Session('level') != 3)
+    <!-- Deactive Account -->
     <div class="card" id="deactiveAccount">
       @if($data->data->soft_delete === 0)
       <h5 class="card-header">Deactive Account</h5>
@@ -202,6 +209,7 @@
       </div>
       @endif
     </div>
+    @endif
   </div>
 </div>
 @endsection
