@@ -51,6 +51,32 @@
         <!-- Place this tag where you want the button to render. -->
 
 
+        <!-- Notification -->
+        <li class="nav-item navbar-dropdown dropdown">
+            <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                <i class="bx bx-bell bx-sm"></i>
+                <span class="badge bg-danger rounded-pill badge-notifications">5</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-notifications py-0">
+                <li class="dropdown-menu-header border-bottom">
+                    <div class="dropdwn-header d-flex align-items-center p-3">
+                        <h5 class="text-body mb-0 me-auto">Notification</h5>
+                        <a href="javascript:void(0)" type="button" id="navbar-notification-readAll" class="dropdown-notifications-all text-body" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Mark all as read" data-bs-original-title="Mark all as read">
+                            <i class="bx fs-4 bx-envelope-open"></i>
+                        </a>
+                    </div>
+                </li>
+
+                <li class="dropdown-notifications-list scrollable-container">
+                    <ul class="list-group list-group-flush" id="navbar-notification-list">
+                    </ul>
+                </li>
+                <li class="dropdown-menu-footer border-top p-3">
+                    <button class="btn btn-primary text-uppercase w-100">view all notifications</button>
+                </li>
+            </ul>
+        </li>
+        <!--/ Notification -->
         <!-- User -->
         <li class="nav-item navbar-dropdown dropdown-user dropdown">
             <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown">

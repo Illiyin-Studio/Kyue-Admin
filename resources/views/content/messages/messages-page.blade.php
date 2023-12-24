@@ -9,6 +9,16 @@
 
 @section('vendor-script')
 <script src="{{ asset('assets/vendor/libs/masonry/masonry.js') }}"></script>
+<script>
+    $(document).ready(() => {
+        var currentLevel = '{{ Session('level');}}';
+
+        if (currentLevel == 3) {
+            $('li.menu-header span.menu-header-text:contains("Admin")').parent().remove();
+            $('li.menu-item a div:contains("Admin")').parent().parent().remove();
+        }
+    })
+</script>
 @endsection
 
 @section('content')

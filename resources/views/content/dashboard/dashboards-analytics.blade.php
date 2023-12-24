@@ -14,6 +14,15 @@
 @section('page-script')
 <script src="{{asset('assets/js/dashboards-analytics.js')}}"></script>
 <script type="text/javascript">
+  $(document).ready(function(){
+    var currentLevel = '{{ Session('level');}}';
+  
+    if (currentLevel == 3) {
+        $('li.menu-header span.menu-header-text:contains("Admin")').parent().remove();
+        $('li.menu-item a div:contains("Admin")').parent().parent().remove();
+    }
+  });
+
   let cardColor, headingColor, axisColor, shadeColor, borderColor;
 
   cardColor = config.colors.white;

@@ -22,7 +22,13 @@
         var originalPlaceholder = "{{asset('assets/img/illustrations/placeholder-img.jpg')}}";
         var originalImageUrl = "";
         var fillableImage = "";
+        var currentLevel = '{{ Session('level');}}';
 
+        if (currentLevel == 3) {
+            $('li.menu-header span.menu-header-text:contains("Admin")').parent().remove();
+            $('li.menu-item a div:contains("Admin")').parent().parent().remove();
+        }
+        
         function fileToBase64(file, callback) {
             var reader = new FileReader();
             reader.onload = function(e) {
@@ -144,6 +150,7 @@
         <h4 class="fw-bold ">
             <span class="text-muted fw-light">Categories /</span> Dashboard
         </h4>
+        @if(Session('level') != 3)
         <div class="">
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#categoryAddModal">
                 Add Category
@@ -191,6 +198,7 @@
             </div>
             <!-- Modal -->
         </div>
+        @endif
     </div>
     <div class="row">
         @foreach($data->data as $d)
@@ -199,11 +207,15 @@
                 <div class="categories__icon">
                     <img src="{{ $d->icon }}" width="32px" alt="chart success">
                 </div>
+                @if(Session('level') != 3)
                 <div class="categories__icon-pencil">
                     <div role="button" class="categoryEditButton" data-category-id="{{ $d->id_category }}">
                         <i class='p-3 bx bxs-pencil'></i>
                     </div>
                 </div>
+                @else
+                <div style="height: 50px;"></div>
+                @endif
                 <h4 class="card-header pt-2"><span>{{ $d->category }}</span></h4>
             </div>
         </div>

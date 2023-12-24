@@ -11,6 +11,12 @@
     <script src="{{ asset('assets/vendor/libs/DataTables/datatables.min.js') }}"></script>
     <script>
     $(document).ready(() => {
+    var currentLevel = '{{ Session('level');}}';
+
+    if (currentLevel == 3) {
+        $('li.menu-header span.menu-header-text:contains("Admin")').parent().remove();
+        $('li.menu-item a div:contains("Admin")').parent().parent().remove();
+    }
     $('#userDataList').DataTable({
       pageLength : 5,
       lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Show All']]

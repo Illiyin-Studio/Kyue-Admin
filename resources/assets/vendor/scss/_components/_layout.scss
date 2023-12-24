@@ -76,6 +76,14 @@
     flex-basis: 100%;
   }
 
+  .badge-notifications{
+    padding: 0.2rem 0.4rem;
+    top: 0.5rem;
+  }
+  .dropdown-notifications{
+    min-width: 22rem;
+    overflow: hidden;
+  }
   .navbar-search-wrapper {
     .search-input,
     .input-group-text {
@@ -170,6 +178,9 @@
           width: 92%;
         }
       }
+    }
+    .badge-notifications{
+      top: auto;
     }
   }
 }

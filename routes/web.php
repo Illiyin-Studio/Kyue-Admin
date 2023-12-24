@@ -30,6 +30,11 @@ Route::middleware('SessionMiddleware')->group(function () {
 
 Route::group(['middleware' => 'admin.session' ], function () {
     $controller_path = 'App\Http\Controllers';
+    // Notification
+    Route::get('/all-notif', $controller_path . '\NotificationController@index')->name('all-notification');
+    Route::get('/read-all-notif', $controller_path . '\NotificationController@readAll')->name('read-all-notification');
+    Route::post('/read-notif', $controller_path . '\NotificationController@readNotif')->name('read-notification');
+
     // Dashboard
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
     Route::post('/yearly-booking', $controller_path . '\dashboard\Analytics@yearlyBooking')->name('yearly-booking');
@@ -46,9 +51,9 @@ Route::group(['middleware' => 'admin.session' ], function () {
     Route::post('/customer-update-status', $controller_path . '\UserController@updateStatus')->name('user-update-status');
     
     // Partner
-    Route::get('/partner', $controller_path . '\partnerController@index')->name('partner-page');
-    Route::get('/partner/details/{id}', $controller_path . '\partnerController@details')->name('partner-page-details');
-    Route::post('/partner-update-status', $controller_path . '\partnerController@updateStatus')->name('partner-update-status');
+    Route::get('/partner', $controller_path . '\PartnerController@index')->name('partner-page');
+    Route::get('/partner/details/{id}', $controller_path . '\PartnerController@details')->name('partner-page-details');
+    Route::post('/partner-update-status', $controller_path . '\PartnerController@updateStatus')->name('partner-update-status');
     
     // Staff 
     Route::get('/staff', $controller_path . '\StaffController@index')->name('staff-page');
@@ -65,6 +70,14 @@ Route::group(['middleware' => 'admin.session' ], function () {
     // Revenue
     Route::get('/revenue', $controller_path . '\RevenueController@index')->name('revenue-page');
     Route::get('/revenue/details/{id}', $controller_path . '\RevenueController@details')->name('revenue-page-details');
+});
+
+Route::group(['middleware' => 'superadmin.session' ], function () {
+    $controller_path = 'App\Http\Controllers';
+
+    // Admin
+    Route::get('/admin', $controller_path . '\AdminController@index')->name('admin-page');
+    Route::post('/admin-store', $controller_path . '\AdminController@storeAdmin')->name('admin-store');
 });
 
 

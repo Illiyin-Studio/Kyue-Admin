@@ -13,6 +13,12 @@
 <script src="{{ asset('assets/vendor/libs/DataTables/datatables.min.js') }}"></script>
 <script>
   $(document).ready(() => {
+    var currentLevel = '{{ Session('level');}}';
+
+    if (currentLevel == 3) {
+        $('li.menu-header span.menu-header-text:contains("Admin")').parent().remove();
+        $('li.menu-item a div:contains("Admin")').parent().parent().remove();
+    }
     $('#userDataList').DataTable({
       pageLength: 5,
       lengthMenu: [
@@ -261,7 +267,7 @@
       </div>
     </div>
 
-
+    @if(Session('level') != 3)
     <!-- Deactive Account -->
     <div class="card mb-4" id="deactiveAccount">
       @if($partnerData->soft_delete === 0)
@@ -311,5 +317,6 @@
       @endif
     </div>
     <!-- Deactive Account -->
+    @endif
   </div>
   @endsection

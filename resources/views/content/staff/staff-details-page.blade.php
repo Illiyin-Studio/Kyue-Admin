@@ -9,6 +9,12 @@
 @section('page-script')
 <script type="text/javascript">
   $(document).ready(function() {
+    var currentLevel = '{{ Session('level');}}';
+
+    if (currentLevel == 3) {
+        $('li.menu-header span.menu-header-text:contains("Admin")').parent().remove();
+        $('li.menu-item a div:contains("Admin")').parent().parent().remove();
+    }
     $('#reactivateForm').submit(function(e) {
       e.preventDefault();
       const formdata = new FormData(this);
@@ -168,7 +174,7 @@
               <label for="firstName" class="form-label">Specializations</label>
               <span class="form-control">
                 @foreach($staff->staff_specialization as $specialization)
-                  {{$specialization->staff_specialization}}@if (!$loop->last),@endif
+                  {{$specialization->category}}@if (!$loop->last),@endif
                 @endforeach
               </span>
             </div>
@@ -206,6 +212,8 @@
         </form>
       </div>
     </div>
+
+    @if(Session('level') != 3)
     <!-- Deactive Account -->
     <div class="card mb-4" id="deactiveAccount">
       @if($staff->soft_delete === 0)
@@ -255,6 +263,7 @@
       @endif
     </div>
     <!-- Deactive Account -->
+    @endif
   </div>
 </div>
 @endsection

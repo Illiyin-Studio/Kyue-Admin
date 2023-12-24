@@ -6,7 +6,15 @@
       "icon": "menu-icon tf-icons bx bx-home-circle",
       "slug": ["dashboard"]
     },
-    
+    {
+      "menuHeader": "Admin"
+    },
+    {
+      "url": "/admin",
+      "name": "Admin",
+      "icon": "menu-icon tf-icons bx bx-id-card",
+      "slug": ["admin-page"]
+    },
     {
       "menuHeader": "User"
     },
