@@ -136,7 +136,11 @@
       <!-- Account -->
       <div class="card-body">
         <div class="d-flex align-items-start align-items-sm-center gap-4">
-          <img src="{{asset('assets/img/illustrations/salon.jpeg')}}" alt="company-avatar" class="d-block rounded" height="100" width="100" id="uploadedAvatar" />
+          @if($partnerData->profile_icon != null)
+          <img src="{{ $partnerData->profile_icon }}" alt="company-avatar" class="d-block rounded object-fit-cover" height="100" width="100" id="uploadedAvatar" />
+          @else
+          <img src="{{asset('assets/img/illustrations/salon.jpeg')}}" alt="company-avatar" class="d-block rounded object-fit-cover" height="100" width="100" id="uploadedAvatar" />
+          @endif
           <div class="d-flex flex-column gap-3 button-wrapper">
             @if($partnerData->soft_delete === 0)
             <div class="d-flex gap-3">
