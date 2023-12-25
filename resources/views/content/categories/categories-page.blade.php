@@ -57,48 +57,91 @@
         });
         $('#categoriesUpdateForm').submit(function(e) {            
             e.preventDefault();
-            var formData = new FormData($(this)[0]);                        
+            // var formData = $(this).serialize();
+            var formData = new FormData($(this)[0]);
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+            var fileInput = $(this).find('input[name="icon_category"]')[0].files[0];
+            var convertedImage;
+            if (fileInput) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    convertedImage = e.target.result;
+                    formData.append('icon_category', e.target.result);
 
-            $.ajax({
-                type: 'POST',
-                url: '/categories-update',
-                data: $(this).serialize(),
-                processData: false,
-                contentType: false,
-                success: function(response) {
-                    $('#categoryEditModal').modal('hide');
-                    location.reload();
-                },
-                error: function(xhr) {
-                    console.log(xhr);
-                }
-            });
+                    // Continue with the AJAX request after the file has been read
+                    $.ajax({
+                        type: 'POST',
+                        url: '/categories-update',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            $('#categoryEditModal').modal('hide');
+                            location.reload();
+                        },
+                        error: function(xhr) {
+                            console.log(xhr);
+                        }
+                    });
+                };
+                reader.readAsDataURL(fileInput);
+            } else {
+                // If no file is selected, proceed with the AJAX request directly
+                $.ajax({
+                    type: 'POST',
+                    url: '/categories-update',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $('#categoryEditModal').modal('hide');
+                        // console.log(response);
+                        location.reload();
+                    },
+                    error: function(xhr) {
+                        console.log(xhr);
+                    }
+                });
+            }
         });
         $('#categoriesAddForm').submit(function(e) {
             e.preventDefault();            
+            var formData = $(this).serialize();
             var fileInput = $(this).find('input[name="add_icon_category"]')[0].files[0];
             var convertedImage;
             if (fileInput) {
                 var reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     convertedImage = e.target.result;
+
+                    // Continue with the AJAX request after the file has been read
+                    addCategoryAjax(formData,convertedImage);
                 };
                 reader.readAsDataURL(fileInput);
+            } else {
+                // If no file is selected, proceed with the AJAX request directly
+                addCategoryAjax(null);
             }
-            var formData = $(this).serialize();            
+        });
+        function addCategoryAjax(formData, convertedImage) {
+            // Append the base64-encoded file to the form data
+            if (convertedImage) {
+                formData += '&add_icon_category=' + encodeURIComponent(convertedImage);
+            }
+            console.log(formData, 'store')
             $.ajax({
                 type: 'POST',
                 url: '/categories-store',
                 data: formData,
-                success: function(response) {                                        
+                success: function (response) {
                     $('#categoryAddModal').modal('hide');
                     location.reload();
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     console.log(xhr);
                 }
             });
-        });
+        }
 
         $('.modal #categoriesAddForm #categories-file-add').on('change', function() {
             var selectedFileStore = this.files[0];
@@ -224,16 +267,15 @@
 
         <div class="modal fade" id="categoryEditModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
-                <form class="modal-content" id="categoriesUpdateForm" action="" enctype="multipart/form-data">
-                    <div class="modal-content">
+                <form class="modal-content" id="categoriesUpdateForm" enctype="multipart/form-data">
                     @csrf
+                    <div class="modal-content">
                         <input type="hidden" id="utoken" value="{{ Session::get('token') }}"/> 
                         <div class="modal-header">
                             <h3 class="modal-title w-100 text-center" id="modalCenterTitle">Edit Categories</h3>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-
                             <div class="row ">
                                 <div class="col-lg-12">
                                     <div class="d-flex flex-column align-items-center gap-4">

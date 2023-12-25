@@ -47,7 +47,7 @@ class CategoriesController extends Controller
     public function updateCategory(Request $request)
     {
         $categoryId = $request->input('id_category');
-        $categoryIcon = $request->file('icon_category') ?? null;
+        $categoryIcon = $request->input('icon_category') ?? null;
         $categoryName = $request->input('name_category') ?? null;
         // $imageData = file_get_contents($categoryIcon->path());
         // $base64Icon = base64_encode($imageData);
@@ -70,18 +70,15 @@ class CategoriesController extends Controller
         $response = $request->getBody();
         $data = json_decode($response);
         if ($data->success) {
-            // return response()->json(['succes' => true]);
             return response()->json($categoryIcon);
         }
     }
 
     public function storeCategory(Request $request)
     {
-        $categoryIcon = $request->file('add_icon_category') ?? null;
+        $categoryIcon = $request->input('add_icon_category') ?? null;
         $categoryName = $request->input('add_name_category') ?? null;
         
-        
-
         $client = new Client;
         $authorization = Session::get('token');
         $url = env('APP_URL') . "categories/store";
