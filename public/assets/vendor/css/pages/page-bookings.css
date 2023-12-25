@@ -95,6 +95,11 @@
   }
 }
 
+.object-fit-cover {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
 .text-primary {
   color: #66c1ee !important;
 }

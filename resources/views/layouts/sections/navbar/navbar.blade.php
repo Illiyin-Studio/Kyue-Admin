@@ -46,7 +46,7 @@
         </div>
     </div>
     <!-- /Search -->
-    <ul class="navbar-nav flex-row align-items-center ms-auto">
+    <ul class="navbar-nav flex-row align-items-center ms-auto gap-3">
 
         <!-- Place this tag where you want the button to render. -->
 
@@ -95,8 +95,17 @@
                                 </div>
                             </div>
                             <div class="flex-grow-1">
-                                <span class="fw-semibold d-block">John Doe</span>
+                                <span class="fw-semibold d-block">{{ Session::get('username') }}</span>
+                                
+                                @if(Session::get('level') == 1)
+                                <small class="text-muted">Superadmin</small>
+                                @elseif(Session::get('level') == 2)
+                                <small class="text-muted">Admin Viewer</small>
+                                @elseif(Session::get('level') == 3)
+                                <small class="text-muted">Admin Editor</small>
+                                @else
                                 <small class="text-muted">Admin</small>
+                                @endif
                             </div>
                         </div>
                     </a>
