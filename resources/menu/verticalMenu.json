@@ -61,15 +61,6 @@
       "slug": ["booking-page", "booking-page-details"]
     },
     {
-      "menuHeader": "Messages"
-    },
-    {
-      "name": "Messages",
-      "url": "/messages",
-      "icon": "menu-icon tf-icons bx bx-chat",
-      "slug": ["dashboard-messages"]
-    },
-    {
       "menuHeader": "Revenue"
     },
     {

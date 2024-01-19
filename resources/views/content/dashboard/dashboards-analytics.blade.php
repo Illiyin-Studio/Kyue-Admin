@@ -290,7 +290,8 @@
   if (typeof totalRevenueChartEl !== undefined && totalRevenueChartEl !== null) {
     totalRevenueChart.render();
     const formdata = new FormData();
-    formdata.append('bookingYear', 2023);
+    const currentYear = new Date().getFullYear();
+    formdata.append('bookingYear', currentYear);
     $.ajax({
       type: 'POST',
       url: '/yearly-booking',
@@ -312,8 +313,392 @@
     });
   }
 
+  // User Chart Registered - Area chart
+  // --------------------------------------------------------------------
+  const userChartEl = document.querySelector("#userChart"),
+    userChartConfig = {
+      series: [
+        {
+          name: "Chart Registered",
+          data: [0, 0, 0, 0, 0, 0, 0],
+        },
+      ],
+      chart: {
+        height: 215,
+        parentHeightOffset: 0,
+        parentWidthOffset: 0,
+        toolbar: {
+          show: false,
+        },
+        type: "area",
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        width: 2,
+        curve: "smooth",
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
+      },
+      legend: {
+        show: false,
+      },
+      markers: {
+        size: 6,
+        colors: "transparent",
+        strokeColors: "transparent",
+        strokeWidth: 4,
+        discrete: [
+          {
+            fillColor: config.colors.white,
+            seriesIndex: 0,
+            dataPointIndex: 7,
+            strokeColor: config.colors.primary,
+            strokeWidth: 2,
+            size: 6,
+            radius: 8,
+          },
+        ],
+        hover: {
+          size: 7,
+        },
+      },
+      colors: [config.colors.primary],
+      fill: {
+        type: "gradient",
+        gradient: {
+          shade: shadeColor,
+          shadeIntensity: 0.6,
+          opacityFrom: 0.5,
+          opacityTo: 0.25,
+          stops: [0, 95, 100],
+        },
+        colors: ["#66c1ee"],
+      },
+      grid: {
+        borderColor: borderColor,
+        strokeDashArray: 3,
+        padding: {
+          top: -20,
+          bottom: -8,
+          left: -10,
+          right: 8,
+        },
+      },
+      xaxis: {
+        categories: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        axisBorder: {
+          show: true,
+        },
+        axisTicks: {
+          show: true,
+        },
+        labels: {
+          show: true,
+          style: {
+            fontSize: "10px",
+            colors: axisColor,
+          },
+        },
+      },
+      yaxis: {
+        labels: {
+          style: {
+            colors: "#000000",
+            fontSize: "12px",
+          },
+          show: true,
+        },
+        min: 10,
+        max: 100,
+        tickAmount: 4,
+      },
+    };
+  if (typeof userChartEl !== undefined && userChartEl !== null) {
+    const registeredChart = new ApexCharts(userChartEl, userChartConfig);
+    registeredChart.render();
+
+    
+    // var updatedDataRegistered = @json($registered->weekly);
+    var DataRegistered = Object.values(@json($registered->weekly));
+    var updatedDataRegistered = DataRegistered.map(function(data) {
+        return data.total;
+    });
+    registeredChart.updateSeries([{
+      data: updatedDataRegistered
+    }]);
+  }
+
+  // User Chart Loggin - Area chart
+  // --------------------------------------------------------------------
+  const loginChartEl = document.querySelector("#loginChart"),
+    loginChartConfig = {
+      series: [
+        {
+          name: "Chart Logged In",
+          data: [0, 0, 0, 0, 0, 0, 0],
+        },
+      ],
+      chart: {
+        height: 215,
+        parentHeightOffset: 0,
+        parentWidthOffset: 0,
+        toolbar: {
+          show: false,
+        },
+        type: "area",
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        width: 2,
+        curve: "smooth",
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
+      },
+      legend: {
+        show: false,
+      },
+      markers: {
+        size: 6,
+        colors: "transparent",
+        strokeColors: "transparent",
+        strokeWidth: 4,
+        discrete: [
+          {
+            fillColor: config.colors.white,
+            seriesIndex: 0,
+            dataPointIndex: 7,
+            strokeColor: config.colors.primary,
+            strokeWidth: 2,
+            size: 6,
+            radius: 8,
+          },
+        ],
+        hover: {
+          size: 7,
+        },
+      },
+      colors: [config.colors.primary],
+      fill: {
+        type: "gradient",
+        gradient: {
+          shade: shadeColor,
+          shadeIntensity: 0.6,
+          opacityFrom: 0.5,
+          opacityTo: 0.25,
+          stops: [0, 95, 100],
+        },
+        colors: ["#66c1ee"],
+      },
+      grid: {
+        borderColor: borderColor,
+        strokeDashArray: 3,
+        padding: {
+          top: -20,
+          bottom: -8,
+          left: -10,
+          right: 8,
+        },
+      },
+      xaxis: {
+        categories: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        axisBorder: {
+          show: true,
+        },
+        axisTicks: {
+          show: true,
+        },
+        labels: {
+          show: true,
+          style: {
+            fontSize: "10px",
+            colors: axisColor,
+          },
+        },
+      },
+      yaxis: {
+        labels: {
+          style: {
+            colors: "#000000",
+            fontSize: "12px",
+          },
+          show: true,
+        },
+        min: 10,
+        max: 100,
+        tickAmount: 4,
+      },
+    };
+  if (typeof loginChartEl !== undefined && loginChartEl !== null) {
+    const loggedInChart = new ApexCharts(loginChartEl, loginChartConfig);
+    loggedInChart.render();
+
+    
+    // var updatedDataRegistered = @json($registered->weekly);
+    var DataLoggedIn = Object.values(@json($loggedin->weekly));
+    var updatedDataLoggedIn = DataLoggedIn.map(function(data) {
+      return data.total;
+      // console.log(@json($loggedin->weekly))
+    });
+    loggedInChart.updateSeries([{
+      data: updatedDataLoggedIn
+    }]);
+  }
+
+  // User Chart Non Active - Area chart
+  // --------------------------------------------------------------------
+  const nonActiveChartEl = document.querySelector("#nonActiveChart"),
+    nonActiveChartConfig = {
+      series: [
+        {
+          name: "Chart Non Active",
+          data: [0, 0, 0, 0, 0, 0, 0],
+        },
+      ],
+      chart: {
+        height: 215,
+        parentHeightOffset: 0,
+        parentWidthOffset: 0,
+        toolbar: {
+          show: false,
+        },
+        type: "area",
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        width: 2,
+        curve: "smooth",
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
+      },
+      legend: {
+        show: false,
+      },
+      markers: {
+        size: 6,
+        colors: "transparent",
+        strokeColors: "transparent",
+        strokeWidth: 4,
+        discrete: [
+          {
+            fillColor: config.colors.white,
+            seriesIndex: 0,
+            dataPointIndex: 7,
+            strokeColor: config.colors.primary,
+            strokeWidth: 2,
+            size: 6,
+            radius: 8,
+          },
+        ],
+        hover: {
+          size: 7,
+        },
+      },
+      colors: [config.colors.primary],
+      fill: {
+        type: "gradient",
+        gradient: {
+          shade: shadeColor,
+          shadeIntensity: 0.6,
+          opacityFrom: 0.5,
+          opacityTo: 0.25,
+          stops: [0, 95, 100],
+        },
+        colors: ["#66c1ee"],
+      },
+      grid: {
+        borderColor: borderColor,
+        strokeDashArray: 3,
+        padding: {
+          top: -20,
+          bottom: -8,
+          left: -10,
+          right: 8,
+        },
+      },
+      xaxis: {
+        categories: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        axisBorder: {
+          show: true,
+        },
+        axisTicks: {
+          show: true,
+        },
+        labels: {
+          show: true,
+          style: {
+            fontSize: "10px",
+            colors: axisColor,
+          },
+        },
+      },
+      yaxis: {
+        labels: {
+          style: {
+            colors: "#000000",
+            fontSize: "12px",
+          },
+          show: true,
+        },
+        min: 10,
+        max: 100,
+        tickAmount: 4,
+      },
+    };
+  if (typeof nonActiveChartEl !== undefined && nonActiveChartEl !== null) {
+    const NonactiveChart = new ApexCharts(nonActiveChartEl, nonActiveChartConfig);
+    NonactiveChart.render();
+
+    
+    // var updatedDataRegistered = @json($registered->weekly);
+    var DataNonActive = Object.values(@json($nonactive->weekly));
+    var updatedDataNonActive = DataNonActive.map(function(data) {
+        return data.total;
+    });
+    NonactiveChart.updateSeries([{
+      data: updatedDataNonActive
+    }]);
+  }
+
+  // Year Filter
+  const currentYear = new Date().getFullYear();
+  const minYear = 2023;
+  const optionsCount = currentYear - minYear + 1;
+  $("#growthReportId").text(currentYear);
+  for (let i = 0; i < optionsCount; i++) {
+    const year = minYear + i;
+    $('#growthReportIdDropdown').append(`<a class="dropdown-item" href="javascript:void(0);" onclick="changeOption(${year})">${year}</a>`);
+  }
+
   function changeOption(year) {
     document.getElementById("growthReportId").textContent = year;
+    $("#growthReportId").text(year);
     const formdata = new FormData();
     formdata.append('bookingYear', year);
     $.ajax({
@@ -400,11 +785,8 @@
             <h5 class="card-header m-0 me-2 pb-3">Total Booking</h5>
             <div class="text-center">
               <div class="dropdown p-3">
-                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="growthReportId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">2023</button>
-                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="growthReportId">
-                  <a class="dropdown-item" href="javascript:void(0);" onclick="changeOption(2023)">2023</a>
-                  <a class="dropdown-item" href="javascript:void(0);" onclick="changeOption(2022)">2022</a>
-                  <a class="dropdown-item" href="javascript:void(0);" onclick="changeOption(2021)">2021</a>
+                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="growthReportId" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="growthReportId" id="growthReportIdDropdown">
                 </div>
               </div>
             </div>
@@ -527,11 +909,11 @@
               <div>
                 <small class="text-muted d-block">Total Users</small>
                 <div class="d-flex align-items-center">
-                  <h6 class="mb-0 me-1">456</h6>
-                  <small class="text-success fw-semibold">
+                  <h6 class="mb-0 me-1">{{$registered->total_registered}}</h6>
+                  <!-- <small class="text-success fw-semibold">
                     <i class='bx bx-chevron-up'></i>
                     14%
-                  </small>
+                  </small> -->
                 </div>
               </div>
             </div>
@@ -547,24 +929,60 @@
             </div>
           </div>
           <div class="tab-pane fade show" id="userLoggedIn" role="tabpanel">
-            <div class="flex-shriink-0">
-              <div id="incomeChart"></div>
-            </div>
-            <div class="d-flex justify-content-center pt-4 gap-2">
+            <div class="d-flex gap-3 p-4 pt-3">
+              <div class="avatar-wrap">
+                <div class="avatar avatar-icon flex-shrink-0">
+                  <img src="{{asset('assets/img/icons/unicons/users.svg')}}" alt="chart success" class="rounded">
+                </div>
+              </div>
               <div>
-                <p class="mb-n1 mt-1">User Logged in</p>
-                <small class="text-muted">Expenses Tabs 2</small>
+                <small class="text-muted d-block">Total Users Logged In</small>
+                <div class="d-flex align-items-center">
+                  <h6 class="mb-0 me-1">{{$loggedin->total_loggedin}}</h6>
+                  <!-- <small class="text-success fw-semibold">
+                    <i class='bx bx-chevron-up'></i>
+                    14%
+                  </small> -->
+                </div>
+              </div>
+            </div>
+            <div id="loginChart"></div>
+            <div class="d-flex justify-content-center pt-4 gap-2">
+              <div class="flex-shrink-0">
+                <div id="increaseOfWeek"></div>
+              </div>
+              <div>
+                <p class="mb-n1 mt-1">Increase This Week</p>
+                <small class="text-muted">100+ User logged in this last week</small>
               </div>
             </div>
           </div>
           <div class="tab-pane fade show" id="userNonActive" role="tabpanel">
-            <div class="flex-shrink-0">
-              <div id="incomeChart"></div>
-            </div>
-            <div class="d-flex justify-content-center pt-4 gap-2">
+            <div class="d-flex gap-3 p-4 pt-3">
+              <div class="avatar-wrap">
+                <div class="avatar avatar-icon flex-shrink-0">
+                  <img src="{{asset('assets/img/icons/unicons/users.svg')}}" alt="chart success" class="rounded">
+                </div>
+              </div>
               <div>
-                <p class="mb-n1 mt-1">User Non Active</p>
-                <small class="text-muted">Profit Tabs 3</small>
+                <small class="text-muted d-block">Total Users Non Active</small>
+                <div class="d-flex align-items-center">
+                  <h6 class="mb-0 me-1">{{$registered->total_registered}}</h6>
+                  <!-- <small class="text-success fw-semibold">
+                    <i class='bx bx-chevron-up'></i>
+                    14%
+                  </small> -->
+                </div>
+              </div>
+            </div>
+            <div id="nonActiveChart"></div>
+            <div class="d-flex justify-content-center pt-4 gap-2">
+              <div class="flex-shrink-0">
+                <div id="increaseOfWeek"></div>
+              </div>
+              <div>
+                <p class="mb-n1 mt-1">Increase This Week</p>
+                <small class="text-muted">100+ User Non Active this last week</small>
               </div>
             </div>
           </div>

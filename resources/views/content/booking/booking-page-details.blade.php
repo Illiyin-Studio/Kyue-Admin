@@ -38,12 +38,26 @@
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
 
     <div class="d-flex flex-column justify-content-center">
-        <h5 class="mb-1 mt-3">Order #0021 <span class="badge bg-label-success me-2 ms-2">Paid</span></h5>
+        <h5 class="mb-1 mt-3">
+            Order #{{$dataWithCustomer->data->booking_code}}
+            @if($dataWithCustomer->data->status == 0)
+            <span class="badge bg-label-warning">Waiting Payment</span>
+            @elseif($dataWithCustomer->data->status == 1)
+            <span class="badge bg-label-secondary">Waiting Confirmation</span>
+            @elseif($dataWithCustomer->data->status == 2)
+            <span class="badge bg-label-info">Confirmed</span>
+            @elseif($dataWithCustomer->data->status == 3)
+            <span class="badge bg-label-success">Completed</span>
+            @else
+            <span class="badge bg-label-danger">Cancelled</span>
+            @endif
+        </h5>
         <!-- <p class="text-body">18 Sep, <span id="orderYear">2023</span>, 10:00 (ET)</p> -->
         <p class="text-body">{{$dataWithService->data->datetime}}</p>
     </div>
     <div class="d-flex align-content-center flex-wrap gap-2">
-        <button class="btn btn-info print-order">Print Order</button>
+        
+        <a class="btn btn-info print-order" href="{{ route('booking-print', ['id' => encrypt($dataWithCustomer->data->id_booking)]) }}" target="_blank">Print Order</a>
         <button class="btn btn-danger delete-order">Delete Order</button>
     </div>
 </div>
@@ -111,7 +125,7 @@
                         <a href="#" class="text-body text-nowrap">
                             <h6 class="mb-0">{{$dataWithCustomer->data->customer->fullname}}</h6>
                         </a>
-                        <small class="text-muted">Customer ID: #58909</small>
+                        <!-- <small class="text-muted">Customer ID: #58909</small> -->
                     </div>
                 </div>
                 <div class="d-flex justify-content-between">

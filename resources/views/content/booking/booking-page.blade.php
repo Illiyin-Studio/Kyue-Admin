@@ -72,8 +72,10 @@
                     <td>£{{ number_format($booking->total_payment, 2) }}</td>
                     <td>{{$booking -> datetime}}</td>
                     <td>
-                        @if($booking->status == 1)
-                        <span class="badge bg-label-success">Confirmed</span>
+                        @if($booking->status == 0)
+                        <span class="badge bg-label-success">Waiting Payment</span>
+                        @elseif($booking->status == 1)
+                        <span class="badge bg-label-success">Need Acc</span>
                         @else
                         <span class="badge bg-label-danger">Cancelled</span>
                         @endif

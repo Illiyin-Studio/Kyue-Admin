@@ -36,6 +36,7 @@ class LoginBasic extends Controller
             Session::put('token', $data->data->token);
             Session::put('level', $data->data->level);
             Session::put('username', $data->data->username);
+            Session::put('id_admin', $data->data->id);
             Session::put('login', TRUE);
             if ($data->data->level != 3) {
                 Session::put('superadmin', TRUE);
