@@ -37,20 +37,7 @@
 @endif
 
 <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-    <!-- Search -->
-    <div class="navbar-nav align-items-center">
-        <div class="nav-item d-flex align-items-center">
-            <i class="bx bx-search fs-4 lh-0"></i>
-            <input type="text" class="form-control border-0 shadow-none" placeholder="Search..."
-                aria-label="Search...">
-        </div>
-    </div>
-    <!-- /Search -->
     <ul class="navbar-nav flex-row align-items-center ms-auto gap-3">
-
-        <!-- Place this tag where you want the button to render. -->
-
-
         <!-- Notification -->
         <li class="nav-item navbar-dropdown dropdown">
             <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
@@ -72,7 +59,7 @@
                     </ul>
                 </li>
                 <li class="dropdown-menu-footer border-top p-3">
-                    <button class="btn btn-primary text-uppercase w-100">view all notifications</button>
+                    <a href="/notifications" class="btn btn-primary text-uppercase w-100">view all notifications</a>
                 </li>
             </ul>
         </li>
@@ -123,6 +110,12 @@
                     <a class="dropdown-item" href="#">
                         <i class='bx bx-cog me-2'></i>
                         <span class="align-middle">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="{{url('/auth/update-password')}}">
+                        <i class='bx bx-lock me-2'></i>
+                        <span class="align-middle">Change Password</span>
                     </a>
                 </li>
                 <!-- <li>

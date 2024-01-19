@@ -30,6 +30,10 @@ Route::middleware('SessionMiddleware')->group(function () {
 
 Route::group(['middleware' => 'admin.session' ], function () {
     $controller_path = 'App\Http\Controllers';
+    // Admin
+    Route::get('/auth/update-password', $controller_path . '\authentications\UpdatePassword@index')->name('auth-update-password');
+    Route::post('/auth/update-password/store', $controller_path . '\authentications\UpdatePassword@store')->name('auth-store-update-password');
+
     // Notification
     Route::get('/all-notif', $controller_path . '\NotificationController@index')->name('all-notification');
     Route::get('/read-all-notif', $controller_path . '\NotificationController@readAll')->name('read-all-notification');
@@ -38,6 +42,9 @@ Route::group(['middleware' => 'admin.session' ], function () {
     // Dashboard
     Route::get('/', $controller_path . '\dashboard\Analytics@index')->name('dashboard');
     Route::post('/yearly-booking', $controller_path . '\dashboard\Analytics@yearlyBooking')->name('yearly-booking');
+
+    // Notification
+    Route::get('/notifications', $controller_path . '\NotificationController@showAllNotif')->name('notifications-page');
 
     // Categories
     Route::get('/categories', $controller_path . '\CategoriesController@index')->name('categories-page');
@@ -63,6 +70,8 @@ Route::group(['middleware' => 'admin.session' ], function () {
     // Booking
     Route::get('/bookings', $controller_path . '\BookingsController@index')->name('booking-page');
     Route::get('/bookings/details/{id}', $controller_path . '\BookingsController@details')->name('booking-page-details');
+    Route::get('/bookings/print/{id}', $controller_path . '\BookingsController@print')->name('booking-print');
+    Route::get('/bookings/print/preview/{id}', $controller_path . '\BookingsController@preview')->name('booking-print-preview');
     
     // Messages
     Route::get('/messages', $controller_path . '\MessagesController@index')->name('dashboard-messages');

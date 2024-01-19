@@ -1,0 +1,27 @@
+@import '../_custom-variables/pages';
+@import '../_bootstrap-extended/include';
+@import '../theme-default.scss';
+
+.notification{
+  .notification-list{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    width: 100%;
+  }
+  .notification-item{
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid $gray-200;
+  }
+  .notification-item-title{
+    margin: 0;
+  }
+  .notification-item-desc{
+    margin: 0;
+  }
+}

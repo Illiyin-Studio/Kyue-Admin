@@ -1,0 +1,22 @@
+@import '../_bootstrap-extended/include';
+@import '../_custom-variables/pages';
+@import '../theme-default.scss';
+
+.booking-print{
+    background: $white;
+    min-height: 100vh;
+
+    .booking-print__wrap{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+        padding-top: 56px;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .card{
+        background-color: $gray-25;
+    }
+}

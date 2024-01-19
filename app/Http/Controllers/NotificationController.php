@@ -35,6 +35,32 @@ class NotificationController extends Controller
 
         return response()->json($notification);
     }
+    public function showAllNotif()
+    {
+        $client = new Client;
+        $authorization = Session::get('token');
+        $url = env('APP_URL') . "admin-notifications/show-all";
+        $headers = [
+            'Authorization' => $authorization
+        ];
+        $request = $client->get($url,  ['headers' => $headers]);
+        $response = (string)$request->getBody();
+
+        $data = json_decode($response);
+
+        // $desiredStatus = 0;
+        // $filteredData = array_filter($data->data, function ($item) use ($desiredStatus) {
+        //     return $item;
+        // });
+        $notification = array_map(function ($item) {
+            $createdDate = Carbon::parse($item->created_at);
+            $item->date = $createdDate->diffForHumans();
+            return $item;
+        }, $data->data);
+
+        // return response()->json($notification);
+        return view('content.notification.notification-page', ['notifications' => $notification]);
+    }
     public function readAll()
     {
         $client = new Client;
