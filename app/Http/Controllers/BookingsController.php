@@ -180,7 +180,7 @@ class BookingsController extends Controller
         $dataStaff = json_decode($responseStaff);
         
         // dd($dataWithCustomer);
-        return view('content.booking.print-test', [
+        return view('content.booking.booking-print', [
             'dataWithService' => $dataWithService,
             'dataWithCustomer' => $dataWithCustomer,
             'dataPartner' => $dataPartner,
@@ -244,7 +244,7 @@ class BookingsController extends Controller
         $responseStaff = (string)$requestStaff->getBody();
         $dataStaff = json_decode($responseStaff);
 
-        $pdf = Pdf::loadView('content.booking.print-test', [
+        $pdf = Pdf::loadView('content.booking.booking-print', [
             'dataWithService' => $dataWithService,
             'dataWithCustomer' => $dataWithCustomer,
             'dataPartner' => $dataPartner,
