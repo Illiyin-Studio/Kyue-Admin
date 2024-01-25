@@ -42,7 +42,7 @@
         <li class="nav-item navbar-dropdown dropdown">
             <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
                 <i class="bx bx-bell bx-sm"></i>
-                <span class="badge bg-danger rounded-pill badge-notifications">5</span>
+                <span id="navbar-notification-count" class="badge bg-danger rounded-pill badge-notifications">0</span>
             </a>
             <ul class="dropdown-menu dropdown-menu-end dropdown-notifications py-0">
                 <li class="dropdown-menu-header border-bottom">

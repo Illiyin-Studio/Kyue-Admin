@@ -22,6 +22,16 @@ class Analytics extends Controller
     $requestSummary = $client->get($urlSummary,  ['headers' => $headers]);
     $responseSummary = (string)$requestSummary->getBody();
     $dataSummary = json_decode($responseSummary);
+    
+    // Request Revenue Data
+    $urlRevenue = env('APP_URL') . "admin-dashboard/revenue-list-month";
+    $thisYear = now()->year;
+    $body = ['year' => $thisYear];
+    $requestRevenue = $client->post($urlRevenue,  ['headers' => $headers, 'form_params' => $body]);
+    $responseRevenue = (string)$requestRevenue->getBody();
+    $dataRevenue = json_decode($responseRevenue);
+    $revenueWithTotal = array_sum((array) $dataRevenue->data->booking_list);
+    $dataRevenue->data->total = $revenueWithTotal;
 
     $urlRegistered = env('APP_URL') . "admin-dashboard/registered";
     $requestRegistered = $client->get($urlRegistered,  ['headers' => $headers]);
@@ -40,6 +50,7 @@ class Analytics extends Controller
 
     return view('content.dashboard.dashboards-analytics', [
       'summary' => $dataSummary->data,
+      'revenue' => $dataRevenue->data,
       'registered' => $dataRegistered->data,
       'loggedin' => $dataLoggedin->data,
       'nonactive' => $dataNonactive->data
