@@ -75,6 +75,12 @@ function initNotification() {
             </li>
         `);
       });
+      var totalNotif = response.length;
+      // console.log(totalNotif);
+      if(totalNotif > 99){
+        totalNotif = 99;
+      }
+      $("#navbar-notification-count").text(totalNotif);
     },
     error: function (xhr) {
       console.log(xhr);

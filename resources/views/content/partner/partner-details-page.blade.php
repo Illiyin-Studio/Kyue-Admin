@@ -215,7 +215,7 @@
             @if($partnerStaffData)
             @foreach ($partnerStaffData->data as $staff)
             <tr>
-              <td>{{ $staff->id_staff }}</td>
+              <td>{{ $loop->index+1 }}</td>
               <td>{{ $staff->name }}</td>
               <td>{{ $staff->email }}</td>
               <td>{{ $staff->position }}</td>
@@ -266,7 +266,9 @@
           <div class="divider"></div>
           @endforeach
           @endif
+          @if(count($partnerReviews) > 5)
           <a href="#" class="showMore">Show More</a>
+          @endif
         </div>
       </div>
     </div>

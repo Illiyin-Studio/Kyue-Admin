@@ -313,6 +313,102 @@
     });
   }
 
+  // Income Chart - Area chart
+  // --------------------------------------------------------------------
+  const incomeChartEl = document.querySelector("#incomeChart"),
+    incomeChartConfig = {
+      series: [
+        {
+          name: "Total Revenue",
+          data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        },
+      ],
+      chart: {
+        height: 215,
+        parentHeightOffset: 0,
+        parentWidthOffset: 0,
+        toolbar: {
+          show: false,
+        },
+        type: "area",
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        width: 2,
+        curve: "smooth",
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
+      },
+      legend: {
+        show: false,
+      },
+      colors: [config.colors.primary],
+      fill: {
+        type: "gradient",
+        gradient: {
+          shade: shadeColor,
+          shadeIntensity: 0.6,
+          opacityFrom: 0.5,
+          opacityTo: 0.25,
+          stops: [0, 95, 100],
+        },
+        colors: ["#66c1ee"], // Ganti dengan warna yang diinginkan
+      },
+      grid: {
+        borderColor: borderColor,
+        strokeDashArray: 3,
+        padding: {
+          top: -20,
+          bottom: -8,
+          left: -10,
+          right: 8,
+        },
+      },
+      xaxis: {
+        categories: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        axisBorder: {
+          show: true,
+        },
+        axisTicks: {
+          show: true,
+        },
+        labels: {
+          show: true,
+          style: {
+            fontSize: "10px",
+            colors: axisColor,
+          },
+        },
+      },
+      yaxis: {
+        labels: {
+          style: {
+            colors: "#000000",
+            fontSize: "12px",
+          },
+          show: true,
+        },
+        min: 0,
+        // max: 50,
+        tickAmount: 5,
+        stepSize: 50,
+        ticks: {
+          stepSize: 50
+        }
+      },
+    };
+  if (typeof incomeChartEl !== undefined && incomeChartEl !== null) {
+    const incomeChart = new ApexCharts(incomeChartEl, incomeChartConfig);
+    incomeChart.render();
+
+    var DataRevenueThisYear = Object.values(@json($revenue->booking_list));
+    console.log(DataRevenueThisYear);
+    incomeChart.updateSeries([{
+      data: DataRevenueThisYear
+    }]);
+  }
+
   // User Chart Registered - Area chart
   // --------------------------------------------------------------------
   const userChartEl = document.querySelector("#userChart"),
@@ -417,7 +513,7 @@
           },
           show: true,
         },
-        min: 10,
+        min: 0,
         max: 100,
         tickAmount: 4,
       },
@@ -541,7 +637,7 @@
           },
           show: true,
         },
-        min: 10,
+        min: 0,
         max: 100,
         tickAmount: 4,
       },
@@ -666,7 +762,7 @@
           },
           show: true,
         },
-        min: 10,
+        min: 0,
         max: 100,
         tickAmount: 4,
       },
@@ -821,54 +917,23 @@
                 </div>
               </div>
               <div>
-                <small class="text-muted d-block">Total Revenue</small>
+                <small class="text-muted d-block">Total Revenue This Year</small>
                 <div class="d-flex align-items-center">
-                  <h6 class="mb-0 me-1">$459.10</h6>
-                  <small class="text-success fw-semibold">
-                    <i class='bx bx-chevron-up'></i>
-                    42.9%
-                  </small>
+                  <h6 class="mb-0 me-1">$ {{$revenue->total}}</h6>
                 </div>
               </div>
             </div>
             <div id="incomeChart"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
-              <div class="flex-shrink-0">
-                <div id="expensesOfWeek"></div>
-              </div>
               <div>
-                <p class="mb-n1 mt-1">Revenue This Week</p>
-                <small class="text-muted">$39 less than last week</small>
+                <p class="mb-n1 mt-1">Revenue This Month</p>
+                <small class="text-muted">${{$revenue->difference_value}} {{$revenue->difference_label}}</small>
               </div>
             </div>
           </div>
           <div class="tab-pane fade show" id="navs-tabs-withdraw" role="tabpanel">
-            <div class="d-flex gap-3 p-4 pt-3">
-              <div class="avatar-wrap">
-                <div class="avatar avatar-icon flex-shrink-0">
-                  <img src="{{asset('assets/img/icons/unicons/dollar-outline.svg')}}" alt="chart success" class="rounded">
-                </div>
-              </div>
-              <div>
-                <small class="text-muted d-block">Total Withdraw</small>
-                <div class="d-flex align-items-center">
-                  <h6 class="mb-0 me-1">$233.60</h6>
-                  <small class="text-success fw-semibold">
-                    <i class='bx bx-chevron-up'></i>
-                    42.9%
-                  </small>
-                </div>
-              </div>
-            </div>
-            <div id="increaseOfWeek"></div>
-            <div class="d-flex justify-content-center pt-4 gap-2">
-              <div class="flex-shrink-0">
-                <div id="increaseOfWeek"></div>
-              </div>
-              <div>
-                <p class="mb-n1 mt-1">Withdraw This Week</p>
-                <small class="text-muted">$12 less than last week</small>
-              </div>
+            <div class="d-flex my-auto mx-auto dashboard-empty-chart">
+              <h5 class="text-muted">Withdraw stats on development process</h5>
             </div>
           </div>
         </div>
@@ -919,12 +984,13 @@
             </div>
             <div id="userChart"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
-              <div class="flex-shrink-0">
-                <div id="increaseOfWeek"></div>
-              </div>
               <div>
+                @if($registered->difference_label == 'more registered users than last week')
                 <p class="mb-n1 mt-1">Increase This Week</p>
-                <small class="text-muted">100+ User registered this last week</small>
+                @else
+                <p class="mb-n1 mt-1">Decrease This Week</p>
+                @endif
+                <small class="text-muted">{{$registered->difference_value}} {{$registered->difference_label}}</small>
               </div>
             </div>
           </div>
@@ -949,11 +1015,15 @@
             <div id="loginChart"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
               <div class="flex-shrink-0">
-                <div id="increaseOfWeek"></div>
+                <div id="loggingIncreaseOfWeek"></div>
               </div>
               <div>
+              @if($loggedin->difference_label == 'more logged in than last week')
                 <p class="mb-n1 mt-1">Increase This Week</p>
-                <small class="text-muted">100+ User logged in this last week</small>
+                @else
+                <p class="mb-n1 mt-1">Decrease This Week</p>
+                @endif
+                <small class="text-muted">{{$loggedin->difference_value}} {{$loggedin->difference_label}}</small>
               </div>
             </div>
           </div>
@@ -978,11 +1048,15 @@
             <div id="nonActiveChart"></div>
             <div class="d-flex justify-content-center pt-4 gap-2">
               <div class="flex-shrink-0">
-                <div id="increaseOfWeek"></div>
+                <div id="nonActiveIncreaseOfWeek"></div>
               </div>
               <div>
+                @if($nonactive->difference_label == 'more non active than last week')
                 <p class="mb-n1 mt-1">Increase This Week</p>
-                <small class="text-muted">100+ User Non Active this last week</small>
+                @else
+                <p class="mb-n1 mt-1">Decrease This Week</p>
+                @endif
+                <small class="text-muted">{{$nonactive->difference_value}} {{$nonactive->difference_label}}</small>
               </div>
             </div>
           </div>

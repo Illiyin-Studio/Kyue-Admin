@@ -225,8 +225,8 @@
       <div class="card-body">
         <div class="mb-3 col-12 mb-0">
           <div class="alert alert-warning">
-            <h6 class="alert-heading fw-bold mb-1">Are you sure you want to deactive this partner?</h6>
-            <p class="mb-0">Once you deactive this partner, All partner activity on this website will be stopped.</p>
+            <h6 class="alert-heading fw-bold mb-1">Are you sure you want to deactive this staff?</h6>
+            <p class="mb-0">Once you deactive this staff, All staff activity on this website will be stopped.</p>
           </div>
         </div>
         <form id="formAccountDeactivation">
@@ -234,7 +234,7 @@
           <input type="hidden" name="id_staff" id="id_staff" value="{{$staff->id_staff}}">
           <div class="form-check mb-3">
             <input class="form-check-input" type="checkbox" name="accountDeactivation" id="accountDeactivation" />
-            <label class="form-check-label" for="accountDeactivation">I confirm my partner deactivation</label>
+            <label class="form-check-label" for="accountDeactivation">I confirm my staff deactivation</label>
           </div>
           <button type="button" id="buttonDeactivation" disabled class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#nonActiveAccount">
             Deactivate
@@ -248,9 +248,9 @@
                     <img src="{{asset('assets/img/icons/unicons/icon-warning.svg')}}" width="100px" alt="chart success">
                   </div>
                   <div class="modal-title-wrap d-flex flex-column gap-3 mb-4">
-                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to Deactivate this partner?</h2>
+                    <h2 class="modal-title text-center" id="modalCenterTitle">Are you sure to Deactivate this staff?</h2>
                     <span class="modal-title-textbox modal-title-textbox--warning text-black text-center">
-                      Remember that partner deactivation carries inherent risks, and is critical to maintaining the security. Proceed with caution and diligence to ensure safe reintegration into your platform.
+                      Remember that staff deactivation carries inherent risks, and is critical to maintaining the security. Proceed with caution and diligence to ensure safe reintegration into your platform.
                     </span>
                   </div>
                 </div>

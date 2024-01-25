@@ -7,3 +7,8 @@
 .dashboard .dashboard-nav-item button {
   border-radius: unset;
 }
+.dashboard .dashboard-empty-chart {
+  padding: 170px 0;
+  align-items: center;
+  justify-content: center;
+}
