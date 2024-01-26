@@ -238,7 +238,11 @@
           @foreach($partnerReviews as $review)
           <div class="bookingReviewItem">
             <div class="reviewProfile">
-              <img class="reviewProfileSrc" src="{{asset('assets/img/illustrations/review-1.png')}}" alt='Profile' />
+              @if($review->customer_icon != null)
+              <img class="reviewProfileSrc" src="{{ $review->customer_icon }}" alt='Profile' />
+              @else
+              <img class="reviewProfileSrc" src="{{asset('assets/img/avatars/empty.png')}}" alt='Profile' />
+              @endif
             </div>
             <div class="reviewContent">
               <div class="reviewHeader">
@@ -265,9 +269,11 @@
           </div>
           <div class="divider"></div>
           @endforeach
-          @endif
           @if(count($partnerReviews) > 5)
           <a href="#" class="showMore">Show More</a>
+          @endif
+          @else
+          <p class="text-muted mx-auto">No review</p>
           @endif
         </div>
       </div>

@@ -119,7 +119,11 @@
             <div class="card-body">
                 <div class="d-flex justify-content-start align-items-center mb-4">
                     <div class="avatar me-2">
-                        <img src="https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template/demo/assets/img/avatars/1.png" alt="Avatar" class="rounded-circle">
+                        @if($dataWithCustomer->data->customer->profile_icon != null)
+                        <img src="{{$dataWithCustomer->data->customer->profile_icon}}" alt="Avatar" class="rounded-circle">
+                        @else
+                        <img src="{{ asset('assets/img/avatars/empty.png') }}" alt="Avatar" class="rounded-circle">
+                        @endif
                     </div>
                     <div class="d-flex flex-column">
                         <a href="#" class="text-body text-nowrap">
