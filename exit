@@ -1,0 +1,66 @@
+[33m4e380424[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev[m[33m, [m[1;31morigin/staging[m[33m, [m[1;31morigin/dev[m[33m, [m[1;32mstaging[m[33m)[m chore : change favicon
+[33m028674d5[m Tweak: yml for stag & prod
+[33mb9222de8[m[33m ([m[1;31morigin/fix/miss-fetching[m[33m)[m fix: meta description
+[33ma5303f36[m change empty image
+[33m88627a4a[m fix: print receipt
+[33m201d7bd5[m fix all miss fetching & print
+[33md51f6d8a[m[33m ([m[1;31morigin/tweak/missing-functionality[m[33m)[m tweak: missing functionality
+[33mf002f023[m[33m ([m[1;31morigin/fetch/all-api-payload[m[33m)[m fetch: image for salon,customer & staff
+[33md0d803e8[m[33m ([m[1;31morigin/fix/category-upload[m[33m)[m fix: category image upload
+[33mb267f4a9[m hot fix: partner controller missing
+[33m49b83f31[m[33m ([m[1;31morigin/feat/create-admin[m[33m)[m feat: add access for editor & reviewer
+[33mb7892113[m feat: CRUD admin & fetch admin
+[33m2afed8a9[m[33m ([m[1;31morigin/feat/admin-notification[m[33m)[m feat: notification feature & read
+[33mc2861d98[m[33m ([m[1;31morigin/fetch/dashboard[m[33m)[m feat: fetch dashboard
+[33m45ed8eff[m[33m ([m[1;31morigin/feeat/fetch-staff-booking[m[33m)[m feat: admin fetch booking, partner, customer, revenue, staff
+[33m7aa38f02[m feat: admin fetch booking, partner, customer, revenue, staff
+[33m07f2ccd0[m feat: mollie payment request
+[33ma529f532[m fetch: booking & staff page
+[33m51bd1624[m[33m ([m[1;31morigin/feat/fetch-partner[m[33m)[m feat: partner fetch
+[33m90c4d809[m[33m ([m[1;31morigin/feat/customer-fetch[m[33m)[m feat: fetch customer
+[33m0107a572[m feat: fetch customer
+[33m283b6945[m Merge branch 'feat/fetch-categories' into dev
+[33mf80c6636[m chore: update gitignore
+[33m09f34b47[m[33m ([m[1;31morigin/feat/fetch-categories[m[33m)[m feat: fethc category
+[33m5e954c07[m[33m ([m[1;31morigin/feat/setup-middleware[m[33m)[m feat: setup middleware & auth
+[33m3cc13809[m fix: routing
+[33m985fc143[m chore: fix conflict merging ui feedback
+[33me84cbd93[m[33m ([m[1;31morigin/feat/ui-feedback[m[33m)[m feat: ui feedback
+[33m02aac311[m chore : pull file from company
+[33mf201ff81[m feat : company
+[33madea64bd[m[33m ([m[1;31morigin/feat/company[m[33m)[m feat : revise feedback
+[33mb89ab90c[m feat : revise feedback
+[33m589ae11a[m chore : file from dev
+[33mf8276751[m chore : merge feat staff
+[33me12995d2[m chore : merge feat/staff
+[33mb2b25eb0[m[33m ([m[1;31morigin/feat/staff[m[33m)[m chore : fix vertical menu
+[33mfed72d19[m[33m ([m[1;31morigin/feat/revenue[m[33m)[m feat: admin revenu page
+[33m6e3f2a37[m chore : pull file from dev
+[33m7b7e067f[m chore : pull file from dev
+[33mb49c64d8[m feat : staff data list / details
+[33m992f75af[m feat : company
+[33mfd6c0da5[m Feature: setup cicd
+[33m4e66ee27[m feat : company page
+[33m8616de93[m chore: build before push
+[33mf13993ab[m Merge branch 'feat/service-messages' into dev
+[33md12f9dae[m[33m ([m[1;31morigin/feat/service-messages[m[33m)[m feat: service messages
+[33m2b548bc5[m[33m ([m[1;31morigin/feat/categories[m[33m)[m fix : feat/categories
+[33m285389c4[m chore: fix conflict
+[33m0c250f4d[m revert routing
+[33mf3fec7d9[m feat: booking details
+[33m100ec9c9[m chore: build production
+[33mf749f04e[m[33m ([m[1;31morigin/feat/bookings[m[33m)[m feat: booking with status
+[33mc48ad2d7[m chore : merge feat/categories
+[33m65ab80ef[m Merge branch 'dev' of https://gitlab.com/illiyindev/kyue-admin into dev
+[33m642e322c[m feat : dummy categories page
+[33m79daef03[m chore: update gitignore
+[33maa40d4cd[m chore: fix gitignore
+[33ma756ebf9[m[33m ([m[1;31morigin/feat/booking[m[33m)[m chore: add gitignore
+[33me73ec950[m[33m ([m[1;31morigin/feat/user[m[33m)[m feat: user data list
+[33m63f19da9[m[33m ([m[1;31morigin/feat/dashboard[m[33m)[m feat : dashboard page
+[33mecd31e90[m[33m ([m[1;31morigin/feat/sign-in[m[33m)[m feat : add example middleware
+[33m40cfd225[m feat/sign-in
+[33m94bc5ffa[m chore : setup watch npm
+[33m64f43cba[m feat/static-login
+[33m28fb68af[m chore : pull from dev
+[33m7746190c[m[33m ([m[1;31morigin/master[m[33m)[m Chore: setup laravel
