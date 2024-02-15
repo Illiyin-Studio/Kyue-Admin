@@ -36,5 +36,4 @@ packndeploy_laravel:
     - ssh -o StrictHostKeyChecking=no $KYUE_ADMIN_INSTANCE_USER@$KYUE_ADMIN_INSTANCE_HOST 'rm -f '"$ZIP_FILE"
     - rm -f $ZIP_FILE
   only:
-    - staging
     - production
