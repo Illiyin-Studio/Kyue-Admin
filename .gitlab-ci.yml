@@ -1,6 +1,7 @@
 stages:
   - packndeploy
 
+# Test
 image: faisaladiprayugo/ubuntu:v5
 
 cache:
