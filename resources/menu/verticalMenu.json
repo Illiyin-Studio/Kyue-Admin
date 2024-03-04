@@ -68,6 +68,15 @@
       "url": "/revenue",
       "icon": "menu-icon tf-icons bx bx-dollar-circle",
       "slug": ["revenue-page", "revenue-page-details"]
-    }    
+    },
+    {
+      "menuHeader": "Additional"
+    },
+    {
+      "name": "Terms Of Service",
+      "url": "/additional-term",
+      "icon": "menu-icon tf-icons bx bx-captions",
+      "slug": ["revenue-page", "revenue-page-details"]
+    }
   ]
 }
