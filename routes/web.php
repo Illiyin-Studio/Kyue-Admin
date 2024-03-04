@@ -79,6 +79,10 @@ Route::group(['middleware' => 'admin.session' ], function () {
     // Revenue
     Route::get('/revenue', $controller_path . '\RevenueController@index')->name('revenue-page');
     Route::get('/revenue/details/{id}', $controller_path . '\RevenueController@details')->name('revenue-page-details');
+
+    // Additional
+    Route::get('/additional-term', $controller_path . '\AdditionalController@terms')->name('terms-page');
+    Route::post('/additional-terms-store', $controller_path . '\AdditionalController@termsStore')->name('terms-page-store');
 });
 
 Route::group(['middleware' => 'superadmin.session' ], function () {
