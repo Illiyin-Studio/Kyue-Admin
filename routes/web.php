@@ -83,6 +83,10 @@ Route::group(['middleware' => 'admin.session' ], function () {
     // Additional
     Route::get('/additional-term', $controller_path . '\AdditionalController@terms')->name('terms-page');
     Route::post('/additional-terms-store', $controller_path . '\AdditionalController@termsStore')->name('terms-page-store');
+    Route::get('/additional-cookie', $controller_path . '\AdditionalController@cookies')->name('cookies-page');
+    Route::post('/additional-cookie-store', $controller_path . '\AdditionalController@cookiesStore')->name('cookies-page-store');
+    Route::get('/additional-policy', $controller_path . '\AdditionalController@policy')->name('policy-page');
+    Route::post('/additional-policy-store', $controller_path . '\AdditionalController@policyStore')->name('policy-page-store');
 });
 
 Route::group(['middleware' => 'superadmin.session' ], function () {
