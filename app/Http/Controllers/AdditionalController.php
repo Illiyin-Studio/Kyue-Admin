@@ -52,17 +52,35 @@ class AdditionalController extends Controller
         return response()->json($data);
     }
 
-    public function userDetails($id)
+    public function cookies()
     {
-        $userUuid = Crypt::decrypt($id);
         $client = new Client;
         $authorization = Session::get('token');
-        $url = env('APP_URL') . "customer/show";
+        $url = env('APP_URL') . "additional-pages/cookie-show";
+        $headers = [
+            'Authorization' => $authorization
+        ];
+        $request = $client->get($url,  ['headers' => $headers]);
+        $response = (string)$request->getBody();
+        $data = json_decode($response);
+
+        return view('content.additional.cookie-page', ['cookie' => $data->data]);
+    }
+
+    public function cookiesStore(Request $request)
+    {
+        $cookietitle = $request->input('title');
+        $cookieContent = $request->input('content');
+
+        $client = new Client;
+        $authorization = Session::get('token');
+        $url = env('APP_URL') . "additional-pages/cookie-update";
         $headers = [
             'Authorization' => $authorization
         ];
         $body = [
-            'uuid' => $userUuid
+            'title' => $cookietitle,
+            'content' => $cookieContent
         ];
         $request = $client->post($url,  [
             'headers' => $headers,
@@ -70,7 +88,52 @@ class AdditionalController extends Controller
         ]);
         $response = $request->getBody();
         $data = json_decode($response);
-        return view('content.user.user-details-page', ['data' => $data]);
+        // if ($data->success) {
+        //     return response()->json($termsContent);
+        // }
+        return response()->json($data);
+    }
+
+    public function policy()
+    {
+        $client = new Client;
+        $authorization = Session::get('token');
+        $url = env('APP_URL') . "additional-pages/privacy-show";
+        $headers = [
+            'Authorization' => $authorization
+        ];
+        $request = $client->get($url,  ['headers' => $headers]);
+        $response = (string)$request->getBody();
+        $data = json_decode($response);
+
+        return view('content.additional.policy-page', ['policy' => $data->data]);
+    }
+
+    public function policyStore(Request $request)
+    {
+        $policytitle = $request->input('title');
+        $policyContent = $request->input('content');
+
+        $client = new Client;
+        $authorization = Session::get('token');
+        $url = env('APP_URL') . "additional-pages/privacy-update";
+        $headers = [
+            'Authorization' => $authorization
+        ];
+        $body = [
+            'title' => $policytitle,
+            'content' => $policyContent
+        ];
+        $request = $client->post($url,  [
+            'headers' => $headers,
+            'form_params' => $body
+        ]);
+        $response = $request->getBody();
+        $data = json_decode($response);
+        // if ($data->success) {
+        //     return response()->json($termsContent);
+        // }
+        return response()->json($data);
     }
     
 }
