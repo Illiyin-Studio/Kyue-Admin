@@ -44,31 +44,40 @@ class RevenueController extends Controller
 
 
         // Join the data
-        $partnerDictionary = collect($dataPartner->data)->keyBy('id_partner');
-        $bookingDictionary = collect($dataBooking->data)->keyBy('id_booking');
+        $partnerDictionary = null;
+        $bookingDictionary = null;
+        if (isset($dataPartner->data)) {
+            $partnerDictionary = collect($dataPartner->data)->keyBy('id_partner');
+        }
+        if (isset($dataBooking->data)) {
+            $bookingDictionary = collect($dataBooking->data)->keyBy('id_booking');
+        }
 
-        $data = collect($dataRevenue->data)->map(function ($revenue) use ($partnerDictionary, $bookingDictionary) {
-            // $date = Carbon::parse($revenue->datetime);
-            // $now = Carbon::now();
-            // $diffInDays = $date->startOfDay()->diffInDays($now->startOfDay());
-            // $formattedDate = '';
-            // if ($diffInDays === 0) {
-            //     $formattedDate = 'Today, ' . $date->format('d-M-Y');
-            // } elseif ($diffInDays === 1) {
-            //     $formattedDate = 'Yesterday, ' . $date->format('d-M-Y');
-            // } elseif ($diffInDays === -1) {
-            //     $formattedDate = 'Tomorrow, ' . $date->format('d-M-Y');
-            // } else {
-            //     $formattedDate = $date->format('l, d F Y'); // For dates 2 or more days away
-            // }
-
-            $revenue->datetime = $this->formatRelativeDate($revenue->datetime);
-            $revenue->company_name = $partnerDictionary[$revenue->id_partner]->company_name;
-            $revenue->booking_service = $bookingDictionary[$revenue->id_booking]->booking_service;
-
-
-            return $revenue;
-        });
+        $data = null;
+        if (isset($dataRevenue->data)) {
+            $data = collect($dataRevenue->data)->map(function ($revenue) use ($partnerDictionary, $bookingDictionary) {
+                // $date = Carbon::parse($revenue->datetime);
+                // $now = Carbon::now();
+                // $diffInDays = $date->startOfDay()->diffInDays($now->startOfDay());
+                // $formattedDate = '';
+                // if ($diffInDays === 0) {
+                //     $formattedDate = 'Today, ' . $date->format('d-M-Y');
+                // } elseif ($diffInDays === 1) {
+                //     $formattedDate = 'Yesterday, ' . $date->format('d-M-Y');
+                // } elseif ($diffInDays === -1) {
+                //     $formattedDate = 'Tomorrow, ' . $date->format('d-M-Y');
+                // } else {
+                //     $formattedDate = $date->format('l, d F Y'); // For dates 2 or more days away
+                // }
+    
+                $revenue->datetime = $this->formatRelativeDate($revenue->datetime);
+                $revenue->company_name = $partnerDictionary[$revenue->id_partner]->company_name;
+                $revenue->booking_service = $bookingDictionary[$revenue->id_booking]->booking_service;
+    
+    
+                return $revenue;
+            });
+        }
         // dd($data);
         return view('content.revenue.revenue-page')->with('data', $data)->with('summary', $dataSummary);
     }

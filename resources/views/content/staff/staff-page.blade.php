@@ -49,7 +49,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    
+                    @if(isset($data))
                     @foreach ($data as $staff)
                     <tr>
                         <td>{{ $loop->index + 1 }}</td>
@@ -59,7 +59,7 @@
                         <td>{{ $staff->position }}</td>
                         <td>
                             @if($staff->soft_delete === 0) 
-                               <span class="badge bg-label-primary me-1">Active</span>
+                                <span class="badge bg-label-primary me-1">Active</span>
                             @else 
                                 <span class="badge bg-label-danger me-1">Non Active</span>
                             @endif
@@ -72,6 +72,8 @@
                         </td>
                     </tr>
                     @endforeach
+                    @else
+                    @endif
                 </tbody>
             </table>
             

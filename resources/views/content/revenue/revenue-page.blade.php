@@ -103,6 +103,7 @@
                 </tr>
             </thead>
             <tbody>
+                @if(isset($data))
                 @foreach ($data as $revenue)
                 <tr>
                     <td>{{$loop->index + 1}}</td>
@@ -124,6 +125,8 @@
                     </td>
                 </tr>
                 @endforeach
+                @else
+                @endif
             </tbody>
         </table>
 

@@ -76,19 +76,19 @@
       "name": "Terms Of Service",
       "url": "/additional-term",
       "icon": "menu-icon tf-icons bx bx-captions",
-      "slug": ["revenue-page", "revenue-page-details"]
+      "slug": ["terms-page"]
     },
     {
       "name": "Cookies",
       "url": "/additional-cookie",
       "icon": "menu-icon tf-icons bx bx-cookie",
-      "slug": ["revenue-page", "revenue-page-details"]
+      "slug": ["cookies-page"]
     },
     {
       "name": "Policy",
       "url": "/additional-policy",
       "icon": "menu-icon tf-icons bx bx-spreadsheet",
-      "slug": ["revenue-page", "revenue-page-details"]
+      "slug": ["policy-page"]
     }
   ]
 }

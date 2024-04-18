@@ -17,6 +17,10 @@ class BookingsController extends Controller
         $client = new Client;
         $authorization = Session::get('token');
         $headers = ['Authorization' => $authorization];
+        $dataBooking = null;
+        $dataPartner = null;
+        $dataStaff = null;
+        $dataCustomer = null;
 
         // Request Booking Data
         $urlBooking = env('APP_URL') . "booking/show-all";
@@ -43,18 +47,27 @@ class BookingsController extends Controller
         $dataCustomer = json_decode($responseCustomer);
 
         // Join the data
-        $partnerDictionary = collect($dataPartner->data)->keyBy('id_partner');
-        $staffDictionary = collect($dataStaff->data)->keyBy('id_staff');
-        $customerDictionary = collect($dataCustomer->data)->keyBy('id_customer');
+        if (isset($dataPartner->data)) {
+            $partnerDictionary = collect($dataPartner->data)->keyBy('id_partner');
+        }
+        if (isset($dataStaff->data)) {
+            $staffDictionary = collect($dataStaff->data)->keyBy('id_staff');
+        }
+        if (isset($dataCustomer->data)) {
+            $customerDictionary = collect($dataCustomer->data)->keyBy('id_customer');
+        }
         
-        $data = collect($dataBooking->data)->map(function ($booking) use ($partnerDictionary, $staffDictionary, $customerDictionary) {
-            $booking->company_name = $partnerDictionary[$booking->id_partner]->company_name;
-            $booking->customer_name = $customerDictionary[$booking->id_customer]->fullname;
-            $booking->staff_name = $staffDictionary[$booking->id_staff]->name;
-            $booking->datetime = $this->formatRelativeDate($booking->datetime);
-
-            return $booking;
-        });
+        $data = null;
+        if (isset($dataBooking->data)) {
+            $data = collect($dataBooking->data)->map(function ($booking) use ($partnerDictionary, $staffDictionary, $customerDictionary) {
+                $booking->company_name = $partnerDictionary[$booking->id_partner]->company_name;
+                $booking->customer_name = $customerDictionary[$booking->id_customer]->fullname;
+                $booking->staff_name = $staffDictionary[$booking->id_staff]->name;
+                $booking->datetime = $this->formatRelativeDate($booking->datetime);
+    
+                return $booking;
+            });
+        }
         // dd($data);
         return view('content.booking.booking-page', ['data' => $data]);
     }
