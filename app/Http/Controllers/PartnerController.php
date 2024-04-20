@@ -54,7 +54,10 @@ class PartnerController extends Controller
         $requestCustomer = $client->get($urlCustomer,  ['headers' => $headers]);
         $responseCustomer = $requestCustomer->getBody();
         $customerData = json_decode($responseCustomer);
-        $customerCollection = $customerData->data;
+        $customerCollection = null;
+        if (isset($customerData->data)) {
+            $customerCollection = $customerData->data;
+        }
 
         // Request Partner Reviews
         $requestReviews = $client->post($urlPartnerReviews,  [

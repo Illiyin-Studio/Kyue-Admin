@@ -32,21 +32,26 @@ class StaffController extends Controller
         $responsePartner = (string)$requestPartner->getBody();
         $partnerData = json_decode($responsePartner);
 
-        // Create a dictionary of partner data for quick lookup
-        $partnerDictionary = collect($partnerData->data)->keyBy('id_partner');
-        // dd($partnerDictionary);
-        $data = collect($staffData->data)->map(function ($staff) use ($partnerDictionary) {
-            // Check if the id_partner exists in the dictionary
-            // dd($staff);
-            if ($partnerDictionary->has($staff->id_partner)) {
-                // Get the partner's name and add it to the staff data
-                $staff->company_name = $partnerDictionary[$staff->id_partner]->company_name;
-            } else {
-                // Handle the case where the id_partner doesn't match any partner
-                $staff->company_name = 'Unknown Partner';
+        $data = null;
+        if (isset($partnerData->data)) {
+            // Create a dictionary of partner data for quick lookup
+            $partnerDictionary = collect($partnerData->data)->keyBy('id_partner');
+            // dd($partnerDictionary);
+            if (isset($staffData->data)) {
+                $data = collect($staffData->data)->map(function ($staff) use ($partnerDictionary) {
+                    // Check if the id_partner exists in the dictionary
+                    // dd($staff);
+                    if ($partnerDictionary->has($staff->id_partner)) {
+                        // Get the partner's name and add it to the staff data
+                        $staff->company_name = $partnerDictionary[$staff->id_partner]->company_name;
+                    } else {
+                        // Handle the case where the id_partner doesn't match any partner
+                        $staff->company_name = 'Unknown Partner';
+                    }
+                    return $staff;
+                });
             }
-            return $staff;
-        });
+        }
         // dd($data);
         return view('content.staff.staff-page', ['data' => $data]);
     }
@@ -84,20 +89,24 @@ class StaffController extends Controller
         $responsePartner = (string)$requestPartner->getBody();
         $partnerData = json_decode($responsePartner);
 
-        $partnerDictionary = collect($partnerData->data)->keyBy('id_partner');
-        if (is_object($staffData)) {
-            $staffDetails = $staffData->data;
-
-            if (property_exists($staffDetails, 'id_partner') && $partnerDictionary->has($staffDetails->id_partner)) {
-                $staffDetails->company_name = $partnerDictionary[$staffDetails->id_partner]->company_name;
+        $staffDetails = null;
+        if (isset($partnerData->data)) {
+            $partnerDictionary = collect($partnerData->data)->keyBy('id_partner');
+            if (is_object($staffData)) {
+                $staffDetails = $staffData->data;
+    
+                if (property_exists($staffDetails, 'id_partner') && $partnerDictionary->has($staffDetails->id_partner)) {
+                    $staffDetails->company_name = $partnerDictionary[$staffDetails->id_partner]->company_name;
+                } else {
+                    $staffDetails->company_name = 'Unknown Partner';
+                }
             } else {
-                $staffDetails->company_name = 'Unknown Partner';
+                $staffDetails = (object) [
+                    'company_name' => 'Unknown Company',
+                ];
             }
-        } else {
-            $staffDetails = (object) [
-                'company_name' => 'Unknown Company',
-            ];
         }
+
         // dd($staffDetails);
         return view('content.staff.staff-details-page', ['staff' => $staffDetails]);
     }

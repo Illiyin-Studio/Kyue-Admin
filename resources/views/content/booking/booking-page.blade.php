@@ -57,6 +57,7 @@
                 </tr>
             </thead>
             <tbody>
+                @if(isset($data))
                 @foreach ($data as $booking)
                 <tr>
                     <td>{{$loop->index + 1}}</td>
@@ -87,6 +88,8 @@
                     </td>
                 </tr>
                 @endforeach
+                @else
+                @endif
             </tbody>
         </table>
 
