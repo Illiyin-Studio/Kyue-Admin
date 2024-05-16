@@ -79,6 +79,12 @@
       "slug": ["terms-page"]
     },
     {
+      "name": "Terms Use",
+      "url": "/additional-term-use",
+      "icon": "menu-icon tf-icons bx bx-captions",
+      "slug": ["terms-use-page"]
+    },
+    {
       "name": "Cookies",
       "url": "/additional-cookie",
       "icon": "menu-icon tf-icons bx bx-cookie",
